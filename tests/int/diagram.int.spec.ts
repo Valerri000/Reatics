@@ -7,8 +7,11 @@ import { Cities } from '@/collections/Cities'
 import { ContactMessages } from '@/collections/ContactMessages'
 import { Glossary } from '@/collections/Glossary'
 import { Listings } from '@/collections/Listings'
+import { Alerts } from '@/collections/Alerts'
 import { FavoriteFolders } from '@/collections/FavoriteFolders'
 import { Favorites } from '@/collections/Favorites'
+import { SavedSearches } from '@/collections/SavedSearches'
+import { SearchMessages } from '@/collections/SearchMessages'
 import { Mailbox } from '@/collections/Mailbox'
 import { Media } from '@/collections/Media'
 import { Pages } from '@/collections/Pages'
@@ -45,6 +48,9 @@ const present = [
   Mailbox,
   FavoriteFolders,
   Favorites,
+  SavedSearches,
+  Alerts,
+  SearchMessages,
   Redirects,
   ContactMessages,
   AuditLog,

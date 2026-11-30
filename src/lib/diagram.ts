@@ -54,13 +54,7 @@ export const phase2Tables = [
   'signed-documents',
 ] as const
 
-export const heldBack = [
-  'saved-searches',
-  'alerts',
-  'prospects',
-  'ads',
-  'referrals',
-] as const
+export const heldBack = ['prospects', 'ads', 'referrals'] as const
 
 export const relationships = [
   { from: 'users', to: 'listings', label: 'lists' },
@@ -71,6 +65,11 @@ export const relationships = [
   { from: 'favorite-folders', to: 'favorites', label: 'holds' },
   { from: 'users', to: 'favorites', label: 'saves' },
   { from: 'listings', to: 'favorites', label: 'saved' },
+  { from: 'users', to: 'saved-searches', label: 'keeps' },
+  { from: 'saved-searches', to: 'alerts', label: 'watches' },
+  { from: 'users', to: 'alerts', label: 'schedules' },
+  { from: 'saved-searches', to: 'search-messages', label: 'shares' },
+  { from: 'users', to: 'search-messages', label: 'writes' },
   { from: 'users', to: 'inquiries', label: 'sends' },
   { from: 'listings', to: 'inquiries', label: 'receives' },
   { from: 'listings', to: 'media', label: 'shows' },
@@ -104,6 +103,9 @@ export const entities: DiagramEntity[] = [
   { name: 'mailbox', storage: 'table', status: 'present' },
   { name: 'favorite-folders', storage: 'table', status: 'present' },
   { name: 'favorites', storage: 'table', status: 'present' },
+  { name: 'saved-searches', storage: 'table', status: 'present' },
+  { name: 'alerts', storage: 'table', status: 'present' },
+  { name: 'search-messages', storage: 'table', status: 'present' },
   { name: 'redirects', storage: 'table', status: 'present' },
   { name: 'contact-messages', storage: 'table', status: 'present' },
   { name: 'audit-log', storage: 'table', status: 'present' },

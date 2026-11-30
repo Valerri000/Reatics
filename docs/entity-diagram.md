@@ -12,6 +12,11 @@ erDiagram
   favorite_folders ||--o{ favorites : holds
   users ||--o{ favorites : saves
   listings ||--o{ favorites : saved
+  users ||--o{ saved_searches : keeps
+  saved_searches ||--o{ alerts : watches
+  users ||--o{ alerts : schedules
+  saved_searches ||--o{ search_messages : shares
+  users ||--o{ search_messages : writes
   users ||--o{ inquiries : sends
   listings ||--o{ inquiries : receives
   listings }o--o{ media : shows
@@ -101,6 +106,24 @@ erDiagram
     int user
   }
 
+  saved_searches {
+    string name
+    string place
+    string kind
+  }
+
+  alerts {
+    string name
+    string cadence
+    int months
+  }
+
+  search_messages {
+    string name
+    string toAddress
+    string status
+  }
+
   redirects {
     string fromPath
     string toPath
@@ -116,6 +139,8 @@ erDiagram
 ```
 
 `favorite-folders` is `favorite_folders` in the drawing. `favorites` stores the listing, the optional folder, and the member.
+
+`saved-searches` is `saved_searches` in the drawing. `alerts` uses that same name. `search-messages` stores one stored message for a saved search.
 
 `seo` is a set of fields on `pages`, `listings`, `posts`, `glossary`, `cities`, and `property-types`, not its own table. The fields are slug, pageTitle, metaDescription, robots, canonicalUrl, h1, imageAlt, socialTitle, socialDescription, and sitemap. `robots` is index or noindex. `sitemap` says whether the record is included.
 
@@ -248,4 +273,4 @@ pages, posts, glossary, cities, and property-types have a status of draft or pub
 
 ## Not in this diagram
 
-saved-searches, alerts, prospects, ads, referrals.
+prospects, ads, referrals.
