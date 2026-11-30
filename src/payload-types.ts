@@ -80,6 +80,9 @@ export interface Config {
     mailbox: Mailbox;
     'favorite-folders': FavoriteFolder;
     favorites: Favorite;
+    'saved-searches': SavedSearch;
+    alerts: Alert;
+    'search-messages': SearchMessage;
     media: Media;
     redirects: Redirect;
     companies: Company;
@@ -111,6 +114,9 @@ export interface Config {
     mailbox: MailboxSelect<false> | MailboxSelect<true>;
     'favorite-folders': FavoriteFoldersSelect<false> | FavoriteFoldersSelect<true>;
     favorites: FavoritesSelect<false> | FavoritesSelect<true>;
+    'saved-searches': SavedSearchesSelect<false> | SavedSearchesSelect<true>;
+    alerts: AlertsSelect<false> | AlertsSelect<true>;
+    'search-messages': SearchMessagesSelect<false> | SearchMessagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     companies: CompaniesSelect<false> | CompaniesSelect<true>;
@@ -541,6 +547,55 @@ export interface Favorite {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "saved-searches".
+ */
+export interface SavedSearch {
+  id: number;
+  name: string;
+  user: number | User;
+  place?: string | null;
+  kind?: string | null;
+  propertyType?: string | null;
+  priceMin?: string | null;
+  priceMax?: string | null;
+  squareFootageMin?: string | null;
+  squareFootageMax?: string | null;
+  keywords?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alerts".
+ */
+export interface Alert {
+  id: number;
+  name: string;
+  user: number | User;
+  search: number | SavedSearch;
+  cadence: 'daily' | 'weekly' | 'monthly';
+  months: number;
+  endsOn: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-messages".
+ */
+export interface SearchMessage {
+  id: number;
+  name: string;
+  user: number | User;
+  search: number | SavedSearch;
+  toAddress: string;
+  body: string;
+  status: 'stored';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -728,6 +783,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'favorites';
         value: number | Favorite;
+      } | null)
+    | ({
+        relationTo: 'saved-searches';
+        value: number | SavedSearch;
+      } | null)
+    | ({
+        relationTo: 'alerts';
+        value: number | Alert;
+      } | null)
+    | ({
+        relationTo: 'search-messages';
+        value: number | SearchMessage;
       } | null)
     | ({
         relationTo: 'media';
@@ -1076,6 +1143,52 @@ export interface FavoritesSelect<T extends boolean = true> {
   listing?: T;
   folder?: T;
   user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "saved-searches_select".
+ */
+export interface SavedSearchesSelect<T extends boolean = true> {
+  name?: T;
+  user?: T;
+  place?: T;
+  kind?: T;
+  propertyType?: T;
+  priceMin?: T;
+  priceMax?: T;
+  squareFootageMin?: T;
+  squareFootageMax?: T;
+  keywords?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alerts_select".
+ */
+export interface AlertsSelect<T extends boolean = true> {
+  name?: T;
+  user?: T;
+  search?: T;
+  cadence?: T;
+  months?: T;
+  endsOn?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search-messages_select".
+ */
+export interface SearchMessagesSelect<T extends boolean = true> {
+  name?: T;
+  user?: T;
+  search?: T;
+  toAddress?: T;
+  body?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }

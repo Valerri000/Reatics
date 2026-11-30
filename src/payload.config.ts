@@ -11,8 +11,11 @@ import { Cities } from './collections/Cities'
 import { Companies } from './collections/Companies'
 import { CompanyMembers } from './collections/CompanyMembers'
 import { ContactMessages } from './collections/ContactMessages'
+import { Alerts } from './collections/Alerts'
 import { FavoriteFolders } from './collections/FavoriteFolders'
 import { Favorites } from './collections/Favorites'
+import { SavedSearches } from './collections/SavedSearches'
+import { SearchMessages } from './collections/SearchMessages'
 import { DealParticipants } from './collections/DealParticipants'
 import { Deals } from './collections/Deals'
 import { Glossary } from './collections/Glossary'
@@ -57,6 +60,9 @@ export default buildConfig({
     Mailbox,
     FavoriteFolders,
     Favorites,
+    SavedSearches,
+    Alerts,
+    SearchMessages,
     Media,
     Redirects,
     Companies,
