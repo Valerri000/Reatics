@@ -7,6 +7,7 @@ import { useOptionalAuth } from '@/components/auth/AuthProvider'
 import { ContactPanel } from '@/components/listing/ListingCard'
 import { ListingHeart } from '@/components/listing/ListingHeart'
 import { MapStage, type MapHandle } from '@/components/market/MapStage'
+import { SaveSearchForm } from '@/components/market/SaveSearchForm'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { formatListingPrice, type ListingKind } from '@/lib/listingPrice'
 import { addAreaPoint, type AreaPoint } from '@/lib/mapArea'
@@ -250,6 +251,11 @@ export function MapSearch({
             >
               Clear All
             </button>
+            <SaveSearchForm
+              filters={filters}
+              signedIn={!favoriteNeedsSignIn(auth?.user)}
+              onSignIn={() => auth?.openSignIn()}
+            />
             <div className={`${view === 'list' ? 'mt-6 border-t border-line pt-5' : 'hidden'} ${resultStackClass}`}>
               <p className="m-0 text-[10px] font-black uppercase tracking-widest text-gray">
                 {emptySearchMessage(shown.length)}
