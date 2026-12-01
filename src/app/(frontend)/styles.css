@@ -189,6 +189,14 @@ img.hero-banner-photo.is-shown.is-fading {
   }
 }
 
+img.broker-photo {
+  width: 4.5rem;
+  height: 4.5rem;
+  max-width: none;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
 a {
   color: currentColor;
 
