@@ -19,6 +19,7 @@ export function phaseDDay2Check() {
       role: 'broker-owner',
       dreNumber: '01234567',
       dreValidated: true,
+      subscriptionStatus: 'active',
     }),
     unverifiedProviderPublic: publicCoworkingProvider({ role: 'coworking', verified: false }),
   }
