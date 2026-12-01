@@ -182,6 +182,10 @@ export interface User {
   mobilePhone?: string | null;
   officePhone?: string | null;
   phone?: string | null;
+  photo?: (number | null) | Media;
+  bio?: string | null;
+  markets?: string | null;
+  propertyTypes?: string | null;
   dreNumber?: string | null;
   dreValidated?: boolean | null;
   listsProperties?: boolean | null;
@@ -207,6 +211,27 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -443,27 +468,6 @@ export interface Listing {
   sitemap?: boolean | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -896,6 +900,10 @@ export interface UsersSelect<T extends boolean = true> {
   mobilePhone?: T;
   officePhone?: T;
   phone?: T;
+  photo?: T;
+  bio?: T;
+  markets?: T;
+  propertyTypes?: T;
   dreNumber?: T;
   dreValidated?: T;
   listsProperties?: T;

@@ -106,6 +106,25 @@ export const Users: CollectionConfig = {
       type: 'text',
     },
     {
+      name: 'photo',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      name: 'bio',
+      type: 'textarea',
+      label: 'Short bio',
+    },
+    {
+      name: 'markets',
+      type: 'text',
+    },
+    {
+      name: 'propertyTypes',
+      type: 'text',
+      label: 'Property types',
+    },
+    {
       name: 'dreNumber',
       type: 'text',
       label: 'DRE number',
