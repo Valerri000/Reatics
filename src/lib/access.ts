@@ -8,6 +8,7 @@ export function canList(user: AccountUser | null) {
 
 export function accountLinks(user: AccountUser | null) {
   const links = [
+    { href: '/account/dashboard', label: 'Dashboard' },
     { href: '/account/profile', label: 'My profile' },
     { href: '/account/favorites', label: 'Favorites' },
     { href: '/account/searches', label: 'Searches' },

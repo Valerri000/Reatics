@@ -31,6 +31,7 @@ export const pageTitles: Record<string, string> = {
 }
 
 export const accountTitles: Record<string, string> = {
+  dashboard: 'Dashboard',
   profile: 'My profile',
   favorites: 'Favorites',
   searches: 'Searches',
