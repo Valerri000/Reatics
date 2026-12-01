@@ -15,6 +15,7 @@ export const footerLinks = [
   { href: '/steps', label: 'Steps to renting' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
+  { href: '/help', label: 'Help' },
 ] as const
 
 export const footerAreaLinks = [
@@ -37,6 +38,7 @@ const liveRoutes = new Set<string>([
   '/privacy',
   '/terms',
   '/brokers',
+  '/help',
 ])
 
 export function offRouteLinks(links: readonly { href: string }[]) {

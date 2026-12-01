@@ -3,6 +3,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 import { BrokerDirectory } from '@/components/broker/BrokerDirectory'
+import { loadPublicBrokers } from '@/lib/loadBrokers'
 import { AboutPage } from '@/components/content/AboutPage'
 import { ContactPage } from '@/components/content/ContactPage'
 import { PrivacyPage } from '@/components/content/PrivacyPage'
@@ -163,7 +164,7 @@ export default async function MarketingPage({
 
   const title = pageTitles[key]
   if (!title) notFound()
-  if (key === 'brokers') return <BrokerDirectory />
+  if (key === 'brokers') return <BrokerDirectory brokers={await loadPublicBrokers()} />
   if (key === 'featured' || key === 'coworking' || key === 'commercial') {
     const listings = await loadPlaceListings()
     if (key === 'featured') {
