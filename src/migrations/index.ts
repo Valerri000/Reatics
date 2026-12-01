@@ -16,6 +16,7 @@ import * as migration_20261124_081500_dre_validated from './20261124_081500_dre_
 import * as migration_20261125_081500_billing_status from './20261125_081500_billing_status'
 import * as migration_20261127_081500_favorites from './20261127_081500_favorites'
 import * as migration_20261130_081500_saved_searches from './20261130_081500_saved_searches'
+import * as migration_20261201_081500_broker_profile from './20261201_081500_broker_profile'
 
 export const migrations = [
   {
@@ -107,5 +108,10 @@ export const migrations = [
     up: migration_20261130_081500_saved_searches.up,
     down: migration_20261130_081500_saved_searches.down,
     name: '20261130_081500_saved_searches',
+  },
+  {
+    up: migration_20261201_081500_broker_profile.up,
+    down: migration_20261201_081500_broker_profile.down,
+    name: '20261201_081500_broker_profile',
   },
 ]
