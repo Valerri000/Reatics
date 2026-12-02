@@ -17,8 +17,10 @@ import { currentAccount } from '@/lib/currentAccount'
 import { dashboardFor } from '@/lib/dashboardLinks'
 import { loadFavoriteBoard } from '@/lib/loadFavorites'
 import { loadAccountListings, loadOwnProfile } from '@/lib/loadBrokers'
+import { removeOwnListing } from '@/lib/listingRemovalActions'
 import { loadSearchBoard } from '@/lib/loadSearches'
 import { accountTitles } from '@/lib/navigation'
+import { canOpenWizard } from '@/lib/wizardAccess'
 
 const accountSections = new Set(['billing', 'dashboard', 'profile', 'listings', 'inquiries'])
 
@@ -40,7 +42,14 @@ export default async function AccountPage({ params }: { params: Promise<{ sectio
       {section === 'dashboard' && brokerDash ? <BrokerDashboard links={links} signedIn={Boolean(account)} /> : null}
       {section === 'dashboard' && !brokerDash ? <SeekerDashboard links={links} signedIn={Boolean(account)} /> : null}
       {section === 'profile' ? <ProfileAccount profile={profile} /> : null}
-      {section === 'listings' ? <ListingsAccount listings={listings} signedIn={Boolean(account)} /> : null}
+      {section === 'listings' ? (
+        <ListingsAccount
+          listings={listings}
+          signedIn={Boolean(account)}
+          canAdd={canOpenWizard(account)}
+          onRemove={removeOwnListing}
+        />
+      ) : null}
       {section === 'inquiries' ? <InquiriesAccount signedIn={Boolean(account)} /> : null}
       {section === 'saved-brokers' ? <SavedBrokers /> : null}
       {section === 'favorites' && favorites ? (

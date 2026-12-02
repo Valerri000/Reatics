@@ -9,6 +9,7 @@ export type AccountUser = {
   firstName?: string | null
   lastName?: string | null
   role?: AccountRole | null
+  adminRole?: 'owner' | 'content-manager' | 'moderator' | null
   verified?: boolean | null
   dreValidated?: boolean | null
   subscriptionStatus?: AccountBillingStatus | null

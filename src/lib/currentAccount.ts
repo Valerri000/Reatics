@@ -15,6 +15,7 @@ export async function currentAccount(): Promise<AccountUser | null> {
     firstName: user.firstName,
     lastName: user.lastName,
     role: user.role,
+    adminRole: user.adminRole,
     verified: user.verified,
     dreValidated: user.dreValidated,
     subscriptionStatus: user.subscriptionStatus,
