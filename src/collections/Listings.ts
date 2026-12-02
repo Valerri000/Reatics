@@ -142,6 +142,41 @@ export const Listings: CollectionConfig = {
       ],
     },
     {
+      name: 'approved',
+      type: 'checkbox',
+      label: 'Approved',
+      defaultValue: true,
+      access: {
+        create: ({ req: { user } }) => canModerate(user),
+        update: ({ req: { user } }) => canModerate(user),
+      },
+    },
+    {
+      name: 'removalReason',
+      type: 'select',
+      label: 'Removal reason',
+      options: [
+        { label: 'Leased', value: 'leased' },
+        { label: 'Lost', value: 'lost' },
+        { label: 'Withdrawn', value: 'withdrawn' },
+      ],
+    },
+    {
+      name: 'leasedTo',
+      type: 'text',
+      label: 'Leased to',
+    },
+    {
+      name: 'leaseAmount',
+      type: 'number',
+      label: 'Lease amount',
+    },
+    {
+      name: 'leaseTerm',
+      type: 'text',
+      label: 'Lease term',
+    },
+    {
       name: 'brokerName',
       type: 'text',
       label: 'Broker name',

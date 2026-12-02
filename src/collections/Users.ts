@@ -165,6 +165,21 @@ export const Users: CollectionConfig = {
       },
     },
     {
+      name: 'standing',
+      type: 'select',
+      label: 'Standing',
+      defaultValue: 'active',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Blocked', value: 'blocked' },
+        { label: 'Suspended', value: 'suspended' },
+      ],
+      access: {
+        create: ({ req: { user } }) => canModerate(user),
+        update: ({ req: { user } }) => canModerate(user),
+      },
+    },
+    {
       name: 'subscriptionStatus',
       type: 'select',
       label: 'Subscription status',

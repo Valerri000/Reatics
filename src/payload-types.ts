@@ -191,6 +191,7 @@ export interface User {
   listsProperties?: boolean | null;
   referralAccepted?: boolean | null;
   verified?: boolean | null;
+  standing?: ('active' | 'blocked' | 'suspended') | null;
   subscriptionStatus?: ('active' | 'past_due' | 'canceled' | 'comped') | null;
   updatedAt: string;
   createdAt: string;
@@ -443,6 +444,11 @@ export interface Listing {
   listingCode?: string | null;
   description?: string | null;
   availability?: ('available' | 'unavailable') | null;
+  approved?: boolean | null;
+  removalReason?: ('leased' | 'lost' | 'withdrawn') | null;
+  leasedTo?: string | null;
+  leaseAmount?: number | null;
+  leaseTerm?: string | null;
   brokerName?: string | null;
   brokerCompany?: string | null;
   brokerPhone?: string | null;
@@ -909,6 +915,7 @@ export interface UsersSelect<T extends boolean = true> {
   listsProperties?: T;
   referralAccepted?: T;
   verified?: T;
+  standing?: T;
   subscriptionStatus?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1062,6 +1069,11 @@ export interface ListingsSelect<T extends boolean = true> {
   listingCode?: T;
   description?: T;
   availability?: T;
+  approved?: T;
+  removalReason?: T;
+  leasedTo?: T;
+  leaseAmount?: T;
+  leaseTerm?: T;
   brokerName?: T;
   brokerCompany?: T;
   brokerPhone?: T;
