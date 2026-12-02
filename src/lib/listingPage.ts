@@ -86,7 +86,9 @@ export function listingRobots(listing: {
   subscriptionStatus?: string | null
   verified?: boolean | null
   published?: boolean | null
+  approved?: boolean | null
 }) {
+  if (listing.approved === false) return 'noindex'
   if (listingUnavailable(listing)) return 'noindex'
   return listing.robots === 'noindex' ? 'noindex' : 'index'
 }
@@ -97,7 +99,9 @@ export function listingOnMap(listing: {
   subscriptionStatus?: string | null
   verified?: boolean | null
   published?: boolean | null
+  approved?: boolean | null
 }) {
+  if (listing.approved === false) return false
   return !listingUnavailable(listing)
 }
 
@@ -110,7 +114,9 @@ export function listingOnSitemap(listing: {
   subscriptionStatus?: string | null
   verified?: boolean | null
   published?: boolean | null
+  approved?: boolean | null
 }) {
+  if (listing.approved === false) return false
   if (listingUnavailable(listing)) return false
   const slug = listing.slug?.trim()
   if (!slug) return false

@@ -14,11 +14,13 @@ export function homeListingRecords<
     subscriptionStatus?: string | null
     verified?: boolean | null
     published?: boolean | null
+    approved?: boolean | null
   },
 >(listings: T[]) {
   return listings
     .filter(
       (listing) =>
+        listing.approved !== false &&
         listing.robots === 'index' &&
         !listingUnavailable(listing) &&
         Boolean(listing.slug?.trim()) &&
