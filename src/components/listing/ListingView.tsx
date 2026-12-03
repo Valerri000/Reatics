@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { ReferralForm } from '@/components/listing/ReferralForm'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { availabilityStackClass, factStackClass } from '@/lib/factStack'
 import { listingPhoneSize } from '@/lib/listingPhone'
@@ -79,12 +80,17 @@ export function ListingView({
         </div>
         <aside className="space-y-6 lg:sticky lg:top-24">
           {listing.coworking ? (
-            <div className="rounded-[2rem] bg-ink p-8 text-white">
-              <p className="m-0 text-[10px] font-black uppercase tracking-[0.2em] text-white/60">Coworking</p>
-              <div className="mt-4">
-                <PhoneNumber tone="white" size={listingPhoneSize} />
+            <>
+              <div className="rounded-[2rem] bg-ink p-8 text-white">
+                <p className="m-0 text-[10px] font-black uppercase tracking-[0.2em] text-white/60">Coworking</p>
+                <div className="mt-4">
+                  <PhoneNumber tone="white" size={listingPhoneSize} />
+                </div>
               </div>
-            </div>
+              <div className="rounded-[2rem] border border-line bg-white p-8">
+                <ReferralForm listing={listing.slug} />
+              </div>
+            </>
           ) : (
             <BrokerCard broker={listing.broker} />
           )}
