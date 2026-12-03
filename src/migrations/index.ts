@@ -18,6 +18,7 @@ import * as migration_20261127_081500_favorites from './20261127_081500_favorite
 import * as migration_20261130_081500_saved_searches from './20261130_081500_saved_searches'
 import * as migration_20261201_081500_broker_profile from './20261201_081500_broker_profile'
 import * as migration_20261202_081500_listing_review from './20261202_081500_listing_review'
+import * as migration_20261203_081500_referrals from './20261203_081500_referrals'
 
 export const migrations = [
   {
@@ -119,5 +120,10 @@ export const migrations = [
     up: migration_20261202_081500_listing_review.up,
     down: migration_20261202_081500_listing_review.down,
     name: '20261202_081500_listing_review',
+  },
+  {
+    up: migration_20261203_081500_referrals.up,
+    down: migration_20261203_081500_referrals.down,
+    name: '20261203_081500_referrals',
   },
 ]

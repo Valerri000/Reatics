@@ -28,6 +28,7 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { PropertyTypes } from './collections/PropertyTypes'
 import { Redirects } from './collections/Redirects'
+import { Referrals } from './collections/Referrals'
 import { ScreeningRequests } from './collections/ScreeningRequests'
 import { SignedDocuments } from './collections/SignedDocuments'
 import { Subscriptions } from './collections/Subscriptions'
@@ -55,6 +56,7 @@ export default buildConfig({
     PropertyTypes,
     Listings,
     ListingReports,
+    Referrals,
     Billing,
     Subscriptions,
     Mailbox,

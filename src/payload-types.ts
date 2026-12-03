@@ -75,6 +75,7 @@ export interface Config {
     'property-types': PropertyType;
     listings: Listing;
     'listing-reports': ListingReport;
+    referrals: Referral;
     billing: Billing;
     subscriptions: Subscription;
     mailbox: Mailbox;
@@ -109,6 +110,7 @@ export interface Config {
     'property-types': PropertyTypesSelect<false> | PropertyTypesSelect<true>;
     listings: ListingsSelect<false> | ListingsSelect<true>;
     'listing-reports': ListingReportsSelect<false> | ListingReportsSelect<true>;
+    referrals: ReferralsSelect<false> | ReferralsSelect<true>;
     billing: BillingSelect<false> | BillingSelect<true>;
     subscriptions: SubscriptionsSelect<false> | SubscriptionsSelect<true>;
     mailbox: MailboxSelect<false> | MailboxSelect<true>;
@@ -491,6 +493,21 @@ export interface ListingReport {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "referrals".
+ */
+export interface Referral {
+  id: number;
+  name: string;
+  email: string;
+  message: string;
+  listing?: (number | null) | Listing;
+  status: 'received' | 'signed' | 'settled';
+  feePercent: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "billing".
  */
 export interface Billing {
@@ -773,6 +790,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'listing-reports';
         value: number | ListingReport;
+      } | null)
+    | ({
+        relationTo: 'referrals';
+        value: number | Referral;
       } | null)
     | ({
         relationTo: 'billing';
@@ -1102,6 +1123,20 @@ export interface ListingReportsSelect<T extends boolean = true> {
   errorType?: T;
   description?: T;
   listing?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "referrals_select".
+ */
+export interface ReferralsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  message?: T;
+  listing?: T;
+  status?: T;
+  feePercent?: T;
   updatedAt?: T;
   createdAt?: T;
 }
