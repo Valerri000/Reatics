@@ -6,6 +6,8 @@ import { Button } from '@/components/Button'
 import { MailIcon, PhoneIcon } from '@/components/icons'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { TextField } from '@/components/auth/TextField'
+import { contactErrors, type ContactErrors } from '@/lib/contactMessage'
+import { sendContactMessage } from '@/lib/sendContactMessage'
 
 export function PhonePanel() {
   const [open, setOpen] = useState(false)
@@ -32,9 +34,37 @@ export function PhonePanel() {
 export function MailPanel() {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState(false)
+  const [pending, setPending] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [errors, setErrors] = useState<ContactErrors>({})
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const input = { name, email, message }
+    const next = contactErrors(input)
+    setErrors(next)
+    if (next.name || next.email || next.message) {
+      setSent(false)
+      return
+    }
+    setPending(true)
+    try {
+      const result = await sendContactMessage(input)
+      if (!result.ok) {
+        setErrors(result.errors)
+        setSent(false)
+        return
+      }
+      setName('')
+      setEmail('')
+      setMessage('')
+      setSent(true)
+    } finally {
+      setPending(false)
+    }
+  }
 
   return (
     <div className="relative">
@@ -46,16 +76,7 @@ export function MailPanel() {
         <MailIcon />
       </button>
       {open ? (
-        <form
-          className="absolute right-0 top-full z-30 w-80 border border-line bg-white p-4"
-          onSubmit={(event) => {
-            event.preventDefault()
-            setSent(true)
-            setName('')
-            setEmail('')
-            setMessage('')
-          }}
-        >
+        <form className="absolute right-0 top-full z-30 w-80 border border-line bg-white p-4" onSubmit={onSubmit}>
           <p className="mb-4 text-base font-bold text-ink">Send us a message</p>
           <div className="space-y-4">
             <TextField
@@ -63,6 +84,7 @@ export function MailPanel() {
               name="name"
               value={name}
               placeholder="Name"
+              error={errors.name}
               onChange={setName}
             />
             <TextField
@@ -71,6 +93,7 @@ export function MailPanel() {
               type="email"
               value={email}
               placeholder="Email address"
+              error={errors.email}
               onChange={setEmail}
             />
             <label className="block">
@@ -80,14 +103,17 @@ export function MailPanel() {
                 value={message}
                 placeholder="Message"
                 onChange={(event) => setMessage(event.target.value)}
-                className="h-28 w-full border border-hairline bg-white px-3 py-3 text-base text-ink outline-none placeholder:text-placeholder"
+                className={`h-28 w-full border bg-white px-3 py-3 text-base text-ink outline-none placeholder:text-placeholder ${
+                  errors.message ? 'border-2 border-brand' : 'border-hairline'
+                }`}
               />
+              {errors.message ? <p className="mt-2 text-sm text-brand">{errors.message}</p> : null}
             </label>
           </div>
-          <Button className="mt-6 w-full" type="submit">
+          <Button className="mt-6 w-full" type="submit" disabled={pending}>
             Send
           </Button>
-          {sent ? <p className="mt-4 text-base text-slate">Message sent.</p> : null}
+          {sent ? <p className="mt-4 text-base text-slate">Your message has been sent.</p> : null}
         </form>
       ) : null}
     </div>

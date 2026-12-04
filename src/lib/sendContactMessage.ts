@@ -2,6 +2,7 @@
 
 import { getPayload } from 'payload'
 
+import { deliverContactMail } from '@/lib/contactMail'
 import { contactErrors, contactPayload, type ContactInput } from '@/lib/contactMessage'
 import config from '@/payload.config'
 
@@ -11,10 +12,13 @@ export async function sendContactMessage(input: ContactInput) {
     return { ok: false as const, errors }
   }
   const payload = await getPayload({ config })
+  const data = contactPayload(input)
   await payload.create({
     collection: 'contact-messages',
-    data: contactPayload(input),
+    data,
     overrideAccess: false,
   })
+  const sent = await deliverContactMail(data, process.env)
+  if (!sent) return { ok: false as const, errors: { message: 'The message could not be sent.' } }
   return { ok: true as const }
 }
