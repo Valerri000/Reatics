@@ -88,8 +88,8 @@ export function ReferralForm({
         />
         {errors.message ? <p className="mt-2 px-1 text-sm text-brand">{errors.message}</p> : null}
       </label>
-      <Button type="submit" disabled={pending}>
-        Send
+      <Button type="submit" disabled={pending} aria-busy={pending}>
+        {pending ? 'Sending...' : 'Send'}
       </Button>
     </form>
   )

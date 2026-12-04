@@ -26,7 +26,7 @@ export function PlacePage({
             <div className="mt-6 max-w-xl text-lg text-slate">
               <FormattedBody value={content} />
             </div>
-            <a href={mapHref} className="mt-8 inline-flex rounded-3xl bg-brand px-8 py-4 text-sm font-black no-underline">
+            <a href={mapHref} className="mt-8 inline-flex rounded-3xl bg-brand px-8 py-4 text-sm font-black no-underline transition-colors hover:bg-brand-deep active:bg-brand-deep">
               <span className="text-white">{mapLabel}</span>
             </a>
           </div>

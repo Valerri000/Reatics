@@ -24,7 +24,7 @@ export function RoleView({ onContinue, onSignIn }: RoleViewProps) {
             key={item.id}
             type="button"
             onClick={() => onContinue(item.id)}
-            className="rounded-[2.5rem] border-2 border-transparent bg-sand p-8 text-left hover:border-brand hover:bg-blue-50"
+            className="rounded-[2.5rem] border-2 border-transparent bg-sand p-8 text-left transition-colors hover:border-brand hover:bg-blue-50 active:border-brand active:bg-blue-50"
           >
             <span className="block text-xl font-black text-ink">{item.title}</span>
             <span className="mt-2 block text-sm font-medium leading-relaxed text-slate">{item.text}</span>
@@ -34,7 +34,7 @@ export function RoleView({ onContinue, onSignIn }: RoleViewProps) {
           </button>
         ))}
       </div>
-      <button className="mt-8 block text-base text-brand" type="button" onClick={onSignIn}>
+      <button className="mt-8 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onSignIn}>
         Already have an account? Sign in
       </button>
     </div>

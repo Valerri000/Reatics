@@ -11,6 +11,15 @@ export default function GlobalError({ reset }: { reset?: () => void }) {
             <button
               type="button"
               onClick={reset}
+              onMouseEnter={(event) => {
+                event.currentTarget.style.background = '#1d4ed8'
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.background = '#2563eb'
+              }}
+              onMouseDown={(event) => {
+                event.currentTarget.style.background = '#1e40af'
+              }}
               style={{
                 marginTop: '24px',
                 height: '48px',
@@ -20,6 +29,7 @@ export default function GlobalError({ reset }: { reset?: () => void }) {
                 background: '#2563eb',
                 color: '#ffffff',
                 fontWeight: 700,
+                cursor: 'pointer',
               }}
             >
               Try again

@@ -26,24 +26,24 @@ export function FavoritesAccount({
       saved={saved}
       signedIn={signedIn}
       notice={notice}
-      onCreate={(name) => {
-        void createFavoriteFolder(name).then((result) => {
+      onCreate={(name) =>
+        createFavoriteFolder(name).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
-      onMove={(id, folderId) => {
-        void moveSavedListing(id, folderId).then((result) => {
+      }
+      onMove={(id, folderId) =>
+        moveSavedListing(id, folderId).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
-      onRemove={(id) => {
-        void removeSavedListing(id).then((result) => {
+      }
+      onRemove={(id) =>
+        removeSavedListing(id).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
+      }
     />
   )
 }

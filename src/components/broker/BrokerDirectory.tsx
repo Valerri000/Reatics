@@ -46,7 +46,7 @@ export function BrokerDirectory({ brokers = [] }: { brokers?: BrokerCard[] }) {
               <a href="mailto:info@reatics.com" className="mt-4 block text-lg font-bold text-white">
                 info@reatics.com
               </a>
-              <Link href="/contact" className="mt-8 inline-flex w-full justify-center rounded-2xl bg-brand px-6 py-4 text-sm font-black no-underline">
+              <Link href="/contact" className="mt-8 inline-flex w-full justify-center rounded-2xl bg-brand px-6 py-4 text-sm font-black no-underline transition-colors hover:bg-brand-deep active:bg-brand-deep">
                 <span className="text-white">Send a message</span>
               </Link>
             </div>

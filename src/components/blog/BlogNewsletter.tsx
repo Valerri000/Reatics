@@ -37,7 +37,7 @@ export function BlogNewsletter() {
               onChange={(event) => setEmail(event.target.value)}
               className="h-14 flex-1 rounded-2xl bg-white px-5 font-bold text-ink outline-none"
             />
-            <button type="submit" className="rounded-2xl bg-brand px-8 py-4 text-sm font-black uppercase tracking-widest text-white">
+            <button type="submit" className="rounded-2xl bg-brand px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-brand-deep active:bg-brand-deep">
               Submit
             </button>
           </form>

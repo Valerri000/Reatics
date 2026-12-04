@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import React, { createContext, useContext, useMemo, useState } from 'react'
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 import { signOut, type AccountUser } from '@/lib/account'
 
@@ -17,6 +17,7 @@ type AuthContextValue = {
   close: () => void
   setView: (view: AuthView) => void
   finishSignIn: () => void
+  replaceUser: (user: AccountUser | null) => void
   signOutUser: () => Promise<void>
 }
 
@@ -34,10 +35,16 @@ export function AuthProvider({
   const router = useRouter()
   const [view, setView] = useState<AuthView | null>(initialToken ? 'reset' : null)
   const [token] = useState(initialToken)
+  const [names, setNames] = useState<{ firstName?: string | null; lastName?: string | null } | null>(null)
+  const account = user && names ? { ...user, firstName: names.firstName, lastName: names.lastName } : user
+
+  useEffect(() => {
+    setNames(null)
+  }, [user?.firstName, user?.lastName])
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user,
+      user: account,
       view,
       token,
       openSignIn: () => setView('sign-in'),
@@ -49,13 +56,17 @@ export function AuthProvider({
         setView(null)
         router.refresh()
       },
+      replaceUser: (next) => {
+        setNames(next ? { firstName: next.firstName, lastName: next.lastName } : null)
+      },
       signOutUser: async () => {
         await signOut()
+        setNames(null)
         setView(null)
         router.refresh()
       },
     }),
-    [router, token, user, view],
+    [account, router, token, view],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

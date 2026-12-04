@@ -18,6 +18,7 @@ export function ListingRemoval({
   const [leaseTerm, setLeaseTerm] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [done, setDone] = useState('')
+  const [pending, setPending] = useState(false)
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -27,7 +28,12 @@ export function ListingRemoval({
     if (Object.keys(found).length > 0) return
     const update = removalUpdate(input)
     if (update.createsLease || update.slug !== slug) return
-    setDone(await onRemove(input))
+    setPending(true)
+    try {
+      setDone(await onRemove(input))
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
@@ -58,8 +64,8 @@ export function ListingRemoval({
               <LeaseField label="Term" name="leaseTerm" value={leaseTerm} error={errors.leaseTerm} onChange={setLeaseTerm} />
             </div>
           ) : null}
-          <Button className="mt-4" type="submit">
-            Remove listing
+          <Button className="mt-4" type="submit" disabled={pending} aria-busy={pending}>
+            {pending ? 'Removing...' : 'Remove listing'}
           </Button>
         </>
       ) : null}

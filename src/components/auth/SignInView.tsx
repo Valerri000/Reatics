@@ -30,6 +30,7 @@ export function SignInView({ onCreateAccount, onForgot, onSuccess }: SignInViewP
   const [emailError, setEmailError] = useState('')
   const [passwordError, setPasswordError] = useState('')
   const [formError, setFormError] = useState('')
+  const [pending, setPending] = useState(false)
   const [lockedUntil, setLockedUntil] = useState(0)
   const [now, setNow] = useState(() => Date.now())
 
@@ -64,20 +65,25 @@ export function SignInView({ onCreateAccount, onForgot, onSuccess }: SignInViewP
     setFormError('')
     if (nextEmailError || nextPasswordError) return
 
-    const result = await signIn(email.trim(), password)
-    if (result.ok) {
-      onSuccess()
-      return
+    setPending(true)
+    try {
+      const result = await signIn(email.trim(), password)
+      if (result.ok) {
+        onSuccess()
+        return
+      }
+      if (result.locked) {
+        const until = Date.now() + LOCK_DURATION_MS
+        sessionStorage.setItem(lockKey, String(until))
+        setLockedUntil(until)
+        setNow(Date.now())
+        setFormError('This account is locked. Try again in 15 minutes.')
+        return
+      }
+      setFormError('Email or password is incorrect.')
+    } finally {
+      setPending(false)
     }
-    if (result.locked) {
-      const until = Date.now() + LOCK_DURATION_MS
-      sessionStorage.setItem(lockKey, String(until))
-      setLockedUntil(until)
-      setNow(Date.now())
-      setFormError('This account is locked. Try again in 15 minutes.')
-      return
-    }
-    setFormError('Email or password is incorrect.')
   }
 
   return (
@@ -130,18 +136,18 @@ export function SignInView({ onCreateAccount, onForgot, onSuccess }: SignInViewP
             error={passwordError}
             invalid={Boolean(formError)}
             aside={
-              <button className="text-[10px] font-black uppercase tracking-widest text-brand" type="button" onClick={onForgot}>
+              <button className="text-[10px] font-black uppercase tracking-widest text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onForgot}>
                 Forgot?
               </button>
             }
             onChange={setPassword}
           />
-          <Button className="w-full" type="submit">
-            Sign in
+          <Button className="w-full" type="submit" disabled={pending || locked} aria-busy={pending}>
+            {pending ? 'Signing in...' : 'Sign in'}
           </Button>
           <p className="pt-2 text-center text-sm font-bold text-slate">
             Don&apos;t have an account?{' '}
-            <button className="text-brand" type="button" onClick={onCreateAccount}>
+            <button className="text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onCreateAccount}>
               Create an account
             </button>
           </p>

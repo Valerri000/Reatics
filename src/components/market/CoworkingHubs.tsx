@@ -75,7 +75,7 @@ function HubCard({
         <button
           type="button"
           aria-label="Save listing"
-          className="absolute right-8 top-8 flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-slate-400 backdrop-blur-md hover:text-brand"
+          className="absolute right-8 top-8 flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-slate-400 backdrop-blur-md transition-transform hover:scale-105 hover:text-brand active:scale-95"
           onClick={() => {
             if (!auth.user) {
               auth.openSignIn()
@@ -97,8 +97,8 @@ function HubCard({
             <span className="mb-1 text-[9px] font-black uppercase tracking-widest text-slate-300">Direct Line</span>
             <PhoneNumber size="md" tone="ink" className="text-sm font-black" />
           </div>
-          <Link href={href} className="group rounded-2xl bg-blue-50 px-6 py-3 no-underline hover:bg-brand">
-            <span className="text-[10px] font-black uppercase tracking-widest text-brand group-hover:text-white">
+          <Link href={href} className="group rounded-2xl bg-blue-50 px-6 py-3 no-underline transition-colors hover:bg-brand active:bg-brand">
+            <span className="text-[10px] font-black uppercase tracking-widest text-brand group-hover:text-white group-active:text-white">
               Book Tour
             </span>
           </Link>

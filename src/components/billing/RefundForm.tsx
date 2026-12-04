@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 
+import { brandButton } from '@/lib/buttonStyles'
 import { issueRefund } from '@/lib/issueRefund'
 import { refundCopy } from '@/lib/refundCopy'
 
@@ -9,12 +10,18 @@ export function RefundForm({ initial }: { initial: string }) {
   const [chargeId, setChargeId] = useState('')
   const [amount, setAmount] = useState('')
   const [message, setMessage] = useState(initial)
+  const [pending, setPending] = useState(false)
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    const cents = Number(amount)
-    const result = await issueRefund(chargeId, cents)
-    setMessage(result.message)
+    setPending(true)
+    try {
+      const cents = Number(amount)
+      const result = await issueRefund(chargeId, cents)
+      setMessage(result.message)
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
@@ -37,8 +44,13 @@ export function RefundForm({ initial }: { initial: string }) {
             className="mt-2 h-12 w-full rounded-lg border border-line px-4 text-base font-medium text-ink"
           />
         </label>
-        <button type="submit" className="inline-flex h-12 items-center justify-center rounded-lg bg-brand px-6 text-base font-bold">
-          <span className="text-white">{refundCopy.submit}</span>
+        <button
+          type="submit"
+          disabled={pending}
+          aria-busy={pending}
+          className={`inline-flex h-12 items-center justify-center rounded-lg px-6 text-base font-bold ${brandButton}`}
+        >
+          <span className="text-white">{pending ? 'Saving...' : refundCopy.submit}</span>
         </button>
         {message ? <p className="m-0 text-base font-bold text-ink">{message}</p> : null}
       </div>

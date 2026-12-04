@@ -131,14 +131,14 @@ export function MapSearch({
             <div className="mt-5 grid grid-cols-2 gap-1 rounded-2xl bg-mist p-1">
               <button
                 type="button"
-                className={`rounded-xl px-3 py-2.5 text-sm font-bold ${view === 'map' ? 'bg-brand text-white shadow' : 'text-slate'}`}
+                className={`rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${view === 'map' ? 'bg-brand text-white shadow hover:bg-brand-deep active:bg-brand-deep' : 'text-slate hover:bg-white hover:text-ink active:bg-white'}`}
                 onClick={() => setView('map')}
               >
                 Map
               </button>
               <button
                 type="button"
-                className={`rounded-xl px-3 py-2.5 text-sm font-bold ${view === 'list' ? 'bg-brand text-white shadow' : 'text-slate'}`}
+                className={`rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${view === 'list' ? 'bg-brand text-white shadow hover:bg-brand-deep active:bg-brand-deep' : 'text-slate hover:bg-white hover:text-ink active:bg-white'}`}
                 onClick={() => setView('list')}
               >
                 List
@@ -238,7 +238,7 @@ export function MapSearch({
               </Field>
               <button
                 type="submit"
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-3.5 text-sm font-black text-white hover:bg-brand-deep"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-3.5 text-sm font-black text-white transition-colors hover:bg-brand-deep active:bg-brand-deep"
               >
                 <span aria-hidden>⌕</span>
                 Search Properties
@@ -246,7 +246,7 @@ export function MapSearch({
             </form>
             <button
               type="button"
-              className="mt-3 w-full text-center text-sm font-bold text-brand"
+              className="mt-3 w-full text-center text-sm font-bold text-brand transition-colors hover:text-brand-deep active:text-brand-deep"
               onClick={clearAll}
             >
               Clear All
@@ -330,7 +330,7 @@ export function MapSearch({
           </div>
           <button
             type="button"
-            className="rounded-2xl bg-white px-5 py-3 text-sm font-black text-ink shadow md:px-6 md:py-4"
+            className="rounded-2xl bg-white px-5 py-3 text-sm font-black text-ink shadow transition-colors hover:bg-sand active:bg-sand md:px-6 md:py-4"
             onClick={() => setOpen((value) => !value)}
           >
             {open ? 'Hide Results' : 'Show Results'}
@@ -373,7 +373,7 @@ function MapButton({
       type="button"
       aria-label={label}
       data-drawn-points={mark}
-      className="h-12 w-12 rounded-2xl bg-white text-lg font-bold text-ink shadow"
+      className="h-12 w-12 rounded-2xl bg-white text-lg font-bold text-ink shadow transition-colors hover:bg-sand active:bg-sand"
       onClick={onClick}
     >
       {children}

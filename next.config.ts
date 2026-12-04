@@ -10,6 +10,12 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '12mb',
+    },
+    proxyClientMaxBodySize: '12mb',
+  },
   async headers() {
     return [
       {

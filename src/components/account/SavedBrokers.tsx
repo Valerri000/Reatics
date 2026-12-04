@@ -10,7 +10,7 @@ export function SavedBrokers() {
           <p className="m-0 mt-3 text-base font-medium text-slate">Brokers you save will appear on this page.</p>
           <Link
             href="/brokers"
-            className="mt-8 inline-flex rounded-2xl bg-brand px-6 py-4 text-sm font-black no-underline"
+            className="mt-8 inline-flex rounded-2xl bg-brand px-6 py-4 text-sm font-black no-underline transition-colors hover:bg-brand-deep active:bg-brand-deep"
           >
             <span className="text-white">Find a broker</span>
           </Link>

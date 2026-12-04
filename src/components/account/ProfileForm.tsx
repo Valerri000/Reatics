@@ -1,5 +1,6 @@
 import React from 'react'
 
+import { brandButton } from '@/lib/buttonStyles'
 import { dashboardCopy } from '@/lib/dashboardCopy'
 import { dashboardFrame } from '@/lib/dashboardLayout'
 import type { BrokerProfileView } from '@/lib/brokerProfile'
@@ -9,10 +10,12 @@ const fieldClass = 'mt-2 w-full rounded-2xl border border-line bg-white px-4 py-
 export function ProfileForm({
   profile,
   message,
+  pending = false,
   onSubmit,
 }: {
   profile: BrokerProfileView
   message: string
+  pending?: boolean
   onSubmit: (formData: FormData) => void
 }) {
   const empty = !profile.name && !profile.title && !profile.bio && !profile.photoUrl && !profile.company
@@ -80,8 +83,13 @@ export function ProfileForm({
             Photo
             <input className="mt-2 block text-sm text-ink" name="photo" type="file" accept="image/*" />
           </label>
-          <button type="submit" className="rounded-2xl bg-brand px-6 py-4 text-sm font-black md:col-span-2">
-            <span className="text-white">Save profile</span>
+          <button
+            type="submit"
+            disabled={pending}
+            aria-busy={pending}
+            className={`rounded-2xl px-6 py-4 text-sm font-black md:col-span-2 ${brandButton}`}
+          >
+            <span className="text-white">{pending ? 'Saving...' : 'Save profile'}</span>
           </button>
         </form>
         {message ? <p className="m-0 mt-4 text-sm font-medium text-slate">{message}</p> : null}

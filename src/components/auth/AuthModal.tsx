@@ -56,7 +56,7 @@ export function AuthModal() {
       >
         <div className="h-full overflow-y-auto p-8 md:h-auto md:max-h-[90vh] md:p-12">
         <button
-          className="absolute right-8 top-8 z-10 flex h-10 w-10 items-center justify-center text-gray hover:text-ink"
+          className="absolute right-8 top-8 z-10 flex h-10 w-10 items-center justify-center text-gray transition-colors hover:text-ink active:text-brand"
           aria-label="Close"
           onClick={auth.close}
         >

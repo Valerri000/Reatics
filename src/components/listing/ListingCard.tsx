@@ -115,7 +115,7 @@ export function ListingCard({
         {showRate && rate != null ? (
           <button
             type="button"
-            className="mt-1 block text-sm text-gray"
+            className="mt-1 block text-sm text-gray transition-colors hover:text-brand active:text-brand"
             onClick={() => setRatePeriod((period) => (period === 'year' ? 'month' : 'year'))}
           >
             {formatRate(rate, ratePeriod)}
@@ -142,6 +142,7 @@ export function ContactPanel({ listingHref = '' }: { listingHref?: string }) {
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({})
+  const [pending, setPending] = useState(false)
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -151,22 +152,27 @@ export function ContactPanel({ listingHref = '' }: { listingHref?: string }) {
     if (!message.trim()) next.message = 'Enter your message.'
     setErrors(next)
     if (Object.keys(next).length > 0) return
-    if (listingHref) {
-      const { sendListingContact } = await import('@/lib/sendListingContact')
-      const result = await sendListingContact({ name, email, message, listing: listingHref })
-      if (!result.ok) return
+    setPending(true)
+    try {
+      if (listingHref) {
+        const { sendListingContact } = await import('@/lib/sendListingContact')
+        const result = await sendListingContact({ name, email, message, listing: listingHref })
+        if (!result.ok) return
+      }
+      setName('')
+      setEmail('')
+      setMessage('')
+      setSent(true)
+    } finally {
+      setPending(false)
     }
-    setName('')
-    setEmail('')
-    setMessage('')
-    setSent(true)
   }
 
   return (
     <div>
       <button
         type="button"
-        className="text-base font-bold text-accent"
+        className="text-base font-bold text-accent transition-colors hover:text-brand-deep active:text-brand-deep"
         onClick={() => setOpen((value) => !value)}
       >
         Contact
@@ -176,7 +182,7 @@ export function ContactPanel({ listingHref = '' }: { listingHref?: string }) {
           <button
             type="button"
             aria-label="Close"
-            className="absolute right-4 top-4 text-ink md:hidden"
+            className="absolute right-4 top-4 text-ink transition-colors hover:text-brand active:text-brand md:hidden"
             onClick={() => setOpen(false)}
           >
             <CloseIcon />
@@ -234,8 +240,8 @@ export function ContactPanel({ listingHref = '' }: { listingHref?: string }) {
                   ) : null}
                 </label>
               </div>
-              <Button className="mt-6 w-full" type="submit">
-                Send
+              <Button className="mt-6 w-full" type="submit" disabled={pending} aria-busy={pending}>
+                {pending ? 'Sending...' : 'Send'}
               </Button>
             </form>
           )}

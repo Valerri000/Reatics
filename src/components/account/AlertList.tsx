@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 
 import { alertCadences, alertMonths, type AlertCadence, type AlertMonths } from '@/lib/alertSchedule'
+import { brandButton, lineButton } from '@/lib/buttonStyles'
 import { searchCopy } from '@/lib/searchCopy'
 import { searchLayout } from '@/lib/searchLayout'
 
@@ -28,10 +29,11 @@ export function AlertList({
 }: {
   alerts: AlertItem[]
   notice: string
-  onUpdate: (id: string, cadence: AlertCadence, months: AlertMonths) => void
-  onDelete: (id: string) => void
+  onUpdate: (id: string, cadence: AlertCadence, months: AlertMonths) => void | Promise<void>
+  onDelete: (id: string) => void | Promise<void>
 }) {
   const [pending, setPending] = useState('')
+  const [busy, setBusy] = useState('')
   const [drafts, setDrafts] = useState<Record<string, { cadence: AlertCadence; months: AlertMonths }>>({})
 
   return (
@@ -86,25 +88,35 @@ export function AlertList({
               </label>
               <button
                 type="button"
-                onClick={() => onUpdate(alert.id, draft.cadence, draft.months)}
-                className="mt-3 rounded-lg bg-brand px-4 py-2 text-sm font-bold"
+                disabled={busy === `save:${alert.id}`}
+                aria-busy={busy === `save:${alert.id}`}
+                onClick={() => {
+                  setBusy(`save:${alert.id}`)
+                  void Promise.resolve(onUpdate(alert.id, draft.cadence, draft.months)).finally(() => setBusy(''))
+                }}
+                className={`mt-3 rounded-lg px-4 py-2 text-sm font-bold ${brandButton}`}
               >
-                <span className="text-white">{searchCopy.edit}</span>
+                <span className="text-white">{busy === `save:${alert.id}` ? 'Saving...' : searchCopy.edit}</span>
               </button>
               {pending === alert.id ? (
                 <div className="mt-4">
                   <p className="m-0 text-base font-semibold text-ink">{searchCopy.deleteAlert}</p>
                   <button
                     type="button"
-                    onClick={() => onDelete(alert.id)}
-                    className="mt-3 rounded-lg bg-brand px-4 py-2 text-sm font-bold"
+                    disabled={busy === `delete:${alert.id}`}
+                    aria-busy={busy === `delete:${alert.id}`}
+                    onClick={() => {
+                      setBusy(`delete:${alert.id}`)
+                      void Promise.resolve(onDelete(alert.id)).finally(() => setBusy(''))
+                    }}
+                    className={`mt-3 rounded-lg px-4 py-2 text-sm font-bold ${brandButton}`}
                   >
-                    <span className="text-white">{searchCopy.confirm}</span>
+                    <span className="text-white">{busy === `delete:${alert.id}` ? 'Deleting...' : searchCopy.confirm}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setPending('')}
-                    className="mt-3 ml-3 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink"
+                    className={`mt-3 ml-3 rounded-lg px-4 py-2 text-sm font-bold ${lineButton}`}
                   >
                     {searchCopy.cancel}
                   </button>
@@ -113,7 +125,7 @@ export function AlertList({
                 <button
                   type="button"
                   onClick={() => setPending(alert.id)}
-                  className="mt-4 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink"
+                  className={`mt-4 rounded-lg px-4 py-2 text-sm font-bold ${lineButton}`}
                 >
                   {searchCopy.remove}
                 </button>

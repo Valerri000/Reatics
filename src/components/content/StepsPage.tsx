@@ -71,10 +71,10 @@ export function StepsPage({
             Search published listings, or send a message to the office.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-4 md:flex-row">
-            <Link href="/featured" className="rounded-full bg-brand px-10 py-4 text-sm font-black uppercase tracking-widest no-underline">
+            <Link href="/featured" className="rounded-full bg-brand px-10 py-4 text-sm font-black uppercase tracking-widest no-underline transition-colors hover:bg-brand-deep active:bg-brand-deep">
               <span className="text-white">Search listings</span>
             </Link>
-            <Link href="/contact" className="rounded-full border border-white/20 px-10 py-4 text-sm font-black uppercase tracking-widest no-underline">
+            <Link href="/contact" className="rounded-full border border-white/20 px-10 py-4 text-sm font-black uppercase tracking-widest no-underline transition-colors hover:bg-white/10 active:bg-white/20">
               <span className="text-white">Contact</span>
             </Link>
           </div>

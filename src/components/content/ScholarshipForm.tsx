@@ -66,9 +66,10 @@ export function ScholarshipForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-[2rem] bg-ink px-6 py-5 text-lg font-black text-white disabled:bg-line disabled:text-placeholder"
+        aria-busy={pending}
+        className="rounded-[2rem] bg-ink px-6 py-5 text-lg font-black text-white transition-colors hover:bg-brand active:bg-brand disabled:cursor-wait disabled:bg-brand disabled:hover:bg-brand"
       >
-        Send message
+        {pending ? 'Sending...' : 'Send message'}
       </button>
     </form>
   )

@@ -18,7 +18,8 @@ type PageMenuProps = {
   onSignOut: () => void
 }
 
-const rowClass = 'flex h-11 w-full items-center text-left text-base font-medium text-ink hover:text-brand'
+const rowClass =
+  'flex h-11 w-full items-center text-left text-base font-medium text-ink transition-colors hover:text-brand active:text-brand-deep'
 
 export function PageMenu({
   open,
@@ -37,7 +38,7 @@ export function PageMenu({
       <aside className="relative flex h-full w-full max-w-sm flex-col bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
           <Wordmark />
-          <button className="text-slate hover:text-ink" aria-label="Close menu" onClick={onClose}>
+          <button className="text-slate transition-colors hover:text-ink active:text-brand" aria-label="Close menu" onClick={onClose}>
             <CloseIcon className="h-6 w-6" />
           </button>
         </div>
@@ -45,14 +46,14 @@ export function PageMenu({
           <div className="grid gap-3">
             {showAddListing ? (
               <button
-                className="flex h-12 items-center justify-center rounded-xl bg-brand text-base font-bold text-white hover:bg-brand-deep"
+                className="flex h-12 items-center justify-center rounded-xl bg-brand text-base font-bold text-white transition-colors hover:bg-brand-deep active:bg-brand-deep"
                 onClick={onAddListing}
               >
                 Add a Listing
               </button>
             ) : null}
             <Link
-              className="flex h-12 items-center justify-center rounded-xl border border-brand text-base font-bold text-brand"
+              className="flex h-12 items-center justify-center rounded-xl border border-brand text-base font-bold text-brand transition-colors hover:bg-blue-50 active:bg-blue-50"
               href="/brokers"
               onClick={onClose}
             >

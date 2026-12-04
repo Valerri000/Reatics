@@ -78,4 +78,15 @@ describe('header message', () => {
     expect(view.container.textContent).toContain('Your message has been sent.')
     view.cleanup()
   })
+
+  it('closes from the panel', async () => {
+    const view = await openPanel()
+    const close = view.container.querySelector('button[aria-label="Close"]')
+    await act(async () => {
+      close?.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    })
+    expect(view.container.querySelector('form')).toBeNull()
+    expect(view.container.textContent).not.toContain('Send us a message')
+    view.cleanup()
+  })
 })

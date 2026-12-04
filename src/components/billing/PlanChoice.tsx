@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 
+import { brandButton } from '@/lib/buttonStyles'
 import type { AccountUser } from '@/lib/account'
 import { plans } from '@/lib/plans'
 import { planChoiceCopy } from '@/lib/planChoiceCopy'
@@ -64,15 +65,16 @@ export function PlanChoice({
                   type="button"
                   disabled={pending === plan.id}
                   onClick={() => pay(plan.id)}
-                  className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand px-6 text-base font-bold disabled:bg-line md:w-auto"
+                  aria-busy={pending === plan.id}
+                  className={`mt-6 inline-flex h-12 w-full items-center justify-center rounded-lg px-6 text-base font-bold md:w-auto ${brandButton}`}
                 >
-                  <span className="text-white">{planChoiceCopy.pay}</span>
+                  <span className="text-white">{pending === plan.id ? 'Opening...' : planChoiceCopy.pay}</span>
                 </button>
               ) : plan.checkout ? (
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand px-6 text-base font-bold md:w-auto"
+                  className={`mt-6 inline-flex h-12 w-full items-center justify-center rounded-lg px-6 text-base font-bold md:w-auto ${brandButton}`}
                 >
                   <span className="text-white">{planChoiceCopy.signIn}</span>
                 </button>

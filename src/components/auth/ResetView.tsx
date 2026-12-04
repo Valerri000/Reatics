@@ -24,6 +24,7 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
   const [tokenError, setTokenError] = useState('')
   const [passwordError, setPasswordError] = useState('')
   const [confirmError, setConfirmError] = useState('')
+  const [pending, setPending] = useState(false)
 
   async function sendLink(event?: React.FormEvent) {
     event?.preventDefault()
@@ -32,8 +33,13 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
       return
     }
     setEmailError('')
-    await requestPasswordReset(email.trim())
-    setStep('sent')
+    setPending(true)
+    try {
+      await requestPasswordReset(email.trim())
+      setStep('sent')
+    } finally {
+      setPending(false)
+    }
   }
 
   async function savePassword(event: React.FormEvent) {
@@ -52,12 +58,17 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
     setConfirmError(nextConfirmError)
     if (nextTokenError || nextPasswordError || nextConfirmError) return
 
-    const result = await saveNewPassword(token.trim(), password)
-    if (!result.ok) {
-      setTokenError(result.message)
-      return
+    setPending(true)
+    try {
+      const result = await saveNewPassword(token.trim(), password)
+      if (!result.ok) {
+        setTokenError(result.message)
+        return
+      }
+      setStep('done')
+    } finally {
+      setPending(false)
     }
-    setStep('done')
   }
 
   if (step === 'done') {
@@ -84,13 +95,14 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
           to your email.
         </p>
         <button
-          className="mt-4 block text-base text-brand"
+          className="mt-4 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep disabled:cursor-wait"
           type="button"
+          disabled={pending}
           onClick={() => void sendLink()}
         >
-          Resend link
+          {pending ? 'Sending...' : 'Resend link'}
         </button>
-        <button className="mt-2 block text-base text-brand" type="button" onClick={onSignIn}>
+        <button className="mt-2 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onSignIn}>
           Back to sign in
         </button>
       </div>
@@ -133,8 +145,8 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
             onChange={setConfirm}
           />
         </div>
-        <Button className="mt-6 w-full" type="submit">
-          Save password
+        <Button className="mt-6 w-full" type="submit" disabled={pending} aria-busy={pending}>
+          {pending ? 'Saving...' : 'Save password'}
         </Button>
       </form>
     )
@@ -156,10 +168,10 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
           onChange={setEmail}
         />
       </div>
-      <Button className="mt-6 w-full" type="submit">
-        Send link
+      <Button className="mt-6 w-full" type="submit" disabled={pending} aria-busy={pending}>
+        {pending ? 'Sending...' : 'Send link'}
       </Button>
-      <button className="mt-4 block text-base text-brand" type="button" onClick={onSignIn}>
+      <button className="mt-4 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onSignIn}>
         Back to sign in
       </button>
     </form>

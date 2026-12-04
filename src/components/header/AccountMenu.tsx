@@ -29,7 +29,7 @@ export function AccountMenu({ user, onSignOut }: AccountMenuProps) {
   return (
     <div className="relative" ref={menuRef}>
       <button
-        className="inline-flex items-center gap-1 text-[16px] font-bold text-ink"
+        className="inline-flex items-center gap-1 text-[16px] font-bold text-ink transition-colors hover:text-brand active:text-brand-deep"
         onClick={() => setOpen((value) => !value)}
       >
         {user.firstName || 'Account'}
@@ -39,7 +39,7 @@ export function AccountMenu({ user, onSignOut }: AccountMenuProps) {
         <div className="absolute right-0 top-full z-30 mt-2 w-60 border border-line bg-white">
           {links.map((item) => (
             <Link
-              className="flex h-[44px] items-center px-4 text-[16px] text-ink"
+              className="flex h-[44px] items-center px-4 text-[16px] text-ink transition-colors hover:bg-sand hover:text-brand active:bg-sand"
               href={item.href}
               key={item.href}
               onClick={() => setOpen(false)}
@@ -48,7 +48,7 @@ export function AccountMenu({ user, onSignOut }: AccountMenuProps) {
             </Link>
           ))}
           <button
-            className="flex h-[44px] w-full items-center border-t border-line px-4 text-left text-[16px] text-slate"
+            className="flex h-[44px] w-full items-center border-t border-line px-4 text-left text-[16px] text-slate transition-colors hover:bg-sand hover:text-ink active:bg-sand"
             onClick={onSignOut}
           >
             Sign out

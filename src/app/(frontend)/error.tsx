@@ -8,7 +8,7 @@ export default function PublicError({ reset }: { reset?: () => void }) {
       {reset ? (
         <button
           type="button"
-          className="mt-6 inline-flex h-12 items-center rounded-lg bg-brand px-6 text-base font-bold text-white"
+          className="mt-6 inline-flex h-12 items-center rounded-lg bg-brand px-6 text-base font-bold text-white transition-colors hover:bg-brand-deep active:bg-brand-deep"
           onClick={reset}
         >
           Try again

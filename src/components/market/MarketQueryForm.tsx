@@ -18,8 +18,8 @@ export function MarketQueryForm({
   const [choice, setChoice] = useState(mode === 'coworking' ? coworkingUses[0] : 'sale')
   const coworking = mode === 'coworking'
   const accent = coworking
-    ? 'rounded-[2rem] bg-brand px-10 py-5 shadow-xl shadow-brand/20 hover:bg-brand-deep'
-    : 'rounded-[1.5rem] bg-ink px-8 py-4 hover:bg-brand'
+    ? 'rounded-[2rem] bg-brand px-10 py-5 shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep'
+    : 'rounded-[1.5rem] bg-ink px-8 py-4 transition-colors hover:bg-brand active:bg-brand'
   const shell = coworking
     ? 'glass-red max-w-3xl rounded-[2.5rem] shadow-2xl ring-1 ring-white'
     : 'max-w-3xl rounded-[2rem] bg-white/80 shadow-xl ring-1 ring-white'

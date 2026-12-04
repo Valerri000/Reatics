@@ -27,6 +27,7 @@ export function StaffQueues({
   onStanding: (id: number, standing: AccountStanding) => Promise<void>
 }) {
   const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState('')
   if (!allowed) {
     return (
       <section className={wizardFrame}>
@@ -47,14 +48,37 @@ export function StaffQueues({
             <div key={listing.id} className="flex flex-col gap-3 border-t border-line py-4 md:flex-row md:items-center md:justify-between">
               <p className="m-0 font-bold text-ink">{listing.title}</p>
               <div className="flex gap-2">
-                <Button type="button" onClick={() => void run(onListing(listing.id, 'approve'), 'Listing approved.', setNotice)}>
-                  Approve
+                <Button
+                  type="button"
+                  disabled={busy === `approve:${listing.id}`}
+                  aria-busy={busy === `approve:${listing.id}`}
+                  onClick={() =>
+                    void run(`approve:${listing.id}`, onListing(listing.id, 'approve'), 'Listing approved.', setNotice, setBusy)
+                  }
+                >
+                  {busy === `approve:${listing.id}` ? 'Working...' : 'Approve'}
                 </Button>
-                <Button type="button" variant="secondary" onClick={() => void run(onListing(listing.id, 'edit'), 'Listing opened for edit.', setNotice)}>
-                  Edit
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={busy === `edit:${listing.id}`}
+                  aria-busy={busy === `edit:${listing.id}`}
+                  onClick={() =>
+                    void run(`edit:${listing.id}`, onListing(listing.id, 'edit'), 'Listing opened for edit.', setNotice, setBusy)
+                  }
+                >
+                  {busy === `edit:${listing.id}` ? 'Working...' : 'Edit'}
                 </Button>
-                <Button type="button" variant="secondary" onClick={() => void run(onListing(listing.id, 'delete'), 'Listing deleted.', setNotice)}>
-                  Delete
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={busy === `delete:${listing.id}`}
+                  aria-busy={busy === `delete:${listing.id}`}
+                  onClick={() =>
+                    void run(`delete:${listing.id}`, onListing(listing.id, 'delete'), 'Listing deleted.', setNotice, setBusy)
+                  }
+                >
+                  {busy === `delete:${listing.id}` ? 'Working...' : 'Delete'}
                 </Button>
               </div>
             </div>
@@ -75,11 +99,33 @@ export function StaffQueues({
             <div key={user.id} className="flex flex-col gap-3 border-t border-line py-4 md:flex-row md:items-center md:justify-between">
               <p className="m-0 font-bold text-ink">{user.email}</p>
               <div className="flex gap-2">
-                <Button type="button" variant="secondary" onClick={() => void run(onStanding(user.id, nextStanding('block')), 'User blocked.', setNotice)}>
-                  Block
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={busy === `block:${user.id}`}
+                  aria-busy={busy === `block:${user.id}`}
+                  onClick={() =>
+                    void run(`block:${user.id}`, onStanding(user.id, nextStanding('block')), 'User blocked.', setNotice, setBusy)
+                  }
+                >
+                  {busy === `block:${user.id}` ? 'Working...' : 'Block'}
                 </Button>
-                <Button type="button" variant="secondary" onClick={() => void run(onStanding(user.id, nextStanding('suspend')), 'User suspended.', setNotice)}>
-                  Suspend
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={busy === `suspend:${user.id}`}
+                  aria-busy={busy === `suspend:${user.id}`}
+                  onClick={() =>
+                    void run(
+                      `suspend:${user.id}`,
+                      onStanding(user.id, nextStanding('suspend')),
+                      'User suspended.',
+                      setNotice,
+                      setBusy,
+                    )
+                  }
+                >
+                  {busy === `suspend:${user.id}` ? 'Working...' : 'Suspend'}
                 </Button>
               </div>
             </div>
@@ -90,9 +136,20 @@ export function StaffQueues({
   )
 }
 
-async function run(work: Promise<void>, message: string, setNotice: (value: string) => void) {
-  await work
-  setNotice(message)
+async function run(
+  key: string,
+  work: Promise<void>,
+  message: string,
+  setNotice: (value: string) => void,
+  setBusy: (value: string) => void,
+) {
+  setBusy(key)
+  try {
+    await work
+    setNotice(message)
+  } finally {
+    setBusy('')
+  }
 }
 
 function QueueCard({ title, children }: { title: string; children: React.ReactNode }) {

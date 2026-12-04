@@ -71,7 +71,7 @@ export function CoworkingMarket({ listings }: { listings: PlaceListing[] }) {
               </h2>
               <p className="m-0 text-lg font-bold text-slate-400">The latest flexible workspace availability updated 15 minutes ago.</p>
             </div>
-            <a href="#cowork-search" className="rounded-full bg-brand px-10 py-5 no-underline shadow-2xl shadow-brand/20 hover:bg-brand-deep">
+            <a href="#cowork-search" className="rounded-full bg-brand px-10 py-5 no-underline shadow-2xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep">
               <span className="text-xs font-black uppercase tracking-widest text-white">Refine Search</span>
             </a>
           </div>

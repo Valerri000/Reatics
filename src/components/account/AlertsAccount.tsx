@@ -15,18 +15,18 @@ export function AlertsAccount({ alerts }: { alerts: AlertItem[] }) {
     <AlertList
       alerts={alerts}
       notice={notice}
-      onUpdate={(id, cadence: AlertCadence, months: AlertMonths) => {
-        void updateSearchAlert(id, cadence, months).then((result) => {
+      onUpdate={(id, cadence: AlertCadence, months: AlertMonths) =>
+        updateSearchAlert(id, cadence, months).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
-      onDelete={(id) => {
-        void deleteSearchAlert(id).then((result) => {
+      }
+      onDelete={(id) =>
+        deleteSearchAlert(id).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
+      }
     />
   )
 }

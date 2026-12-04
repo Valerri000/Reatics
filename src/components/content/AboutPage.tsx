@@ -84,7 +84,7 @@ export function AboutPage({ h1, content }: { h1: string; content?: RichTextBody 
             <div className="mt-6">
               <PhoneNumber tone="ink" />
             </div>
-            <Link href="/contact" className="mt-10 inline-flex w-fit rounded-3xl bg-brand px-8 py-4 text-sm font-black no-underline">
+            <Link href="/contact" className="mt-10 inline-flex w-fit rounded-3xl bg-brand px-8 py-4 text-sm font-black no-underline transition-colors hover:bg-brand-deep active:bg-brand-deep">
               <span className="text-white">Send a message</span>
             </Link>
           </div>

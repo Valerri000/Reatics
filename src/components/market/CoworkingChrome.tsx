@@ -37,7 +37,7 @@ export function CoworkingHeader() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6 md:gap-12">
             <button
-              className="flex h-10 w-10 items-center justify-center text-slate-500 md:hidden"
+              className="flex h-10 w-10 items-center justify-center text-slate-500 transition-colors hover:text-brand active:text-brand md:hidden"
               aria-label="Open menu"
               onClick={() => setMenuOpen(true)}
             >
@@ -70,12 +70,12 @@ export function CoworkingHeader() {
               <span className="text-xs font-black uppercase tracking-widest text-brand">1-888-518-9168</span>
             </a>
             {user ? (
-              <Link href="/account/profile" className="rounded-full bg-brand px-8 py-2.5 text-sm font-black no-underline shadow-xl shadow-brand/20 hover:bg-brand-deep">
+              <Link href="/account/profile" className="rounded-full bg-brand px-8 py-2.5 text-sm font-black no-underline shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep">
                 <span className="text-white">{user.firstName || 'Account'}</span>
               </Link>
             ) : (
               <button
-                className="rounded-full bg-brand px-8 py-2.5 text-sm font-black text-white shadow-xl shadow-brand/20 hover:bg-brand-deep"
+                className="rounded-full bg-brand px-8 py-2.5 text-sm font-black text-white shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep"
                 onClick={auth.openSignIn}
               >
                 Login

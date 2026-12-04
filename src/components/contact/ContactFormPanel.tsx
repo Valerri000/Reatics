@@ -1,3 +1,4 @@
+import { brandButton } from '@/lib/buttonStyles'
 import React from 'react'
 
 import type { ContactErrors, ContactInput } from '@/lib/contactMessage'
@@ -55,9 +56,10 @@ export function ContactFormPanel({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-12 w-fit items-center justify-center rounded-lg bg-brand px-6 text-base font-bold text-white disabled:bg-line disabled:text-placeholder"
+        aria-busy={pending}
+        className={`inline-flex h-12 w-fit items-center justify-center rounded-lg px-6 text-base font-bold text-white ${brandButton}`}
       >
-        Send message
+        {pending ? 'Sending...' : 'Send message'}
       </button>
     </form>
   )

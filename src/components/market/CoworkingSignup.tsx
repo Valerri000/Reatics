@@ -39,7 +39,7 @@ export function CoworkingSignup() {
           </ul>
           <button
             type="button"
-            className="rounded-full bg-white px-12 py-6 text-sm font-black uppercase tracking-widest text-brand shadow-2xl hover:bg-blue-50"
+            className="rounded-full bg-white px-12 py-6 text-sm font-black uppercase tracking-widest text-brand shadow-2xl transition-colors hover:bg-blue-50 active:bg-blue-50"
             onClick={auth.openRegister}
           >
             Get Started Today
@@ -75,7 +75,7 @@ export function CoworkingSignup() {
               />
               <button
                 type="submit"
-                className="w-full rounded-2xl bg-white py-5 text-xs font-black uppercase tracking-widest text-brand hover:bg-blue-50"
+                className="w-full rounded-2xl bg-white py-5 text-xs font-black uppercase tracking-widest text-brand transition-colors hover:bg-blue-50 active:bg-blue-50"
               >
                 Submit for Review
               </button>

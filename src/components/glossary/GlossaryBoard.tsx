@@ -64,7 +64,7 @@ export function GlossaryBoard({ terms }: { terms: GlossaryCard[] }) {
                           key={term.href}
                           type="button"
                           onClick={() => setSelected(term.href)}
-                          className="block w-full rounded-3xl bg-sand p-6 text-left"
+                          className="block w-full rounded-3xl border border-transparent bg-sand p-6 text-left transition-colors hover:border-brand hover:bg-white active:border-brand active:bg-white"
                         >
                           <span className="block text-2xl font-black text-ink">{term.term}</span>
                           {term.line ? <span className="mt-2 block text-base text-slate">{term.line}</span> : null}
@@ -85,7 +85,7 @@ export function GlossaryBoard({ terms }: { terms: GlossaryCard[] }) {
                 <Link href={active.href} className="mt-6 inline-flex text-sm font-black uppercase tracking-widest no-underline">
                   <span className="text-brand">Read the term</span>
                 </Link>
-                <Link href="/featured" className="mt-6 flex items-center justify-between rounded-2xl bg-ink px-5 py-4 no-underline">
+                <Link href="/featured" className="mt-6 flex items-center justify-between rounded-2xl bg-ink px-5 py-4 no-underline transition-colors hover:bg-brand active:bg-brand">
                   <span className="text-sm font-black text-white">Search listings</span>
                 </Link>
               </div>
@@ -116,7 +116,7 @@ function FilterButton({
     <button
       type="button"
       onClick={onClick}
-      className={`h-10 min-w-10 rounded-xl px-3 text-sm font-black ${active ? 'bg-brand text-white' : 'border border-line bg-white text-slate'}`}
+      className={`h-10 min-w-10 rounded-xl px-3 text-sm font-black transition-colors ${active ? 'bg-brand text-white hover:bg-brand-deep active:bg-brand-deep' : 'border border-line bg-white text-slate hover:border-brand hover:text-ink active:bg-sand'}`}
     >
       {children}
     </button>

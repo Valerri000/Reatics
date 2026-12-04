@@ -1,11 +1,18 @@
 'use server'
 
+import { revalidatePath } from 'next/cache'
 import { headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
 
-import { brokerName, profileUpdate } from '@/lib/brokerProfile'
+import { brokerName, profileUpdate, profileView } from '@/lib/brokerProfile'
 import { dashboardCopy } from '@/lib/dashboardCopy'
+import { photoSizeMessage } from '@/lib/photoSize'
 import config from '@/payload.config'
+
+function mediaUrl(photo: unknown) {
+  if (photo && typeof photo === 'object' && 'url' in photo && typeof photo.url === 'string') return photo.url
+  return ''
+}
 
 async function member() {
   const headers = await getHeaders()
@@ -35,7 +42,10 @@ export async function saveBrokerProfile(formData: FormData) {
     }),
   }
   const file = formData.get('photo')
+  let uploadedUrl = ''
   if (file instanceof File && file.size > 0) {
+    const tooBig = photoSizeMessage(file.size)
+    if (tooBig) return { ok: false as const, message: tooBig }
     const bytes = Buffer.from(await file.arrayBuffer())
     const media = await payload.create({
       collection: 'media',
@@ -49,6 +59,7 @@ export async function saveBrokerProfile(formData: FormData) {
       },
     })
     data.photo = media.id
+    uploadedUrl = mediaUrl(media)
   }
   await payload.update({
     collection: 'users',
@@ -56,5 +67,30 @@ export async function saveBrokerProfile(formData: FormData) {
     overrideAccess: true,
     data,
   })
-  return { ok: true as const, message: 'Profile saved.' }
+  const saved = await payload.findByID({
+    collection: 'users',
+    id: user.id,
+    depth: 1,
+    overrideAccess: true,
+  })
+  revalidatePath('/account/profile')
+  revalidatePath('/', 'layout')
+  return {
+    ok: true as const,
+    message: 'Profile saved.',
+    profile: profileView({
+      firstName: saved.firstName,
+      lastName: saved.lastName,
+      jobTitle: saved.jobTitle,
+      bio: saved.bio,
+      officePhone: saved.officePhone,
+      mobilePhone: saved.mobilePhone,
+      email: saved.email,
+      company: saved.company,
+      dreNumber: saved.dreNumber,
+      markets: saved.markets,
+      propertyTypes: saved.propertyTypes,
+      photoUrl: uploadedUrl || mediaUrl(saved.photo),
+    }),
+  }
 }

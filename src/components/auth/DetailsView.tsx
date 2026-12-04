@@ -50,6 +50,7 @@ export function DetailsView({ role, onBack, onSignIn, onCreated }: DetailsViewPr
   const [form, setForm] = useState<FormState>(emptyForm)
   const [errors, setErrors] = useState<Partial<Record<SignupField | 'referral', string>>>({})
   const [referral, setReferral] = useState(false)
+  const [pending, setPending] = useState(false)
   const names = signupFieldNames(role)
 
   function setValue(name: SignupField, value: string) {
@@ -62,43 +63,48 @@ export function DetailsView({ role, onBack, onSignIn, onCreated }: DetailsViewPr
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
-    const result = await createAccount({
-      firstName: form.firstName.trim(),
-      lastName: form.lastName.trim(),
-      email: form.email.trim(),
-      password: form.password,
-      role,
-      company: form.company.trim() || undefined,
-      jobTitle: form.jobTitle.trim() || undefined,
-      mobilePhone: form.mobilePhone.trim() || undefined,
-      officePhone: form.officePhone.trim() || undefined,
-      phone: form.phone.trim() || undefined,
-      dreNumber: form.dreNumber.trim() || undefined,
-      listsProperties: role === 'owner' || role === 'broker-owner',
-      referralAccepted: role === 'coworking' ? true : undefined,
-    })
+    setPending(true)
+    try {
+      const result = await createAccount({
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        role,
+        company: form.company.trim() || undefined,
+        jobTitle: form.jobTitle.trim() || undefined,
+        mobilePhone: form.mobilePhone.trim() || undefined,
+        officePhone: form.officePhone.trim() || undefined,
+        phone: form.phone.trim() || undefined,
+        dreNumber: form.dreNumber.trim() || undefined,
+        listsProperties: role === 'owner' || role === 'broker-owner',
+        referralAccepted: role === 'coworking' ? true : undefined,
+      })
 
-    if (!result.ok) {
-      if (result.fields.email) {
+      if (!result.ok) {
+        if (result.fields.email) {
+          setErrors({ email: 'An account with this email already exists.' })
+          return
+        }
+        if (result.fields.dreNumber) {
+          setErrors({ dreNumber: 'Enter your DRE number.' })
+          return
+        }
+        if (result.fields.referralAccepted) {
+          setErrors({ referral: 'The referral agreement is required.' })
+          return
+        }
+        if (/8 characters/i.test(result.message)) {
+          setErrors({ password: 'Use at least 8 characters.' })
+          return
+        }
         setErrors({ email: 'An account with this email already exists.' })
         return
       }
-      if (result.fields.dreNumber) {
-        setErrors({ dreNumber: 'Enter your DRE number.' })
-        return
-      }
-      if (result.fields.referralAccepted) {
-        setErrors({ referral: 'The referral agreement is required.' })
-        return
-      }
-      if (/8 characters/i.test(result.message)) {
-        setErrors({ password: 'Use at least 8 characters.' })
-        return
-      }
-      setErrors({ email: 'An account with this email already exists.' })
-      return
+      onCreated()
+    } finally {
+      setPending(false)
     }
-    onCreated()
   }
 
   return (
@@ -160,11 +166,11 @@ export function DetailsView({ role, onBack, onSignIn, onCreated }: DetailsViewPr
         <Button className="w-full md:w-1/3" variant="secondary" type="button" onClick={onBack}>
           Go back
         </Button>
-        <Button className="w-full md:w-2/3" type="submit">
-          Create account
+        <Button className="w-full md:w-2/3" type="submit" disabled={pending} aria-busy={pending}>
+          {pending ? 'Creating...' : 'Create account'}
         </Button>
       </div>
-      <button className="mt-4 block text-base text-brand" type="button" onClick={onSignIn}>
+      <button className="mt-4 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onSignIn}>
         {errors.email === 'An account with this email already exists.'
           ? 'Sign in'
           : 'Already have an account? Sign in'}

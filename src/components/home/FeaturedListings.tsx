@@ -119,7 +119,7 @@ function PropertyCard({
         <button
           type="button"
           aria-label="Save listing"
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand shadow-sm"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand shadow-sm transition-transform hover:scale-105 active:scale-95"
           onClick={onSave}
         >
           <HeartIcon />
@@ -135,12 +135,12 @@ function PropertyCard({
       <div className="flex items-center justify-between border-t border-line px-4 py-3">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-slate">{category}</span>
         {action === 'call' ? (
-          <a href="tel:18885189168" className="text-sm font-semibold">
-            <span className="text-accent">Call Now</span>
+          <a href="tel:18885189168" className="group text-sm font-semibold">
+            <span className="text-accent transition-colors group-hover:text-brand-deep group-active:text-brand-deep">Call Now</span>
           </a>
         ) : (
-          <Link href="/contact" className="text-sm font-semibold">
-            <span className="text-accent">Contact Agent</span>
+          <Link href="/contact" className="group text-sm font-semibold">
+            <span className="text-accent transition-colors group-hover:text-brand-deep group-active:text-brand-deep">Contact Agent</span>
           </Link>
         )}
       </div>

@@ -32,6 +32,7 @@ export function ListingWizard({
   const [draft, setDraft] = useState<WizardDraft>(emptyWizardDraft)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [done, setDone] = useState('')
+  const [pending, setPending] = useState(false)
 
   function change(field: keyof WizardDraft, value: string) {
     setDraft((current) => ({ ...current, [field]: value }))
@@ -48,7 +49,12 @@ export function ListingWizard({
     const found = wizardErrors('confirm', draft)
     setErrors(found)
     if (!wizardPayload(draft)) return
-    setDone(await onSubmit(draft))
+    setPending(true)
+    try {
+      setDone(await onSubmit(draft))
+    } finally {
+      setPending(false)
+    }
   }
 
   if (!open) {
@@ -76,8 +82,8 @@ export function ListingWizard({
               Back
             </Button>
             {step === 'confirm' ? (
-              <Button type="button" onClick={() => void confirm()}>
-                Confirm
+              <Button type="button" disabled={pending} aria-busy={pending} onClick={() => void confirm()}>
+                {pending ? 'Saving...' : 'Confirm'}
               </Button>
             ) : (
               <Button type="button" onClick={next}>

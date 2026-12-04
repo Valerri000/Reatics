@@ -14,24 +14,24 @@ export function SearchesAccount({ searches }: { searches: SavedSearchItem[] }) {
     <SavedSearchList
       searches={searches}
       notice={notice}
-      onRename={(id, name) => {
-        void renameNamedSearch(id, name).then((result) => {
+      onRename={(id, name) =>
+        renameNamedSearch(id, name).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
-      onDelete={(id) => {
-        void deleteNamedSearch(id).then((result) => {
+      }
+      onDelete={(id) =>
+        deleteNamedSearch(id).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
-      onSend={(id, recipients) => {
-        void sendNamedSearch(id, recipients).then((result) => {
+      }
+      onSend={(id, recipients) =>
+        sendNamedSearch(id, recipients).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
-      }}
+      }
     />
   )
 }

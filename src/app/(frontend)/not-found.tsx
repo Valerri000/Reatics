@@ -60,7 +60,7 @@ export default function MissingPage() {
               placeholder="Search marketplace..."
               className="min-w-0 flex-1 bg-transparent px-6 py-4 font-bold text-ink outline-none"
             />
-            <button type="submit" className="rounded-[1.5rem] bg-brand px-8 font-black text-xs uppercase tracking-widest text-white">
+            <button type="submit" className="rounded-[1.5rem] bg-brand px-8 font-black text-xs uppercase tracking-widest text-white transition-colors hover:bg-brand-deep active:bg-brand-deep">
               Search
             </button>
           </form>

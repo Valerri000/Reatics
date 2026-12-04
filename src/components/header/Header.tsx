@@ -13,7 +13,7 @@ import { accountLinks, canList } from '@/lib/access'
 import { headerUtilityLinks } from '@/lib/siteLinks'
 
 const loginClass =
-  'rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-deep'
+  'rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-deep active:bg-brand-deep'
 
 export function Header() {
   const auth = useAuth()
@@ -41,7 +41,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line bg-white">
         <div className="flex h-16 items-center px-inset-phone md:px-inset-tablet xl:px-inset-desktop 2xl:px-inset-wide">
           <button
-            className="flex h-10 w-10 items-center justify-center text-slate hover:text-brand"
+            className="flex h-10 w-10 items-center justify-center text-slate transition-colors hover:text-brand active:text-brand-deep"
             aria-label="Open menu"
             onClick={() => setMenuOpen(true)}
           >
@@ -52,7 +52,7 @@ export function Header() {
           </Link>
           <div className="ml-8 hidden items-center gap-6 md:flex">
             {!user || listing ? (
-              <button className="text-sm font-medium text-slate hover:text-brand" onClick={addListing}>
+              <button className="text-sm font-medium text-slate transition-colors hover:text-brand active:text-brand-deep" onClick={addListing}>
                 Add a Listing
               </button>
             ) : null}

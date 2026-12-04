@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 
+import { brandButton, lineButton } from '@/lib/buttonStyles'
 import { favoriteCopy } from '@/lib/favoriteCopy'
 import { orderFolders, type FavoriteFolder } from '@/lib/favoriteFolders'
 import { favoriteLayout } from '@/lib/favoriteLayout'
@@ -21,11 +22,12 @@ export function FavoritesScreen({
   saved: SavedListing[]
   signedIn: boolean
   notice: string
-  onCreate: (name: string) => void
-  onMove: (id: string, folderId: string) => void
-  onRemove: (id: string) => void
+  onCreate: (name: string) => void | Promise<void>
+  onMove: (id: string, folderId: string) => void | Promise<void>
+  onRemove: (id: string) => void | Promise<void>
 }) {
   const [name, setName] = useState('')
+  const [busy, setBusy] = useState('')
   const ordered = orderFolders(folders)
   const view = favoriteView({ folders: ordered.length, saved: saved.length })
 
@@ -40,8 +42,11 @@ export function FavoritesScreen({
               event.preventDefault()
               const clean = name.trim()
               if (!clean) return
-              onCreate(clean)
-              setName('')
+              setBusy('folder')
+              void Promise.resolve(onCreate(clean)).finally(() => {
+                setBusy('')
+                setName('')
+              })
             }}
           >
             <label className="text-sm font-semibold text-ink">
@@ -52,8 +57,8 @@ export function FavoritesScreen({
                 className="mt-2 block w-full rounded-lg border border-line px-3 py-2 text-base text-ink"
               />
             </label>
-            <button type="submit" className="rounded-lg bg-brand px-4 py-3 text-sm font-bold">
-              <span className="text-white">{favoriteCopy.newFolder}</span>
+            <button type="submit" disabled={busy === 'folder'} aria-busy={busy === 'folder'} className={`rounded-lg px-4 py-3 text-sm font-bold ${brandButton}`}>
+              <span className="text-white">{busy === 'folder' ? 'Saving...' : favoriteCopy.newFolder}</span>
             </button>
           </form>
           {ordered.length === 0 ? (
@@ -94,10 +99,15 @@ export function FavoritesScreen({
                 </label>
                 <button
                   type="button"
-                  onClick={() => onRemove(item.id)}
-                  className="mt-3 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink"
+                  disabled={busy === item.id}
+                  aria-busy={busy === item.id}
+                  onClick={() => {
+                    setBusy(item.id)
+                    void Promise.resolve(onRemove(item.id)).finally(() => setBusy(''))
+                  }}
+                  className={`mt-3 rounded-lg px-4 py-2 text-sm font-bold ${lineButton}`}
                 >
-                  {favoriteCopy.remove}
+                  {busy === item.id ? 'Removing...' : favoriteCopy.remove}
                 </button>
               </article>
             ))}

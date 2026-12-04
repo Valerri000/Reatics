@@ -2,19 +2,26 @@
 
 import React, { useState } from 'react'
 
+import { brandButton } from '@/lib/buttonStyles'
 import { portalCopy } from '@/lib/portalCopy'
 import { openCustomerPortal } from '@/lib/openCustomerPortal'
 
 export function PortalButton() {
   const [message, setMessage] = useState('')
+  const [pending, setPending] = useState(false)
 
   async function open() {
-    const result = await openCustomerPortal()
-    if (result.ok) {
-      window.location.href = result.url
-      return
+    setPending(true)
+    try {
+      const result = await openCustomerPortal()
+      if (result.ok) {
+        window.location.href = result.url
+        return
+      }
+      setMessage(result.message)
+    } finally {
+      setPending(false)
     }
-    setMessage(result.message)
   }
 
   return (
@@ -23,9 +30,11 @@ export function PortalButton() {
         <button
           type="button"
           onClick={open}
-          className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand px-6 text-base font-bold md:w-auto"
+          disabled={pending}
+          aria-busy={pending}
+          className={`inline-flex h-12 w-full items-center justify-center rounded-lg px-6 text-base font-bold md:w-auto ${brandButton}`}
         >
-          <span className="text-white">{portalCopy.open}</span>
+          <span className="text-white">{pending ? 'Opening...' : portalCopy.open}</span>
         </button>
         {message ? <p className="m-0 mt-4 text-base font-bold text-ink">{message}</p> : null}
       </div>

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 
+import { brandButton, lineButton } from '@/lib/buttonStyles'
 import { searchCopy } from '@/lib/searchCopy'
 import { searchLayout } from '@/lib/searchLayout'
 import type { SearchSnapshot } from '@/lib/searchSnapshot'
@@ -18,11 +19,12 @@ export function SavedSearchList({
 }: {
   searches: SavedSearchItem[]
   notice: string
-  onRename: (id: string, name: string) => void
-  onDelete: (id: string) => void
-  onSend: (id: string, recipients: string) => void
+  onRename: (id: string, name: string) => void | Promise<void>
+  onDelete: (id: string) => void | Promise<void>
+  onSend: (id: string, recipients: string) => void | Promise<void>
 }) {
   const [pending, setPending] = useState('')
+  const [busy, setBusy] = useState('')
   const [names, setNames] = useState<Record<string, string>>({})
   const [recipients, setRecipients] = useState<Record<string, string>>({})
 
@@ -49,10 +51,15 @@ export function SavedSearchList({
               </label>
               <button
                 type="button"
-                onClick={() => onRename(search.id, name)}
-                className="mt-3 rounded-lg bg-brand px-4 py-2 text-sm font-bold"
+                disabled={busy === `save:${search.id}`}
+                aria-busy={busy === `save:${search.id}`}
+                onClick={() => {
+                  setBusy(`save:${search.id}`)
+                  void Promise.resolve(onRename(search.id, name)).finally(() => setBusy(''))
+                }}
+                className={`mt-3 rounded-lg px-4 py-2 text-sm font-bold ${brandButton}`}
               >
-                <span className="text-white">{searchCopy.edit}</span>
+                <span className="text-white">{busy === `save:${search.id}` ? 'Saving...' : searchCopy.edit}</span>
               </button>
               <label className="mt-4 block text-sm font-semibold text-ink">
                 {searchCopy.recipients}
@@ -65,25 +72,35 @@ export function SavedSearchList({
               </label>
               <button
                 type="button"
-                onClick={() => onSend(search.id, people)}
-                className="mt-3 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink"
+                disabled={busy === `send:${search.id}`}
+                aria-busy={busy === `send:${search.id}`}
+                onClick={() => {
+                  setBusy(`send:${search.id}`)
+                  void Promise.resolve(onSend(search.id, people)).finally(() => setBusy(''))
+                }}
+                className={`mt-3 rounded-lg px-4 py-2 text-sm font-bold ${lineButton}`}
               >
-                {searchCopy.recipients}
+                {busy === `send:${search.id}` ? 'Sending...' : searchCopy.recipients}
               </button>
               {pending === search.id ? (
                 <div className="mt-4">
                   <p className="m-0 text-base font-semibold text-ink">{searchCopy.deleteSearch}</p>
                   <button
                     type="button"
-                    onClick={() => onDelete(search.id)}
-                    className="mt-3 rounded-lg bg-brand px-4 py-2 text-sm font-bold"
+                    disabled={busy === `delete:${search.id}`}
+                    aria-busy={busy === `delete:${search.id}`}
+                    onClick={() => {
+                      setBusy(`delete:${search.id}`)
+                      void Promise.resolve(onDelete(search.id)).finally(() => setBusy(''))
+                    }}
+                    className={`mt-3 rounded-lg px-4 py-2 text-sm font-bold ${brandButton}`}
                   >
-                    <span className="text-white">{searchCopy.confirm}</span>
+                    <span className="text-white">{busy === `delete:${search.id}` ? 'Deleting...' : searchCopy.confirm}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setPending('')}
-                    className="mt-3 ml-3 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink"
+                    className={`mt-3 ml-3 rounded-lg px-4 py-2 text-sm font-bold ${lineButton}`}
                   >
                     {searchCopy.cancel}
                   </button>
@@ -92,7 +109,7 @@ export function SavedSearchList({
                 <button
                   type="button"
                   onClick={() => setPending(search.id)}
-                  className="mt-4 rounded-lg border border-line px-4 py-2 text-sm font-bold text-ink"
+                  className={`mt-4 rounded-lg px-4 py-2 text-sm font-bold ${lineButton}`}
                 >
                   {searchCopy.remove}
                 </button>

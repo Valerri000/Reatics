@@ -42,7 +42,7 @@ export function ServicesPage({ h1, content }: { h1: string; content?: RichTextBo
           <article className={`flex flex-col rounded-[2.5rem] p-8 ${cards[0].className}`}>
             <h2 className="m-0 text-3xl font-black tracking-tight">{cards[0].title}</h2>
             <p className="m-0 mt-4 flex-1 text-base leading-7 text-slate">{cards[0].text}</p>
-            <Link href={cards[0].href} className="mt-8 inline-flex justify-center rounded-2xl bg-sand px-6 py-4 text-xs font-black uppercase tracking-widest no-underline">
+            <Link href={cards[0].href} className="mt-8 inline-flex justify-center rounded-2xl bg-sand px-6 py-4 text-xs font-black uppercase tracking-widest no-underline transition-colors hover:bg-white active:bg-white">
               <span className="text-ink">{cards[0].label}</span>
             </Link>
           </article>
@@ -51,14 +51,14 @@ export function ServicesPage({ h1, content }: { h1: string; content?: RichTextBo
             <p className="m-0 mt-4 flex-1 text-base leading-7 text-white/70">
               Owners and brokers add a listing from the account tools.
             </p>
-            <AddListingButton className="mt-8 rounded-2xl bg-white px-6 py-4 text-xs font-black uppercase tracking-widest text-ink">
+            <AddListingButton className="mt-8 rounded-2xl bg-white px-6 py-4 text-xs font-black uppercase tracking-widest text-ink transition-colors hover:bg-blue-50 active:bg-blue-50">
               Add a Listing
             </AddListingButton>
           </article>
           <article className={`flex flex-col rounded-[2.5rem] p-8 ${cards[1].className}`}>
             <h2 className="m-0 text-3xl font-black tracking-tight">{cards[1].title}</h2>
             <p className="m-0 mt-4 flex-1 text-base leading-7 text-slate">{cards[1].text}</p>
-            <Link href={cards[1].href} className="mt-8 inline-flex justify-center rounded-2xl bg-sand px-6 py-4 text-xs font-black uppercase tracking-widest no-underline">
+            <Link href={cards[1].href} className="mt-8 inline-flex justify-center rounded-2xl bg-sand px-6 py-4 text-xs font-black uppercase tracking-widest no-underline transition-colors hover:bg-white active:bg-white">
               <span className="text-ink">{cards[1].label}</span>
             </Link>
           </article>

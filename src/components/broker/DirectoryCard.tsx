@@ -18,7 +18,7 @@ export function DirectoryCard({ broker }: { broker: BrokerCard }) {
       {broker.dreNumber ? <p className="m-0 mt-2 text-sm font-medium text-slate">DRE {broker.dreNumber}</p> : null}
       {broker.markets ? <p className="m-0 mt-2 text-sm font-medium text-slate">{broker.markets}</p> : null}
       {broker.propertyTypes ? <p className="m-0 mt-2 text-sm font-medium text-slate">{broker.propertyTypes}</p> : null}
-      <Link href={broker.href} className="mt-6 inline-flex rounded-2xl bg-brand px-5 py-3 text-sm font-black no-underline">
+      <Link href={broker.href} className="mt-6 inline-flex rounded-2xl bg-brand px-5 py-3 text-sm font-black no-underline transition-colors hover:bg-brand-deep active:bg-brand-deep">
         <span className="text-white">View profile</span>
       </Link>
     </article>
