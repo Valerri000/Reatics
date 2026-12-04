@@ -48,5 +48,6 @@ export const Alerts: CollectionConfig = {
     },
     { name: 'months', type: 'number', required: true },
     { name: 'endsOn', type: 'date', required: true },
+    { name: 'lastSentAt', type: 'date' },
   ],
 }

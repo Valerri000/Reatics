@@ -26,6 +26,7 @@ describe('saved search list', () => {
     document.body.appendChild(container)
     const root: Root = createRoot(container)
     let removed = ''
+    let alert = ''
     await act(async () => {
       root.render(
         createElement(SavedSearchList, {
@@ -34,6 +35,7 @@ describe('saved search list', () => {
           onRename: () => undefined,
           onDelete: () => undefined,
           onSend: () => undefined,
+          onAlert: () => undefined,
         }),
       )
     })
@@ -48,10 +50,18 @@ describe('saved search list', () => {
             removed = id
           },
           onSend: () => undefined,
+          onAlert: (id: string, cadence: string, months: number) => {
+            alert = `${id}:${cadence}:${months}`
+          },
         }),
       )
     })
     expect(container.textContent).toContain('Glendale office')
+    const saveAlert = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Save alert')
+    await act(async () => {
+      saveAlert?.click()
+    })
+    expect(alert).toBe('4:weekly:3')
     const remove = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Delete')
     await act(async () => {
       remove?.click()

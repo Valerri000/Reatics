@@ -603,6 +603,7 @@ export interface Alert {
   cadence: 'daily' | 'weekly' | 'monthly';
   months: number;
   endsOn: string;
+  lastSentAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1230,6 +1231,7 @@ export interface AlertsSelect<T extends boolean = true> {
   cadence?: T;
   months?: T;
   endsOn?: T;
+  lastSentAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

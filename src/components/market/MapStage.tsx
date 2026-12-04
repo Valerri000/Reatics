@@ -160,7 +160,9 @@ export function MapStage({
   useEffect(() => {
     const map = mapRef.current
     if (!map?.isStyleLoaded()) return
-    map.getSource('listings')?.setData(pinFeatureCollection(points))
+    const features = pinFeatureCollection(points)
+    map.getSource('listings')?.setData(features)
+    map.getSource('listing-ripples')?.setData(features)
     paintArea(map, area)
   }, [points, area])
 
@@ -200,10 +202,16 @@ function paintListings(map: MapboxMap, points: MapPinInput[]) {
     if (map.getLayer('pins')) map.removeLayer('pins')
     if (map.getLayer('pins-pulse')) map.removeLayer('pins-pulse')
     if (map.getSource('listings')) map.removeSource('listings')
+    if (map.getSource('listing-ripples')) map.removeSource('listing-ripples')
+    const features = pinFeatureCollection(points)
     map.addSource('listings', {
       type: 'geojson',
-      data: pinFeatureCollection(points),
+      data: features,
       ...mapCluster,
+    })
+    map.addSource('listing-ripples', {
+      type: 'geojson',
+      data: features,
     })
     map.addLayer({
       id: 'clusters',
@@ -215,8 +223,7 @@ function paintListings(map: MapboxMap, points: MapPinInput[]) {
     map.addLayer({
       id: 'pins-pulse',
       type: 'circle',
-      source: 'listings',
-      filter: ['!', ['has', 'point_count']],
+      source: 'listing-ripples',
       paint: {
         'circle-color': pinColor,
         'circle-radius': 12,

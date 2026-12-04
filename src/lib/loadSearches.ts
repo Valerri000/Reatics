@@ -1,6 +1,7 @@
 import { headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
 
+import { emailDueAlerts } from '@/lib/alertNotice'
 import { alertCadences, alertMonths, type AlertCadence, type AlertMonths } from '@/lib/alertSchedule'
 import type { AlertItem } from '@/components/account/AlertList'
 import type { SavedSearchItem } from '@/components/account/SavedSearchList'
@@ -27,6 +28,7 @@ export async function loadSearchBoard(): Promise<{
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers })
   if (!user) return { signedIn: false, searches: [], alerts: [] }
+  await emailDueAlerts(user.id)
   const searches = await payload.find({
     collection: 'saved-searches',
     depth: 0,

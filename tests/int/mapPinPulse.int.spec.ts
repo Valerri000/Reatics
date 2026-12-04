@@ -23,6 +23,7 @@ describe('listing pin pulse', () => {
     expect(pinPulse(pinPulseMs)).toEqual(start)
     expect(pinPulse(0, pinPulseMs / 2).radius).toBeGreaterThan(start.radius)
     expect(stage).toContain('pins-pulse')
+    expect(stage).toContain("source: 'listing-ripples'")
     expect(stage).not.toContain('pins-pulse-late')
     expect(stage).toContain('requestAnimationFrame')
     expect(stage).not.toContain("'#0f172a'")

@@ -1,9 +1,11 @@
 'use server'
 
+import { revalidatePath } from 'next/cache'
 import { headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
 
 import { alertEndsOn, alertSchedule, type AlertCadence, type AlertMonths } from '@/lib/alertSchedule'
+import { emailAlertNow } from '@/lib/alertNotice'
 import { checkoutOrigin } from '@/lib/checkoutForm'
 import { confirmedDelete } from '@/lib/deleteConfirm'
 import { searchCopy } from '@/lib/searchCopy'
@@ -142,17 +144,19 @@ export async function saveSearchAlert(searchId: string, cadence: string, months:
     months: schedule.months,
     endsOn,
   }
-  if (existing.docs[0]) {
-    await payload.update({
-      collection: 'alerts',
-      id: existing.docs[0].id,
-      overrideAccess: true,
-      data,
-    })
-  } else {
-    await payload.create({ collection: 'alerts', overrideAccess: true, data })
-  }
-  return { ok: true as const, message: searchCopy.saved }
+  const saved = existing.docs[0]
+    ? await payload.update({
+        collection: 'alerts',
+        id: existing.docs[0].id,
+        overrideAccess: true,
+        data,
+      })
+    : await payload.create({ collection: 'alerts', overrideAccess: true, data })
+  const emailed = await emailAlertNow(saved.id)
+  revalidatePath('/account/alerts')
+  revalidatePath('/account/searches')
+  if (!emailed.sent) return { ok: false as const, message: searchCopy.alertNotEmailed }
+  return { ok: true as const, message: searchCopy.alertEmailed }
 }
 
 export async function updateSearchAlert(id: string, cadence: AlertCadence, months: AlertMonths) {

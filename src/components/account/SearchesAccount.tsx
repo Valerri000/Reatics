@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
 import { SavedSearchList, type SavedSearchItem } from '@/components/account/SavedSearchList'
-import { deleteNamedSearch, renameNamedSearch, sendNamedSearch } from '@/lib/searchActions'
+import { deleteNamedSearch, renameNamedSearch, saveSearchAlert, sendNamedSearch } from '@/lib/searchActions'
 
 export function SearchesAccount({ searches }: { searches: SavedSearchItem[] }) {
   const router = useRouter()
@@ -28,6 +28,12 @@ export function SearchesAccount({ searches }: { searches: SavedSearchItem[] }) {
       }
       onSend={(id, recipients) =>
         sendNamedSearch(id, recipients).then((result) => {
+          setNotice(result.message)
+          if (result.ok) router.refresh()
+        })
+      }
+      onAlert={(id, cadence, months) =>
+        saveSearchAlert(id, cadence, months).then((result) => {
           setNotice(result.message)
           if (result.ok) router.refresh()
         })
