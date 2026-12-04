@@ -4,10 +4,10 @@ import { headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
 
 import { alertEndsOn, alertSchedule, type AlertCadence, type AlertMonths } from '@/lib/alertSchedule'
-import { mailboxConnected } from '@/lib/alertSender'
+import { checkoutOrigin } from '@/lib/checkoutForm'
 import { confirmedDelete } from '@/lib/deleteConfirm'
 import { searchCopy } from '@/lib/searchCopy'
-import { searchMessageRecord } from '@/lib/searchMail'
+import { deliverSearchShare, searchShareLink } from '@/lib/searchMail'
 import { sharedSearchName } from '@/lib/searchName'
 import { prepareRecipients } from '@/lib/searchRecipients'
 import { searchSnapshot, type SearchSnapshot } from '@/lib/searchSnapshot'
@@ -31,7 +31,7 @@ async function member() {
 
 export async function saveNamedSearch(name: string, filters: SearchSnapshot) {
   const shared = sharedSearchName(name)
-  if (!shared) return { ok: false as const, message: searchCopy.name }
+  if (!shared) return { ok: false as const, message: searchCopy.needName }
   const { payload, user } = await member()
   if (!user) return { ok: false as const, message: searchCopy.signIn }
   const snapshot = searchSnapshot(filters)
@@ -221,10 +221,6 @@ export async function sendNamedSearch(id: string, recipients: string) {
   })
   const search = found.docs[0]
   if (!search || relationId(search.user) !== user.id) return { ok: false as const, message: searchCopy.missing }
-  const connected = mailboxConnected({
-    RESEND_API_KEY: process.env.RESEND_API_KEY,
-    POSTMARK_SERVER_TOKEN: process.env.POSTMARK_SERVER_TOKEN,
-  })
   const path = shareableMapPath({
     place: search.place || '',
     kind: search.kind === 'sale' || search.kind === 'lease' || search.kind === 'coworking' ? search.kind : '',
@@ -235,20 +231,25 @@ export async function sendNamedSearch(id: string, recipients: string) {
     squareFootageMax: search.squareFootageMax || '',
     keywords: search.keywords || '',
   })
+  const link = searchShareLink(path, checkoutOrigin({ NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL }))
   for (const address of prepared.addresses) {
-    const message = searchMessageRecord({ name: search.name, address, path, connected })
+    const delivered = await deliverSearchShare(
+      { name: search.name, address, link, replyTo: user.email },
+      { RESEND_API_KEY: process.env.RESEND_API_KEY },
+    )
+    if (!delivered) return { ok: false as const, message: searchCopy.couldNotSend }
     await payload.create({
       collection: 'search-messages',
       overrideAccess: true,
       data: {
-        name: message.name,
+        name: search.name,
         user: user.id,
         search: searchId,
-        toAddress: message.toAddress,
-        body: message.body,
-        status: message.status,
+        toAddress: address,
+        body: link,
+        status: 'sent',
       },
     })
   }
-  return { ok: true as const, message: `${searchCopy.stored} ${searchCopy.waiting}` }
+  return { ok: true as const, message: searchCopy.emailed }
 }

@@ -13,6 +13,7 @@ import { formatListingPrice, type ListingKind } from '@/lib/listingPrice'
 import { addAreaPoint, type AreaPoint } from '@/lib/mapArea'
 import { clearedDrawnArea } from '@/lib/drawnClear'
 import { emptySearchMessage } from '@/lib/emptySearch'
+import { searchCopy } from '@/lib/searchCopy'
 import { mapPanelClass } from '@/lib/mapPanel'
 import { resultStackClass } from '@/lib/resultStack'
 import {
@@ -64,6 +65,7 @@ export function MapSearch({
   const [satellite, setSatellite] = useState(false)
   const [handle, setHandle] = useState<MapHandle | null>(null)
   const [active, setActive] = useState<string | null>(null)
+  const [saveNotice, setSaveNotice] = useState('')
   const auth = useOptionalAuth()
   const shown = filterMapListings(listings, filters, area)
   const derived = storedMapPins(
@@ -125,9 +127,29 @@ export function MapSearch({
           onHandle={setHandle}
         />
         <aside className={`${open ? 'flex' : 'hidden'} ${mapPanelClass}`}>
-          <div className="overflow-y-auto p-6">
-            <h1 className="m-0 text-2xl font-black tracking-tight text-ink">Find Commercial Properties</h1>
-            <p className="m-0 mt-1 text-sm font-medium text-slate">Offices, retail, industrial, and coworking spaces</p>
+          <div className="flex items-start justify-between gap-3 border-b border-line px-6 py-5">
+            <div>
+              <h1 className="m-0 text-2xl font-black tracking-tight text-ink">Find Commercial Properties</h1>
+              <p className="m-0 mt-1 text-sm font-medium text-slate">Offices, retail, industrial, and coworking spaces</p>
+            </div>
+            <button
+              type="button"
+              aria-label="Close filters"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl text-slate transition-colors hover:bg-sand hover:text-ink active:bg-sand"
+              onClick={() => setOpen(false)}
+            >
+              ×
+            </button>
+          </div>
+          {saveNotice ? (
+            <p
+              role="alert"
+              className={`m-0 border-b px-6 py-3 text-sm font-bold ${saveNotice === searchCopy.needName ? 'border-red-200 bg-red-50 text-red-700' : 'border-line bg-sand text-ink'}`}
+            >
+              {saveNotice}
+            </p>
+          ) : null}
+          <div className="min-h-0 flex-1 overflow-y-auto p-6">
             <div className="mt-5 grid grid-cols-2 gap-1 rounded-2xl bg-mist p-1">
               <button
                 type="button"
@@ -255,6 +277,7 @@ export function MapSearch({
               filters={filters}
               signedIn={!favoriteNeedsSignIn(auth?.user)}
               onSignIn={() => auth?.openSignIn()}
+              onNotice={setSaveNotice}
             />
             <div className={`${view === 'list' ? 'mt-6 border-t border-line pt-5' : 'hidden'} ${resultStackClass}`}>
               <p className="m-0 text-[10px] font-black uppercase tracking-widest text-gray">
@@ -324,7 +347,7 @@ export function MapSearch({
             ×
           </MapButton>
         </div>
-        <div className="absolute bottom-6 left-4 z-10 flex flex-col gap-3 md:bottom-8 md:left-8">
+        <div className={`absolute bottom-6 z-10 flex flex-col gap-3 md:bottom-8 ${open ? 'left-4 sm:left-[436px]' : 'left-4 md:left-8'}`}>
           <div className="rounded-2xl bg-white px-5 py-3 text-sm font-bold text-ink shadow">
             {emptySearchMessage(shown.length)}
           </div>

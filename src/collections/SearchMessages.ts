@@ -43,7 +43,10 @@ export const SearchMessages: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'stored',
-      options: [{ label: 'Stored', value: 'stored' }],
+      options: [
+        { label: 'Stored', value: 'stored' },
+        { label: 'Sent', value: 'sent' },
+      ],
     },
   ],
 }

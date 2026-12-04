@@ -617,7 +617,7 @@ export interface SearchMessage {
   search: number | SavedSearch;
   toAddress: string;
   body: string;
-  status: 'stored';
+  status: 'stored' | 'sent';
   updatedAt: string;
   createdAt: string;
 }
