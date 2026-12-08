@@ -107,6 +107,25 @@ export function filterMapListings<T extends MapListing>(listings: T[], filters: 
   return listings.filter((listing) => listingMatches(listing, filters, area))
 }
 
+export function placeFocus<T extends MapListing>(listings: T[], place: string) {
+  const needle = place.trim().toLowerCase()
+  if (!needle) return null
+  const located = listings.filter(
+    (listing) =>
+      listing.latitude != null &&
+      listing.longitude != null &&
+      Number.isFinite(listing.latitude) &&
+      Number.isFinite(listing.longitude) &&
+      placeMatches(listing, place),
+  )
+  if (located.length === 0) return null
+  const exact = located.filter((listing) => (listing.street || '').trim().toLowerCase() === needle)
+  const target = exact.length > 0 ? exact : located
+  const latitude = target.reduce((sum, listing) => sum + (listing.latitude as number), 0) / target.length
+  const longitude = target.reduce((sum, listing) => sum + (listing.longitude as number), 0) / target.length
+  return { latitude, longitude, zoom: target.length === 1 ? 15 : 12 }
+}
+
 export function normalizeKey(value: string) {
   return value.toLowerCase().replace(/[–—-]/g, '-').replace(/\s+/g, '')
 }

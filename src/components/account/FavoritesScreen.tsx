@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import React, { useState } from 'react'
 
 import { brandButton, lineButton } from '@/lib/buttonStyles'
@@ -81,7 +82,19 @@ export function FavoritesScreen({
           <div className="mt-4 flex flex-col gap-4">
             {saved.map((item) => (
               <article key={item.id} className="rounded-lg border border-line p-4">
-                <p className="m-0 text-base font-bold text-ink">{item.title}</p>
+                <Link href={item.listingSlug ? `/listings/${item.listingSlug}` : '/account/favorites'} className="block no-underline">
+                  {item.imageUrl ? (
+                    <span className="relative mb-3 block h-36 overflow-hidden rounded-lg">
+                      <img src={item.imageUrl} alt={item.imageAlt || item.title} className="cover-photo" />
+                    </span>
+                  ) : null}
+                  <span className="block text-base font-bold text-ink">{item.street || item.title}</span>
+                  {item.street && item.title && item.street !== item.title ? (
+                    <span className="mt-1 block text-sm text-ink">{item.title}</span>
+                  ) : null}
+                  {item.cityLine ? <span className="mt-1 block text-sm text-gray">{item.cityLine}</span> : null}
+                  {item.price ? <span className="mt-1 block text-sm font-semibold text-ink">{item.price}</span> : null}
+                </Link>
                 <label className="mt-3 block text-sm font-semibold text-ink">
                   {favoriteCopy.move}
                   <select

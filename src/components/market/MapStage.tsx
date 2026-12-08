@@ -33,7 +33,7 @@ type MapboxMap = {
 export type MapHandle = {
   zoomIn: () => void
   zoomOut: () => void
-  flyTo: (latitude: number, longitude: number) => void
+  flyTo: (latitude: number, longitude: number, zoom?: number) => void
 }
 
 export function MapStage({
@@ -134,7 +134,7 @@ export function MapStage({
       onHandle({
         zoomIn: () => created?.zoomIn(),
         zoomOut: () => created?.zoomOut(),
-        flyTo: (latitude, longitude) => created?.flyTo({ center: [longitude, latitude], zoom: 14 }),
+        flyTo: (latitude, longitude, zoom = 14) => created?.flyTo({ center: [longitude, latitude], zoom }),
       })
     })
     return () => {

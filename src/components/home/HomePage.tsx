@@ -6,6 +6,7 @@ import { BlogSection } from '@/components/home/BlogSection'
 import { FeaturedListings } from '@/components/home/FeaturedListings'
 import { HeroBackdrop } from '@/components/home/HeroBackdrop'
 import { HeroSearch } from '@/components/home/HeroSearch'
+import { suggestionCatalog, type PlaceCatalog } from '@/lib/placeSuggestions'
 import { ServicesSection } from '@/components/home/ServicesSection'
 import { SignupSection } from '@/components/home/SignupSection'
 import { StepsSection } from '@/components/home/StepsSection'
@@ -15,15 +16,23 @@ export function HomePage({
   cities,
   posts,
   listings,
+  places,
 }: {
   headline: string
   cities: { href: string; label: string }[]
   posts: { href: string; title: string; byline: string }[]
   listings: Parameters<typeof FeaturedListings>[0]['listings']
+  places?: PlaceCatalog
 }) {
+  const catalog = suggestionCatalog(
+    places ?? {
+      cities: [...cities.map((city) => city.label), ...listings.map((listing) => listing.cityLine.split(',')[0] || '')],
+      addresses: listings.map((listing) => listing.street),
+    },
+  )
   return (
     <div>
-      <section className="relative overflow-hidden bg-[#0c3470] px-inset-phone py-6 text-white md:px-inset-tablet md:py-8 xl:px-inset-desktop 2xl:px-inset-wide">
+      <section className="relative overflow-visible bg-[#0c3470] px-inset-phone py-6 text-white md:px-inset-tablet md:py-8 xl:px-inset-desktop 2xl:px-inset-wide">
         <HeroBackdrop />
         <div className="relative z-10 max-w-5xl py-4 lg:py-6">
           <p className="m-0 text-[11px] font-bold uppercase tracking-[0.22em] text-white/75">Commercial real estate</p>
@@ -31,7 +40,7 @@ export function HomePage({
           <p className="m-0 mt-4 max-w-lg text-lg leading-7 text-white/85">
             Find offices, coworking spaces, and retail locations across the country.
           </p>
-          <HeroSearch />
+          <HeroSearch places={catalog} />
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             <Stat icon="building" value="10,000+" label="Listings" />
             <Stat icon="people" value="5,000+" label="Brokers" />

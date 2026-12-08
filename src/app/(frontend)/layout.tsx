@@ -6,6 +6,7 @@ import React, { Suspense } from 'react'
 import { SiteShell } from '@/components/SiteShell'
 import config from '@/payload.config'
 import type { AccountUser } from '@/lib/account'
+import { loadSavedListingSlugs } from '@/lib/loadFavorites'
 
 import './styles.css'
 
@@ -37,12 +38,15 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         subscriptionStatus: user.subscriptionStatus,
       }
     : null
+  const savedSlugs = user ? await loadSavedListingSlugs(user.id) : []
 
   return (
     <html className={inter.variable} lang="en">
       <body className={`${inter.className} font-sans`}>
         <Suspense>
-          <SiteShell user={account}>{children}</SiteShell>
+          <SiteShell user={account} savedSlugs={savedSlugs}>
+            {children}
+          </SiteShell>
         </Suspense>
       </body>
     </html>

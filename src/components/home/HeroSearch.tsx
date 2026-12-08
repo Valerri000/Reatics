@@ -4,7 +4,11 @@ import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
 import { Button } from '@/components/Button'
+import { PlaceMenu } from '@/components/home/PlaceMenu'
 import { homepageSearchTarget } from '@/lib/searchTarget'
+import type { PlaceCatalog } from '@/lib/placeSuggestions'
+
+const emptyPlaces: PlaceCatalog = { cities: [], addresses: [] }
 
 export const searchUses = {
   sale: [
@@ -33,9 +37,10 @@ export type SearchKind = keyof typeof searchUses
 const control =
   'h-12 w-full rounded-xl border border-line bg-white px-3 text-base text-ink outline-none'
 
-export function HeroSearch() {
+export function HeroSearch({ places = emptyPlaces }: { places?: PlaceCatalog }) {
   const router = useRouter()
   const [place, setPlace] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
   const [kind, setKind] = useState<SearchKind>('sale')
   const [use, setUse] = useState('all')
 
@@ -51,10 +56,10 @@ export function HeroSearch() {
   }
 
   return (
-    <form onSubmit={submit} className="mt-6 max-w-4xl rounded-panel bg-white p-3 text-left shadow-2xl md:p-4">
+    <form onSubmit={submit} className="relative z-20 mt-6 max-w-4xl rounded-panel bg-white p-3 text-left shadow-2xl md:p-4">
       <p className="sr-only">What kind of property are you looking for?</p>
       <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr_auto] md:items-end">
-        <label className="block">
+        <label className="relative block">
           <span className="mb-2 flex items-center gap-2 px-1 text-xs font-semibold text-slate">
             <FieldIcon name="pin" />
             Location
@@ -64,9 +69,25 @@ export function HeroSearch() {
             aria-label="City, state, county, or ZIP"
             placeholder="City, state, or ZIP"
             value={place}
-            onChange={(event) => setPlace(event.target.value)}
+            autoComplete="off"
+            onFocus={() => setMenuOpen(true)}
+            onBlur={() => setMenuOpen(false)}
+            onChange={(event) => {
+              setPlace(event.target.value)
+              setMenuOpen(true)
+            }}
             className={control}
           />
+          {menuOpen ? (
+            <PlaceMenu
+              query={place}
+              catalog={places}
+              onPick={(value) => {
+                setPlace(value)
+                setMenuOpen(false)
+              }}
+            />
+          ) : null}
         </label>
         <label className="block">
           <span className="mb-2 flex items-center gap-2 px-1 text-xs font-semibold text-slate">

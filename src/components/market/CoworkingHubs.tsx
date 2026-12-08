@@ -8,7 +8,7 @@ import { PhoneNumber } from '@/components/PhoneNumber'
 import { designPhoto, propertyPhotos } from '@/lib/homeImages'
 import { emptyFeatured } from '@/lib/homeListings'
 import { listingCardFields, type PlaceListing } from '@/lib/placeList'
-import { saveHeart } from '@/lib/saveHeart'
+import { useSavedHeart } from '@/lib/saveHeart'
 
 const money = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -62,6 +62,7 @@ function HubCard({
   address: string
 }) {
   const auth = useAuth()
+  const { saved, toggle } = useSavedHeart(href)
 
   return (
     <article className="card-lift overflow-hidden rounded-[3rem] bg-white">
@@ -74,17 +75,18 @@ function HubCard({
         </div>
         <button
           type="button"
-          aria-label="Save listing"
-          className="absolute right-8 top-8 flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-slate-400 backdrop-blur-md transition-transform hover:scale-105 hover:text-brand active:scale-95"
+          aria-label={saved ? 'Saved' : 'Save listing'}
+          aria-pressed={saved}
+          className={`absolute right-8 top-8 flex h-14 w-14 items-center justify-center rounded-full bg-white/90 backdrop-blur-md transition-transform hover:scale-105 active:scale-95 ${saved ? 'text-brand' : 'text-slate-400 hover:text-brand'}`}
           onClick={() => {
             if (!auth.user) {
               auth.openSignIn()
               return
             }
-            void saveHeart(href)
+            void toggle()
           }}
         >
-          <HeartIcon className="h-6 w-6" />
+          <HeartIcon className="h-6 w-6" filled={saved} />
         </button>
       </div>
       <div className="p-10">

@@ -3,6 +3,11 @@ export type SavedListing = {
   listingSlug: string
   title: string
   folderId: string | null
+  street?: string
+  cityLine?: string
+  price?: string
+  imageUrl?: string
+  imageAlt?: string
 }
 
 export function saveListing(items: SavedListing[], input: { listingSlug: string; title: string }) {

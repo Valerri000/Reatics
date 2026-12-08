@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { emptyMapFilters, filterMapListings, filtersFromQuery, type MapListing } from '@/lib/mapFilters'
+import { emptyMapFilters, filterMapListings, filtersFromQuery, placeFocus, type MapListing } from '@/lib/mapFilters'
 
 const office: MapListing = {
   href: '/listings/office',
@@ -74,5 +74,16 @@ describe('map launch filters', () => {
       propertyType: 'Office',
     })
     expect(filtersFromQuery({ kind: 'coworking', use: '1-2' }).propertyType).toBe('1–2')
+    expect(placeFocus([office, desks, sale], 'Glendale')).toEqual({
+      latitude: (34.1478 + 34.15) / 2,
+      longitude: (-118.2551 + -118.26) / 2,
+      zoom: 12,
+    })
+    expect(placeFocus([office, desks], '201 N Brand Blvd')).toEqual({
+      latitude: 34.1478,
+      longitude: -118.2551,
+      zoom: 15,
+    })
+    expect(placeFocus([office], '')).toBeNull()
   })
 })

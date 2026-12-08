@@ -4,7 +4,7 @@ import React from 'react'
 
 import { useOptionalAuth } from '@/components/auth/AuthProvider'
 import { ListingCard } from '@/components/listing/ListingCard'
-import { saveHeart } from '@/lib/saveHeart'
+import { useSavedHeart } from '@/lib/saveHeart'
 import type { ListingKind } from '@/lib/listingPrice'
 
 export function SavedListingCard({
@@ -29,6 +29,7 @@ export function SavedListingCard({
   tone?: 'red'
 }) {
   const auth = useOptionalAuth()
+  const { saved, toggle } = useSavedHeart(href)
   return (
     <ListingCard
       href={href}
@@ -40,10 +41,11 @@ export function SavedListingCard({
       cityLine={cityLine}
       propertyType={propertyType}
       tone={tone}
+      saved={saved}
       signedIn={Boolean(auth?.user)}
       onSignIn={() => auth?.openSignIn()}
       onFavorite={() => {
-        void saveHeart(href)
+        void toggle()
       }}
     />
   )

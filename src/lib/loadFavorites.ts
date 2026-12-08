@@ -3,7 +3,31 @@ import { getPayload } from 'payload'
 
 import type { FavoriteFolder } from '@/lib/favoriteFolders'
 import type { SavedListing } from '@/lib/favoriteItems'
+import { designPhoto, propertyPhotos } from '@/lib/homeImages'
+import { formatListingPrice } from '@/lib/listingPrice'
+import { listingOnMap } from '@/lib/listingPage'
+import { listingCityLine } from '@/lib/placeList'
 import config from '@/payload.config'
+import type { Listing } from '@/payload-types'
+
+function savedListing(listing: number | Listing, folder: unknown, id: number, photoIndex: Map<string, number>): SavedListing {
+  const record = listing && typeof listing === 'object' ? listing : null
+  const photo = record?.photo
+  const folderId = relationId(folder)
+  const ownPhoto = photo && typeof photo === 'object' && photo.url ? photo.url : ''
+  const index = record ? photoIndex.get(record.slug) : undefined
+  return {
+    id: String(id),
+    listingSlug: record?.slug || '',
+    title: record?.title || 'Saved listing',
+    folderId: folderId == null ? null : String(folderId),
+    street: record?.street || '',
+    cityLine: record ? listingCityLine(record) : '',
+    price: record ? formatListingPrice(record.kind, record.price ?? null) : '',
+    imageUrl: index == null ? ownPhoto : designPhoto(ownPhoto, propertyPhotos, index),
+    imageAlt: record?.imageAlt || record?.street || record?.title || '',
+  }
+}
 
 function relationId(value: unknown) {
   if (typeof value === 'number') return value
@@ -11,6 +35,21 @@ function relationId(value: unknown) {
     return (value as { id: number }).id
   }
   return null
+}
+
+export async function loadSavedListingSlugs(userId: number) {
+  const payload = await getPayload({ config })
+  const found = await payload.find({
+    collection: 'favorites',
+    depth: 1,
+    limit: 100,
+    overrideAccess: true,
+    where: { user: { equals: userId } },
+  })
+  return found.docs.flatMap((favorite) => {
+    const listing = favorite.listing
+    return listing && typeof listing === 'object' && listing.slug ? [listing.slug] : []
+  })
 }
 
 export async function loadFavoriteBoard(): Promise<{
@@ -30,9 +69,21 @@ export async function loadFavoriteBoard(): Promise<{
     sort: '-createdAt',
     where: { user: { equals: user.id } },
   })
+  const catalog = await payload.find({
+    collection: 'listings',
+    depth: 0,
+    limit: 50,
+    overrideAccess: true,
+    sort: 'title',
+  })
+  const photoIndex = new Map(
+    catalog.docs
+      .filter((listing) => listingOnMap(listing) && Boolean(listing.slug?.trim()))
+      .map((listing, index) => [listing.slug, index]),
+  )
   const saved = await payload.find({
     collection: 'favorites',
-    depth: 1,
+    depth: 2,
     limit: 100,
     overrideAccess: true,
     sort: '-createdAt',
@@ -45,17 +96,6 @@ export async function loadFavoriteBoard(): Promise<{
       name: doc.name,
       createdAt: doc.createdAt,
     })),
-    saved: saved.docs.map((doc) => {
-      const listing = doc.listing
-      const title = listing && typeof listing === 'object' ? listing.title : 'Saved listing'
-      const listingSlug = listing && typeof listing === 'object' ? listing.slug : ''
-      const folder = relationId(doc.folder)
-      return {
-        id: String(doc.id),
-        listingSlug: listingSlug || '',
-        title: title || 'Saved listing',
-        folderId: folder == null ? null : String(folder),
-      }
-    }),
+    saved: saved.docs.map((doc) => savedListing(doc.listing, doc.folder, doc.id, photoIndex)),
   }
 }

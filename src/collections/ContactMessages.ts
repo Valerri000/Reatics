@@ -11,7 +11,7 @@ export const ContactMessages: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'email', 'createdAt'],
+    defaultColumns: ['name', 'email', 'message', 'createdAt'],
   },
   access: {
     admin: ({ req: { user } }) => canEditPages(user),

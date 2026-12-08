@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 
 import { HeartIcon } from '@/components/icons'
 import { listingHeartClass } from '@/lib/listingHeart'
-import { saveHeart } from '@/lib/saveHeart'
+import { useSavedHeart } from '@/lib/saveHeart'
 
 export function ListingHeart({
   href,
@@ -15,15 +15,14 @@ export function ListingHeart({
   signedIn: boolean
   onSignIn: () => void
 }) {
-  const [saved, setSaved] = useState(false)
+  const { saved, toggle } = useSavedHeart(href)
 
-  async function press() {
+  function press() {
     if (!signedIn) {
       onSignIn()
       return
     }
-    const result = await saveHeart(href)
-    if (result.ok) setSaved(true)
+    void toggle()
   }
 
   return (

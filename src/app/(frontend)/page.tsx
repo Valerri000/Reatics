@@ -21,6 +21,7 @@ export default async function Page() {
       cities={home.cities}
       posts={home.posts}
       listings={home.listings}
+      places={home.places}
     />
   )
 }

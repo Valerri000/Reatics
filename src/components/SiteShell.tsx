@@ -11,6 +11,7 @@ import { Header } from '@/components/header/Header'
 import { SiteFooter } from '@/components/home/SiteFooter'
 import { CoworkingHeader } from '@/components/market/CoworkingChrome'
 import type { AccountUser } from '@/lib/account'
+import { SavedHeartSync } from '@/lib/saveHeart'
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -19,9 +20,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export function SiteShell({
   user,
+  savedSlugs = [],
   children,
 }: {
   user: AccountUser | null
+  savedSlugs?: string[]
   children: React.ReactNode
 }) {
   const params = useSearchParams()
@@ -31,6 +34,7 @@ export function SiteShell({
 
   return (
     <AuthProvider user={user} initialToken={token}>
+      <SavedHeartSync slugs={savedSlugs} />
       <SessionGuard user={user} />
       <div className="flex min-h-screen flex-col">
         {coworking ? (

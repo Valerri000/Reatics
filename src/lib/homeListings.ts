@@ -1,4 +1,4 @@
-import { listingUnavailable } from '@/lib/listingPage'
+import { listingOnMap } from '@/lib/listingPage'
 
 export const emptyFeatured = 'No listings yet.'
 
@@ -20,11 +20,7 @@ export function homeListingRecords<
   return listings
     .filter(
       (listing) =>
-        listing.approved !== false &&
-        listing.robots === 'index' &&
-        !listingUnavailable(listing) &&
-        Boolean(listing.slug?.trim()) &&
-        Boolean(listing.title?.trim()),
+        listingOnMap(listing) && Boolean(listing.slug?.trim()) && Boolean(listing.title?.trim()),
     )
     .slice(0, homeListingLimit)
 }

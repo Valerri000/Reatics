@@ -10,7 +10,7 @@ import { designPhoto, propertyPhotos } from '@/lib/homeImages'
 import { emptyFeatured, featuredCardClass } from '@/lib/homeListings'
 import { formatListingPrice, type ListingKind } from '@/lib/listingPrice'
 import { listingCardFields } from '@/lib/placeList'
-import { saveHeart } from '@/lib/saveHeart'
+import { useSavedHeart } from '@/lib/saveHeart'
 
 type FeaturedCard = ReturnType<typeof listingCardFields>
 
@@ -27,8 +27,6 @@ const kindBadge: Record<ListingKind, string> = {
 }
 
 export function FeaturedListings({ listings }: { listings: FeaturedCard[] }) {
-  const auth = useAuth()
-
   return (
     <HomeSection id="featured" tone="mist">
       <div className="mx-auto max-w-7xl">
@@ -58,13 +56,6 @@ export function FeaturedListings({ listings }: { listings: FeaturedCard[] }) {
                   category={listing.propertyType || listing.title}
                   action={listing.kind === 'coworking' ? 'call' : 'contact'}
                   href={listing.href}
-                  onSave={() => {
-                    if (!auth.user) {
-                      auth.openSignIn()
-                      return
-                    }
-                    void saveHeart(listing.href)
-                  }}
                 />
               </div>
             ))}
@@ -98,8 +89,10 @@ function PropertyCard({
   category: string
   action: 'contact' | 'call'
   href: string
-  onSave?: () => void
 }) {
+  const auth = useAuth()
+  const { saved, toggle } = useSavedHeart(href)
+
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
       <div className="relative h-48">
@@ -118,11 +111,18 @@ function PropertyCard({
         </span>
         <button
           type="button"
-          aria-label="Save listing"
+          aria-label={saved ? 'Saved' : 'Save listing'}
+          aria-pressed={saved}
           className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand shadow-sm transition-transform hover:scale-105 active:scale-95"
-          onClick={onSave}
+          onClick={() => {
+            if (!auth.user) {
+              auth.openSignIn()
+              return
+            }
+            void toggle()
+          }}
         >
-          <HeartIcon />
+          <HeartIcon filled={saved} />
         </button>
       </div>
       <div className="px-4 pb-4 pt-4">

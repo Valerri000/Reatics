@@ -47,14 +47,27 @@ describe('favorites screen', () => {
         createElement(FavoritesScreen, {
           ...idle,
           folders: [{ id: '1', name: 'Downtown', createdAt: '2026-11-27T12:00:00.000Z' }],
-          saved: [{ id: '9', listingSlug: '201-n-brand', title: '201 N Brand', folderId: null }],
+          saved: [
+            {
+              id: '9',
+              listingSlug: '201-n-brand',
+              title: '201 N Brand',
+              folderId: null,
+              street: '201 N Brand Blvd',
+              cityLine: 'Glendale, CA 91203',
+              price: '$4,500/mo',
+            },
+          ],
           onRemove: (id: string) => {
             removed = id
           },
         }),
       )
     })
-    expect(container.textContent).toContain('201 N Brand')
+    expect(container.textContent).toContain('201 N Brand Blvd')
+    expect(container.textContent).toContain('Glendale, CA 91203')
+    expect(container.textContent).toContain('$4,500/mo')
+    expect(container.querySelector('a[href="/listings/201-n-brand"]')).toBeTruthy()
     expect(container.textContent).toContain('Downtown')
     const remove = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Remove')
     await act(async () => {

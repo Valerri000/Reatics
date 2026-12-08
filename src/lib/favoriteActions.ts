@@ -1,9 +1,11 @@
 'use server'
 
+import { revalidatePath } from 'next/cache'
 import { headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
 
 import { favoriteCopy } from '@/lib/favoriteCopy'
+import { loadSavedListingSlugs } from '@/lib/loadFavorites'
 import { listingSlugFromHref } from '@/lib/favoriteSlug'
 import config from '@/payload.config'
 
@@ -20,6 +22,12 @@ async function member() {
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers })
   return { payload, user }
+}
+
+export async function savedFavoriteSlugs() {
+  const { user } = await member()
+  if (!user) return [] as string[]
+  return loadSavedListingSlugs(user.id)
 }
 
 export async function saveListingFavorite(slug: string) {
@@ -54,7 +62,52 @@ export async function saveListingFavorite(slug: string) {
       user: user.id,
     },
   })
+  revalidatePath('/account/favorites')
   return { ok: true as const, message: favoriteCopy.savedNotice }
+}
+
+export async function toggleListingFavorite(slug: string) {
+  const listingSlug = listingSlugFromHref(`/listings/${slug}`)
+  if (!listingSlug) return { ok: false as const, saved: false, message: favoriteCopy.missing }
+  const { payload, user } = await member()
+  if (!user) return { ok: false as const, saved: false, message: favoriteCopy.signIn }
+  const listings = await payload.find({
+    collection: 'listings',
+    depth: 0,
+    limit: 1,
+    overrideAccess: true,
+    where: { slug: { equals: listingSlug } },
+  })
+  const listing = listings.docs[0]
+  if (!listing) return { ok: false as const, saved: false, message: favoriteCopy.missing }
+  const existing = await payload.find({
+    collection: 'favorites',
+    depth: 0,
+    limit: 1,
+    overrideAccess: true,
+    where: {
+      and: [{ user: { equals: user.id } }, { listing: { equals: listing.id } }],
+    },
+  })
+  if (existing.docs[0]) {
+    await payload.delete({
+      collection: 'favorites',
+      id: existing.docs[0].id,
+      overrideAccess: true,
+    })
+    revalidatePath('/account/favorites')
+    return { ok: true as const, saved: false, message: favoriteCopy.removed }
+  }
+  await payload.create({
+    collection: 'favorites',
+    overrideAccess: true,
+    data: {
+      listing: listing.id,
+      user: user.id,
+    },
+  })
+  revalidatePath('/account/favorites')
+  return { ok: true as const, saved: true, message: favoriteCopy.savedNotice }
 }
 
 export async function createFavoriteFolder(name: string) {

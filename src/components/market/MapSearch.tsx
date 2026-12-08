@@ -1,13 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 import { useOptionalAuth } from '@/components/auth/AuthProvider'
 import { ContactPanel } from '@/components/listing/ListingCard'
 import { ListingHeart } from '@/components/listing/ListingHeart'
 import { MapStage, type MapHandle } from '@/components/market/MapStage'
+import { PlaceMenu } from '@/components/home/PlaceMenu'
 import { SaveSearchForm } from '@/components/market/SaveSearchForm'
+import { enteredPlace, suggestionCatalog } from '@/lib/placeSuggestions'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { formatListingPrice, type ListingKind } from '@/lib/listingPrice'
 import { addAreaPoint, type AreaPoint } from '@/lib/mapArea'
@@ -20,6 +22,7 @@ import {
   chooseKind,
   emptyMapFilters,
   filterMapListings,
+  placeFocus,
   typesForKind,
   type MapFilters,
   type MapListing,
@@ -57,6 +60,11 @@ export function MapSearch({
   initialArea?: AreaPoint[]
 }) {
   const [query, setQuery] = useState(initial?.place || place)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const places = suggestionCatalog({
+    cities: listings.flatMap((listing) => [listing.city || '', listing.cityLine.split(',')[0] || '']),
+    addresses: listings.map((listing) => listing.street),
+  })
   const [filters, setFilters] = useState<MapFilters>(() => initial || startingFilters(place, kind))
   const [area, setArea] = useState<AreaPoint[]>(initialArea ?? [])
   const [drawing, setDrawing] = useState(false)
@@ -64,6 +72,9 @@ export function MapSearch({
   const [view, setView] = useState<'map' | 'list'>('map')
   const [satellite, setSatellite] = useState(false)
   const [handle, setHandle] = useState<MapHandle | null>(null)
+  const handleRef = useRef<MapHandle | null>(null)
+  const pendingFocus = useRef<{ latitude: number; longitude: number; zoom: number } | null>(null)
+  handleRef.current = handle
   const [active, setActive] = useState<string | null>(null)
   const [saveNotice, setSaveNotice] = useState('')
   const auth = useOptionalAuth()
@@ -77,6 +88,13 @@ export function MapSearch({
   )
   const pins = listings.some((listing) => listing.latitude != null && listing.longitude != null) ? derived : points
   const typeOptions = typesForKind(filters.kind)
+
+  useEffect(() => {
+    const focus = pendingFocus.current
+    if (!handle || !focus) return
+    pendingFocus.current = null
+    handle.flyTo(focus.latitude, focus.longitude, focus.zoom)
+  }, [handle])
 
   useEffect(() => {
     const next = shareableMapPath(filters)
@@ -100,9 +118,25 @@ export function MapSearch({
     setDrawing(false)
   }
 
+  function showPlace(place: string) {
+    const focus = placeFocus(listings, place)
+    if (!focus) return
+    const map = handleRef.current
+    if (map) map.flyTo(focus.latitude, focus.longitude, focus.zoom)
+    else pendingFocus.current = focus
+  }
+
+  function goToPlace(value: string) {
+    const place = enteredPlace(value, places)
+    setQuery(place)
+    setMenuOpen(false)
+    setFilters((current) => ({ ...current, place }))
+    showPlace(place)
+  }
+
   function applyPlace(event: React.FormEvent) {
     event.preventDefault()
-    setFilters((current) => ({ ...current, place: query.trim() }))
+    goToPlace(query)
   }
 
   const fieldClass =
@@ -167,6 +201,7 @@ export function MapSearch({
               </button>
             </div>
             <form onSubmit={applyPlace} className="mt-5">
+              <div className="relative z-20">
               <label className="flex items-center gap-3 rounded-2xl border border-line bg-sand px-4 py-3">
                 <span className="text-base font-black text-brand" aria-hidden>
                   ⌕
@@ -175,14 +210,35 @@ export function MapSearch({
                   value={query}
                   aria-label="City, state, county, or ZIP"
                   placeholder="City, state, county, or ZIP"
+                  autoComplete="off"
+                  onFocus={() => setMenuOpen(true)}
+                  onBlur={() => setMenuOpen(false)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter') return
+                    event.preventDefault()
+                    goToPlace(event.currentTarget.value)
+                  }}
                   onChange={(event) => {
                     const value = event.target.value
                     setQuery(value)
+                    setMenuOpen(true)
                     setFilters((current) => ({ ...current, place: value.trim() }))
                   }}
                   className="w-full bg-transparent text-sm font-semibold text-ink outline-none"
                 />
               </label>
+              {menuOpen ? (
+                <PlaceMenu
+                  query={query}
+                  catalog={places}
+                  onPick={(value) => {
+                    setQuery(value)
+                    setMenuOpen(false)
+                    setFilters((current) => ({ ...current, place: value }))
+                  }}
+                />
+              ) : null}
+              </div>
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field label="Sale, lease, or coworking">
                   <select

@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { emptyFeatured, featuredCardClass, homeListingRecords } from '@/lib/homeListings'
 
 describe('homepage featured listings', () => {
-  it('keeps indexed listings and leaves the rest out', () => {
+  it('keeps public listings and leaves unavailable listings out', () => {
     const shown = homeListingRecords([
-      { title: '201 N Brand', slug: '201-n-brand', robots: 'noindex' },
+      { title: '201 N Brand', slug: '201-n-brand', robots: 'noindex', availability: 'available' },
       { title: 'Indexed office', slug: 'indexed-office', robots: 'index', availability: 'available' },
       { title: 'Closed office', slug: 'closed-office', robots: 'index', availability: 'unavailable' },
       { title: ' ', slug: 'blank', robots: 'index' },
     ])
-    expect(shown.map((listing) => listing.slug)).toEqual(['indexed-office'])
+    expect(shown.map((listing) => listing.slug)).toEqual(['201-n-brand', 'indexed-office'])
     expect(homeListingRecords([])).toEqual([])
     expect(emptyFeatured).toBe('No listings yet.')
   })

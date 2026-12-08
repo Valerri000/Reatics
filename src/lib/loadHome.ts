@@ -1,6 +1,8 @@
 import { getPayload } from 'payload'
 
 import { cityAreaLinks } from '@/lib/homeAreas'
+import { listingOnMap } from '@/lib/listingPage'
+import { suggestionCatalog } from '@/lib/placeSuggestions'
 import { homeListingRecords } from '@/lib/homeListings'
 import { listingAccountFields } from '@/lib/listingAccount'
 import { homepageCopy, homepageSlug } from '@/lib/homePageCopy'
@@ -11,7 +13,7 @@ import type { Listing } from '@/payload-types'
 
 export async function loadHome() {
   const payload = await getPayload({ config })
-  const [page, cities, posts, listings] = await Promise.all([
+  const [page, cities, posts, listings, addressRows] = await Promise.all([
     payload.find({
       collection: 'pages',
       depth: 0,
@@ -41,14 +43,25 @@ export async function loadHome() {
       limit: 50,
       overrideAccess: true,
       sort: 'title',
-      where: { robots: { equals: 'index' } },
+    }),
+    payload.find({
+      collection: 'listings',
+      depth: 0,
+      limit: 200,
+      overrideAccess: true,
+      sort: 'street',
     }),
   ])
+  const searchable = addressRows.docs.filter((listing) => listingOnMap(listing))
 
   return {
     copy: homepageCopy(page.docs[0] ?? null),
     cities: cityAreaLinks(cities.docs),
     posts: homePostCards(posts.docs),
+    places: suggestionCatalog({
+      cities: [...cities.docs.map((city) => city.title || ''), ...searchable.map((listing) => listing.city || '')],
+      addresses: searchable.map((listing) => listing.street || ''),
+    }),
     listings: homeListingRecords(
       listings.docs.map((listing) => ({
         ...listing,
