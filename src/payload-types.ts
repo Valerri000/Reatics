@@ -89,6 +89,7 @@ export interface Config {
     companies: Company;
     'company-members': CompanyMember;
     'contact-messages': ContactMessage;
+    'newsletter-signups': NewsletterSignup;
     deals: Deal;
     'deal-participants': DealParticipant;
     'screening-requests': ScreeningRequest;
@@ -124,6 +125,7 @@ export interface Config {
     companies: CompaniesSelect<false> | CompaniesSelect<true>;
     'company-members': CompanyMembersSelect<false> | CompanyMembersSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
+    'newsletter-signups': NewsletterSignupsSelect<false> | NewsletterSignupsSelect<true>;
     deals: DealsSelect<false> | DealsSelect<true>;
     'deal-participants': DealParticipantsSelect<false> | DealParticipantsSelect<true>;
     'screening-requests': ScreeningRequestsSelect<false> | ScreeningRequestsSelect<true>;
@@ -669,6 +671,16 @@ export interface ContactMessage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-signups".
+ */
+export interface NewsletterSignup {
+  id: number;
+  email: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "deals".
  */
 export interface Deal {
@@ -847,6 +859,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contact-messages';
         value: number | ContactMessage;
+      } | null)
+    | ({
+        relationTo: 'newsletter-signups';
+        value: number | NewsletterSignup;
       } | null)
     | ({
         relationTo: 'deals';
@@ -1307,6 +1323,15 @@ export interface ContactMessagesSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   message?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-signups_select".
+ */
+export interface NewsletterSignupsSelect<T extends boolean = true> {
+  email?: T;
   updatedAt?: T;
   createdAt?: T;
 }

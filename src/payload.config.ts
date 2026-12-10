@@ -24,6 +24,7 @@ import { ListingReports } from './collections/ListingReports'
 import { Mailbox } from './collections/Mailbox'
 import { Listings } from './collections/Listings'
 import { Media } from './collections/Media'
+import { NewsletterSignups } from './collections/NewsletterSignups'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { PropertyTypes } from './collections/PropertyTypes'
@@ -70,6 +71,7 @@ export default buildConfig({
     Companies,
     CompanyMembers,
     ContactMessages,
+    NewsletterSignups,
     Deals,
     DealParticipants,
     ScreeningRequests,

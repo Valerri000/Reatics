@@ -7,6 +7,7 @@ import { Button } from '@/components/Button'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { Wordmark } from '@/components/Wordmark'
 import { contactAddress } from '@/lib/contactDetails'
+import { saveNewsletterSignup } from '@/lib/saveNewsletterSignup'
 import { footerAreaLinks, footerLinks } from '@/lib/siteLinks'
 
 const inputClass =
@@ -16,19 +17,31 @@ export function SiteFooter() {
   const [newsletter, setNewsletter] = useState('')
   const [newsletterError, setNewsletterError] = useState('')
   const [newsletterSaved, setNewsletterSaved] = useState(false)
+  const [newsletterSaving, setNewsletterSaving] = useState(false)
   const navigation = footerLinks.slice(0, 6)
   const resources = [...footerLinks.slice(6), ...footerAreaLinks]
 
-  function saveNewsletter(event: React.FormEvent) {
+  async function saveNewsletter(event: React.FormEvent) {
     event.preventDefault()
     if (!newsletter.trim()) {
       setNewsletterError('Enter your email address.')
       setNewsletterSaved(false)
       return
     }
-    setNewsletter('')
-    setNewsletterError('')
-    setNewsletterSaved(true)
+    setNewsletterSaving(true)
+    try {
+      const result = await saveNewsletterSignup(newsletter)
+      if (!result.ok) {
+        setNewsletterError(result.error)
+        setNewsletterSaved(false)
+        return
+      }
+      setNewsletter('')
+      setNewsletterError('')
+      setNewsletterSaved(true)
+    } finally {
+      setNewsletterSaving(false)
+    }
   }
 
   return (
@@ -94,7 +107,7 @@ export function SiteFooter() {
               />
               <p className="m-0 mt-2 text-sm text-slate">e.g. John@email.com</p>
               {newsletterError ? <p className="m-0 mt-2 text-sm text-brand">{newsletterError}</p> : null}
-              <Button className="mt-4" type="submit">
+              <Button className="mt-4" type="submit" disabled={newsletterSaving}>
                 Submit
               </Button>
             </form>

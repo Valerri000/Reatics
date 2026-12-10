@@ -6,6 +6,8 @@ import { Button } from '@/components/Button'
 import { HomeSection } from '@/components/home/HomeSection'
 import { PhoneIcon } from '@/components/icons'
 import { PhoneNumber } from '@/components/PhoneNumber'
+import { saveNewsletterSignup } from '@/lib/saveNewsletterSignup'
+import { sendContactMessage } from '@/lib/sendContactMessage'
 
 const inputClass =
   'h-12 w-full rounded-lg border border-line bg-white px-3 text-base text-ink outline-none placeholder:text-placeholder'
@@ -47,7 +49,10 @@ export function SignupSection() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [sent, setSent] = useState(false)
+  const [pending, setPending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
@@ -63,19 +68,30 @@ export function SignupSection() {
     setForm((current) => ({ ...current, [name]: value }))
   }
 
-  function saveEmail(event: React.FormEvent) {
+  async function saveEmail(event: React.FormEvent) {
     event.preventDefault()
     if (!email.trim()) {
       setError('Enter your email address.')
       setSaved(false)
       return
     }
-    setError('')
-    setEmail('')
-    setSaved(true)
+    setSaving(true)
+    try {
+      const result = await saveNewsletterSignup(email)
+      if (!result.ok) {
+        setError(result.error)
+        setSaved(false)
+        return
+      }
+      setError('')
+      setEmail('')
+      setSaved(true)
+    } finally {
+      setSaving(false)
+    }
   }
 
-  function sendMessage(event: React.FormEvent) {
+  async function sendMessage(event: React.FormEvent) {
     event.preventDefault()
     const next: Record<string, string> = {}
     if (!form.firstName.trim()) next.firstName = 'Enter your first name.'
@@ -83,17 +99,39 @@ export function SignupSection() {
     if (!form.email.trim()) next.email = 'Enter your email address.'
     if (!form.message.trim()) next.message = 'Enter your message.'
     setErrors(next)
+    setSendError('')
     if (Object.keys(next).length > 0) return
-    setForm({
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      company: '',
-      location: '',
-      message: '',
-    })
-    setSent(true)
+    const lines = [
+      form.phone.trim() ? `Phone: ${form.phone.trim()}` : '',
+      form.company.trim() ? `Company: ${form.company.trim()}` : '',
+      form.location.trim() ? `Location: ${form.location.trim()}` : '',
+      form.message.trim(),
+    ].filter(Boolean)
+    setPending(true)
+    try {
+      const result = await sendContactMessage({
+        name: `${form.firstName.trim()} ${form.lastName.trim()}`,
+        email: form.email.trim(),
+        message: lines.join('\n'),
+      })
+      if (!result.ok) {
+        if (result.errors.email) setErrors({ email: result.errors.email })
+        if (result.errors.message) setSendError(result.errors.message)
+        return
+      }
+      setForm({
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+        company: '',
+        location: '',
+        message: '',
+      })
+      setSent(true)
+    } finally {
+      setPending(false)
+    }
   }
 
   return (
@@ -130,7 +168,9 @@ export function SignupSection() {
                 />
                 {error ? <p className="m-0 mt-2 text-sm text-brand">{error}</p> : null}
               </label>
-              <Button type="submit">Keep in touch</Button>
+              <Button type="submit" disabled={saving}>
+                Keep in touch
+              </Button>
             </form>
           )}
         </div>
@@ -201,7 +241,10 @@ export function SignupSection() {
                 />
                 {errors.message ? <p className="m-0 mt-2 text-sm text-brand">{errors.message}</p> : null}
               </label>
-              <Button type="submit">Send</Button>
+              {sendError ? <p className="m-0 text-sm text-brand">{sendError}</p> : null}
+              <Button type="submit" disabled={pending}>
+                Send
+              </Button>
             </form>
           )}
         </div>

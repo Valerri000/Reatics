@@ -2,21 +2,35 @@
 
 import React, { useState } from 'react'
 
+import { saveNewsletterSignup } from '@/lib/saveNewsletterSignup'
+
 export function BlogNewsletter() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
+  const [saving, setSaving] = useState(false)
 
-  function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault()
     if (!email.trim()) {
       setError('Enter your email address.')
       setSaved(false)
       return
     }
-    setEmail('')
-    setError('')
-    setSaved(true)
+    setSaving(true)
+    try {
+      const result = await saveNewsletterSignup(email)
+      if (!result.ok) {
+        setError(result.error)
+        setSaved(false)
+        return
+      }
+      setEmail('')
+      setError('')
+      setSaved(true)
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -37,7 +51,7 @@ export function BlogNewsletter() {
               onChange={(event) => setEmail(event.target.value)}
               className="h-14 flex-1 rounded-2xl bg-white px-5 font-bold text-ink outline-none"
             />
-            <button type="submit" className="rounded-2xl bg-brand px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-brand-deep active:bg-brand-deep">
+            <button type="submit" disabled={saving} className="rounded-2xl bg-brand px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition-colors hover:bg-brand-deep active:bg-brand-deep disabled:cursor-wait">
               Submit
             </button>
           </form>

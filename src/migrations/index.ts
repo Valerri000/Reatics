@@ -21,6 +21,7 @@ import * as migration_20261202_081500_listing_review from './20261202_081500_lis
 import * as migration_20261203_081500_referrals from './20261203_081500_referrals'
 import * as migration_20261203_073500_posts_lock from './20261203_073500_posts_lock'
 import * as migration_20261203_203000_alert_sent from './20261203_203000_alert_sent'
+import * as migration_20261209_083000_newsletter_signups from './20261209_083000_newsletter_signups'
 
 export const migrations = [
   {
@@ -137,5 +138,10 @@ export const migrations = [
     up: migration_20261203_203000_alert_sent.up,
     down: migration_20261203_203000_alert_sent.down,
     name: '20261203_203000_alert_sent',
+  },
+  {
+    up: migration_20261209_083000_newsletter_signups.up,
+    down: migration_20261209_083000_newsletter_signups.down,
+    name: '20261209_083000_newsletter_signups',
   },
 ]
