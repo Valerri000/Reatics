@@ -11,7 +11,10 @@ export const Listings: CollectionConfig = {
   slug: 'listings',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'kind', 'city'],
+    defaultColumns: ['title', 'kind', 'city', 'approved'],
+    components: {
+      beforeList: ['/components/admin/ListingQueueNotice'],
+    },
   },
   access: {
     read: ({ req: { user } }) => canModerate(user),
@@ -60,6 +63,16 @@ export const Listings: CollectionConfig = {
     {
       name: 'price',
       type: 'number',
+    },
+    {
+      name: 'pricePeriod',
+      type: 'select',
+      label: 'Price period',
+      options: [
+        { label: 'Weekly', value: 'week' },
+        { label: 'Monthly', value: 'month' },
+        { label: 'Yearly', value: 'year' },
+      ],
     },
     {
       name: 'street',
@@ -204,6 +217,14 @@ export const Listings: CollectionConfig = {
       name: 'photo',
       type: 'upload',
       relationTo: 'media',
+      label: 'Primary image',
+    },
+    {
+      name: 'gallery',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      label: 'Detail images',
     },
     ...seoFieldList,
   ],

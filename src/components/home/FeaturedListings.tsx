@@ -50,7 +50,7 @@ export function FeaturedListings({ listings }: { listings: FeaturedCard[] }) {
                   imageAlt={listing.imageAlt}
                   kind={listing.kind}
                   badge={listing.propertyType}
-                  price={formatListingPrice(listing.kind, listing.price)}
+                  price={formatListingPrice(listing.kind, listing.price, listing.pricePeriod)}
                   street={listing.street}
                   cityLine={listing.cityLine}
                   category={listing.propertyType || listing.title}

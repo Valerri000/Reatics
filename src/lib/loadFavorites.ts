@@ -23,7 +23,7 @@ function savedListing(listing: number | Listing, folder: unknown, id: number, ph
     folderId: folderId == null ? null : String(folderId),
     street: record?.street || '',
     cityLine: record ? listingCityLine(record) : '',
-    price: record ? formatListingPrice(record.kind, record.price ?? null) : '',
+    price: record ? formatListingPrice(record.kind, record.price ?? null, record.pricePeriod) : '',
     imageUrl: index == null ? ownPhoto : designPhoto(ownPhoto, propertyPhotos, index),
     imageAlt: record?.imageAlt || record?.street || record?.title || '',
   }

@@ -13,6 +13,7 @@ import { SeekerDashboard } from '@/components/account/SeekerDashboard'
 import { BillingStates } from '@/components/billing/BillingStates'
 import { PortalButton } from '@/components/billing/PortalButton'
 import { PageBanner } from '@/components/content/PageBanner'
+import { canList } from '@/lib/access'
 import { currentAccount } from '@/lib/currentAccount'
 import { dashboardFor } from '@/lib/dashboardLinks'
 import { loadFavoriteBoard } from '@/lib/loadFavorites'
@@ -47,6 +48,7 @@ export default async function AccountPage({ params }: { params: Promise<{ sectio
           listings={listings}
           signedIn={Boolean(account)}
           canAdd={canOpenWizard(account)}
+          needsPlan={Boolean(account) && canList(account) && !canOpenWizard(account)}
           onRemove={removeOwnListing}
         />
       ) : null}

@@ -1,3 +1,4 @@
+import type { PricePeriod } from '@/lib/listingPrice'
 import { publicPath } from '@/lib/paths'
 
 export const placeCardLimit = 6
@@ -13,6 +14,7 @@ export type PlaceListing = {
   title: string
   kind: 'sale' | 'lease' | 'coworking'
   price?: number | null
+  pricePeriod?: PricePeriod | null
   street?: string | null
   city?: string | null
   state?: string | null
@@ -64,6 +66,7 @@ export function listingCardFields(listing: PlaceListing) {
     imageAlt: listing.imageAlt || listing.title,
     kind: listing.kind,
     price: listing.price ?? null,
+    pricePeriod: listing.pricePeriod ?? null,
     street: listing.street || '',
     cityLine: listingCityLine(listing),
     propertyType: listing.propertyType || '',

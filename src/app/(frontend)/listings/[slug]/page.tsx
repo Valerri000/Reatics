@@ -26,9 +26,13 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   const record = await loadListing(slug)
   if (!record) notFound()
   const photo = record.photo
+  const gallery = Array.isArray(record.gallery)
+    ? record.gallery.flatMap((item) => (item && typeof item === 'object' && item.url ? [item.url] : []))
+    : []
   const listing = publicListing({
     ...record,
     imageUrl: photo && typeof photo === 'object' && photo.url ? photo.url : null,
+    gallery,
     ...listingAccountFields(record.account),
   })
   return (

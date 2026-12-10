@@ -37,10 +37,14 @@ export function ListingView({
         </div>
         <div className="space-y-8">
           <div>
-            <img src={listing.photo} alt={listing.photoAlt} className="aspect-video w-full rounded-3xl object-cover" />
+            <div className="relative aspect-video overflow-hidden rounded-3xl">
+              <img src={listing.photo} alt={listing.photoAlt} className="cover-photo" />
+            </div>
             <div className="mt-4 grid grid-cols-4 gap-3">
-              {listing.thumbs.map((thumb) => (
-                <img key={thumb} src={thumb} alt="" className="aspect-video w-full rounded-2xl object-cover" />
+              {listing.thumbs.map((thumb, index) => (
+                <div key={`${thumb}-${index}`} className="relative aspect-video overflow-hidden rounded-2xl">
+                  <img src={thumb} alt="" className="cover-photo" />
+                </div>
               ))}
             </div>
           </div>

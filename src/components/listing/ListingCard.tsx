@@ -7,7 +7,7 @@ import { Button } from '@/components/Button'
 import { TextField } from '@/components/auth/TextField'
 import { CloseIcon, HeartIcon } from '@/components/icons'
 import { PhoneNumber } from '@/components/PhoneNumber'
-import { formatListingPrice, formatRate, type ListingKind } from '@/lib/listingPrice'
+import { formatListingPrice, formatRate, type ListingKind, type PricePeriod } from '@/lib/listingPrice'
 import { listingHeartClass } from '@/lib/listingHeart'
 
 const labels: Record<ListingKind, string> = {
@@ -22,6 +22,7 @@ type ListingCardProps = {
   imageAlt: string
   kind: ListingKind
   price: number | null
+  pricePeriod?: PricePeriod | null
   rate?: number | null
   street: string
   cityLine: string
@@ -41,6 +42,7 @@ export function ListingCard({
   imageAlt,
   kind,
   price,
+  pricePeriod = null,
   rate = null,
   street,
   cityLine,
@@ -93,8 +95,8 @@ export function ListingCard({
       </button>
       <Link href={href}>
         <span className="relative block h-60 overflow-hidden">
-          <img src={imageUrl} alt={imageAlt} className="h-full w-full object-cover" />
-          <span className="absolute left-4 top-4 flex gap-2">
+          <img src={imageUrl} alt={imageAlt} className="cover-photo" />
+          <span className="absolute left-4 top-4 z-10 flex gap-2">
             <span className={`rounded px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-white ${red ? 'bg-red-600' : 'bg-brand'}`}>
               {labels[kind]}
             </span>
@@ -108,7 +110,7 @@ export function ListingCard({
       </Link>
       <div className="p-6">
         <Link href={href} className="block">
-          <span className="block text-xl font-bold text-ink">{formatListingPrice(kind, price)}</span>
+          <span className="block text-xl font-bold text-ink">{formatListingPrice(kind, price, pricePeriod)}</span>
           <span className="mt-1 block text-sm text-slate">{street}</span>
           <span className="block text-sm text-gray">{cityLine}</span>
         </Link>

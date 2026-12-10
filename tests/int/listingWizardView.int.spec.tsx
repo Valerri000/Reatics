@@ -13,11 +13,24 @@ describe('listing wizard view', () => {
     document.body.appendChild(container)
     const root: Root = createRoot(container)
     await act(async () => {
-      root.render(createElement(ListingWizard, { open: false, onSubmit: async () => wizardConfirmed }))
+      root.render(
+        createElement(ListingWizard, {
+          open: false,
+          onUpload: async () => ({ ok: true as const, id: 1, message: '' }),
+          onSubmit: async () => wizardConfirmed,
+        }),
+      )
     })
-    expect(container.textContent).toContain('An active plan is required')
+    expect(container.textContent).toContain('A plan must be purchased in order to list a property.')
+    expect(container.querySelector('a[href="/plans"]')?.textContent).toContain('Purchase a plan')
     await act(async () => {
-      root.render(createElement(ListingWizard, { open: true, onSubmit: async () => wizardConfirmed }))
+      root.render(
+        createElement(ListingWizard, {
+          open: true,
+          onUpload: async () => ({ ok: true as const, id: 1, message: '' }),
+          onSubmit: async () => wizardConfirmed,
+        }),
+      )
     })
     expect(container.textContent).toContain('Address')
     const next = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Next')

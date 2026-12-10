@@ -22,6 +22,9 @@ import * as migration_20261203_081500_referrals from './20261203_081500_referral
 import * as migration_20261203_073500_posts_lock from './20261203_073500_posts_lock'
 import * as migration_20261203_203000_alert_sent from './20261203_203000_alert_sent'
 import * as migration_20261209_083000_newsletter_signups from './20261209_083000_newsletter_signups'
+import * as migration_20261209_211500_listing_gallery from './20261209_211500_listing_gallery'
+import * as migration_20261210_144500_newsletter_lock from './20261210_144500_newsletter_lock'
+import * as migration_20261210_161800_price_period from './20261210_161800_price_period'
 
 export const migrations = [
   {
@@ -143,5 +146,20 @@ export const migrations = [
     up: migration_20261209_083000_newsletter_signups.up,
     down: migration_20261209_083000_newsletter_signups.down,
     name: '20261209_083000_newsletter_signups',
+  },
+  {
+    up: migration_20261209_211500_listing_gallery.up,
+    down: migration_20261209_211500_listing_gallery.down,
+    name: '20261209_211500_listing_gallery',
+  },
+  {
+    up: migration_20261210_144500_newsletter_lock.up,
+    down: migration_20261210_144500_newsletter_lock.down,
+    name: '20261210_144500_newsletter_lock',
+  },
+  {
+    up: migration_20261210_161800_price_period.up,
+    down: migration_20261210_161800_price_period.down,
+    name: '20261210_161800_price_period',
   },
 ]

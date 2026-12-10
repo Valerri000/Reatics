@@ -67,6 +67,7 @@ function toPlaceListing(listing: Listing): PlaceListing {
     title: listing.title,
     kind: listing.kind,
     price: listing.price,
+    pricePeriod: listing.pricePeriod,
     street: listing.street,
     city: listing.city,
     state: listing.state,

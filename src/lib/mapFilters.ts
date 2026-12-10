@@ -35,6 +35,7 @@ export type MapListing = {
   slug?: string
   kind?: string | null
   price?: number | null
+  pricePeriod?: 'week' | 'month' | 'year' | null
   propertyType?: string | null
   squareFootage?: number | null
   keywords?: string | null

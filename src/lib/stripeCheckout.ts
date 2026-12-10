@@ -12,7 +12,8 @@ export type StripeSession = {
 }
 
 export function stripeId(value: string, prefix: 'cus' | 'sub' | 'cs') {
-  if (!new RegExp(`^${prefix}_[A-Za-z0-9]+$`).test(value)) return ''
+  if (!new RegExp(`^${prefix}_[A-Za-z0-9_]+$`).test(value)) return ''
+  if (value.endsWith('_')) return ''
   return value
 }
 

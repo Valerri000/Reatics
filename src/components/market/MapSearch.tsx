@@ -358,9 +358,11 @@ export function MapSearch({
                       onSignIn={() => auth?.openSignIn()}
                     />
                     <Link href={listing.href} className="block no-underline">
-                      <img src={listing.imageUrl} alt={listing.imageAlt} className="h-44 w-full object-cover" />
+                      <span className="relative block h-44 overflow-hidden">
+                        <img src={listing.imageUrl} alt={listing.imageAlt} className="cover-photo" />
+                      </span>
                       <div className="p-5">
-                        <p className="m-0 text-xl font-black text-ink">{formatListingPrice(listing.kind, listing.price)}</p>
+                        <p className="m-0 text-xl font-black text-ink">{formatListingPrice(listing.kind, listing.price, listing.pricePeriod)}</p>
                         <p className="m-0 mt-1 truncate text-sm font-bold text-slate">{listing.street || listing.cityLine}</p>
                         <p className="m-0 mt-4 text-[10px] font-black uppercase tracking-widest text-gray">
                           {listing.propertyType}

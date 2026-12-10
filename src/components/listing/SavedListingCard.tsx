@@ -5,7 +5,7 @@ import React from 'react'
 import { useOptionalAuth } from '@/components/auth/AuthProvider'
 import { ListingCard } from '@/components/listing/ListingCard'
 import { useSavedHeart } from '@/lib/saveHeart'
-import type { ListingKind } from '@/lib/listingPrice'
+import type { ListingKind, PricePeriod } from '@/lib/listingPrice'
 
 export function SavedListingCard({
   href,
@@ -13,6 +13,7 @@ export function SavedListingCard({
   imageAlt,
   kind,
   price,
+  pricePeriod = null,
   street,
   cityLine,
   propertyType,
@@ -23,6 +24,7 @@ export function SavedListingCard({
   imageAlt: string
   kind: ListingKind
   price: number | null
+  pricePeriod?: PricePeriod | null
   street: string
   cityLine: string
   propertyType: string
@@ -37,6 +39,7 @@ export function SavedListingCard({
       imageAlt={imageAlt}
       kind={kind}
       price={price}
+      pricePeriod={pricePeriod}
       street={street}
       cityLine={cityLine}
       propertyType={propertyType}

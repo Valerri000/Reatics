@@ -33,6 +33,8 @@ describe('stripe checkout calls', () => {
     expect(customerId(loaded.session || {})).toBe('cus_test123')
     expect(calls.map((call) => call.method)).toEqual(['POST', 'GET'])
     expect(stripeId('4242424242424242', 'cus')).toBe('')
+    expect(stripeId('cs_test_abc123', 'cs')).toBe('cs_test_abc123')
+    expect(stripeId('cs_test_', 'cs')).toBe('')
     const refused = await postCheckout('sk_live_example', 'mode=subscription', fetchImpl)
     expect(refused.ok).toBe(false)
     expect(calls).toHaveLength(2)

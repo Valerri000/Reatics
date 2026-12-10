@@ -1,4 +1,4 @@
-import { formatListingPrice, type ListingKind } from '@/lib/listingPrice'
+import { formatListingPrice, type ListingKind, type PricePeriod } from '@/lib/listingPrice'
 import { listingLeftPublic } from '@/lib/listingVisibility'
 import { listingMainPhoto, listingThumbs } from '@/lib/pageImages'
 import { metadataFor } from '@/lib/pageMeta'
@@ -20,6 +20,7 @@ export type ListingSource = {
   slug?: string | null
   kind: ListingKind
   price?: number | null
+  pricePeriod?: PricePeriod | null
   street?: string | null
   city?: string | null
   state?: string | null
@@ -35,6 +36,7 @@ export type ListingSource = {
   brokerEmail?: string | null
   imageUrl?: string | null
   imageAlt?: string | null
+  gallery?: string[] | null
   availabilities?: unknown
   pageTitle?: string | null
   metaDescription?: string | null
@@ -139,7 +141,7 @@ export function listingAddress(listing: ListingSource) {
 }
 
 export function listingPriceText(listing: ListingSource) {
-  return formatListingPrice(listing.kind, listing.price ?? null)
+  return formatListingPrice(listing.kind, listing.price ?? null, listing.pricePeriod)
 }
 
 export function listingDescription(listing: ListingSource) {
@@ -160,7 +162,10 @@ export function listingPhoto(listing: ListingSource) {
   return listing.imageUrl?.trim() || listingMainPhoto
 }
 
-export function listingGallery() {
+export function listingGallery(listing: ListingSource) {
+  const details = (listing.gallery || []).map((url) => url.trim()).filter(Boolean)
+  if (details.length > 0) return details
+  if (listing.imageUrl?.trim()) return []
   return [...listingThumbs]
 }
 
@@ -208,7 +213,7 @@ export function publicListing(listing: ListingSource) {
     facts: listingFacts(listing),
     photo: listingPhoto(listing),
     photoAlt: listing.imageAlt?.trim() || listingH1(listing),
-    thumbs: listingGallery(),
+    thumbs: listingGallery(listing),
     availabilities: readAvailabilities(listing.availabilities),
     broker: listingBroker(listing),
     coworking: listing.kind === 'coworking',

@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import { CloseIcon } from '@/components/icons'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { Wordmark } from '@/components/Wordmark'
 import { menuLinks } from '@/lib/navigation'
+import { lockPageScroll } from '@/lib/pageLock'
 
 type PageMenuProps = {
   open: boolean
@@ -30,6 +31,11 @@ export function PageMenu({
   onAddListing,
   onSignOut,
 }: PageMenuProps) {
+  useEffect(() => {
+    if (!open) return
+    return lockPageScroll()
+  }, [open])
+
   if (!open) return null
 
   return (

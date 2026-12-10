@@ -431,6 +431,7 @@ export interface Listing {
   account?: (number | null) | User;
   kind: 'sale' | 'lease' | 'coworking';
   price?: number | null;
+  pricePeriod?: ('week' | 'month' | 'year') | null;
   street?: string | null;
   city?: string | null;
   state?: string | null;
@@ -467,6 +468,7 @@ export interface Listing {
     | boolean
     | null;
   photo?: (number | null) | Media;
+  gallery?: (number | Media)[] | null;
   pageTitle?: string | null;
   metaDescription?: string | null;
   robots?: ('index' | 'noindex') | null;
@@ -1090,6 +1092,7 @@ export interface ListingsSelect<T extends boolean = true> {
   account?: T;
   kind?: T;
   price?: T;
+  pricePeriod?: T;
   street?: T;
   city?: T;
   state?: T;
@@ -1118,6 +1121,7 @@ export interface ListingsSelect<T extends boolean = true> {
   brokerEmail?: T;
   availabilities?: T;
   photo?: T;
+  gallery?: T;
   pageTitle?: T;
   metaDescription?: T;
   robots?: T;

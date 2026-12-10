@@ -12,6 +12,7 @@ import { SignInView } from '@/components/auth/SignInView'
 import { CloseIcon } from '@/components/icons'
 import { useAuth } from '@/components/auth/AuthProvider'
 import type { AccountRole } from '@/lib/account'
+import { lockPageScroll } from '@/lib/pageLock'
 
 export function AuthModal() {
   const auth = useAuth()
@@ -23,36 +24,21 @@ export function AuthModal() {
     if (auth.view !== 'register') setRegisterStep('role')
   }, [auth.view])
 
-  useEffect(() => {
-    if (!auth.view) return
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') auth.close()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [auth])
+  const open = Boolean(auth.view)
 
   useEffect(() => {
-    if (!auth.view) return
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previous
-    }
-  }, [auth.view])
+    if (!open) return
+    return lockPageScroll()
+  }, [open])
 
   if (!auth.view) return null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink/45 md:items-center md:p-6"
-      onClick={auth.close}
-    >
+    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink/45 md:items-center md:p-6">
       <div
         className={`modal-shadow relative h-full w-full overflow-hidden bg-white md:h-auto md:max-h-[90vh] md:rounded-[3rem] ${
           auth.view === 'register' ? 'md:w-[56rem]' : 'md:w-[32rem]'
         }`}
-        onClick={(event) => event.stopPropagation()}
       >
         <div className="h-full overflow-y-auto p-8 md:h-auto md:max-h-[90vh] md:p-12">
         <button

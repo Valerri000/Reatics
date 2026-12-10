@@ -16,6 +16,7 @@ export function PlaceCards({ listings }: { listings: PlaceListing[] }) {
             imageAlt={card.imageAlt}
             kind={card.kind}
             price={card.price}
+            pricePeriod={card.pricePeriod}
             street={card.street}
             cityLine={card.cityLine}
             propertyType={card.propertyType}

@@ -23,6 +23,7 @@ export function ResultGrid({ listings, tone }: { listings: PlaceListing[]; tone?
             imageAlt={card.imageAlt}
             kind={card.kind}
             price={card.price}
+            pricePeriod={card.pricePeriod}
             street={card.street || listing.title}
             cityLine={card.cityLine}
             propertyType={card.propertyType}

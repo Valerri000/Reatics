@@ -47,6 +47,16 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      beforeNavLinks: ['/components/admin/ListingQueueLink'],
+      views: {
+        listingQueue: {
+          Component: '/components/admin/ListingQueueView',
+          path: '/listing-queue',
+          exact: true,
+        },
+      },
+    },
   },
   collections: [
     Users,

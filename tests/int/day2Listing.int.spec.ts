@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { formatListingPrice } from '@/lib/listingPrice'
-import { listingAddress, listingDescription, listingH1, listingMeta, listingPriceText } from '@/lib/listingPage'
+import { listingAddress, listingDescription, listingGallery, listingH1, listingMeta, listingPhoto, listingPriceText } from '@/lib/listingPage'
 
 const office = {
   title: '201 N Brand',
@@ -26,6 +26,17 @@ describe('listing response', () => {
     expect(listingPriceText(office)).toBe(formatListingPrice('lease', 4500))
     expect(listingAddress(office)).toBe('201 N Brand Blvd, Glendale, CA 91203')
     expect(listingDescription(office)).toBe('Office space at 201 N Brand Blvd in Glendale.')
+    expect(listingPhoto(office)).toBe('/pages/listing-main.jpg')
+    expect(listingGallery(office).length).toBeGreaterThan(0)
+    expect(listingPhoto({ ...office, imageUrl: '/media/office.jpg' })).toBe('/media/office.jpg')
+    expect(listingGallery({ ...office, imageUrl: '/media/office.jpg' })).toEqual([])
+    expect(
+      listingGallery({
+        ...office,
+        imageUrl: '/media/office.jpg',
+        gallery: ['/media/detail-1.jpg', '/media/detail-2.jpg'],
+      }),
+    ).toEqual(['/media/detail-1.jpg', '/media/detail-2.jpg'])
     expect(listingMeta(office)).toMatchObject({
       title: 'Office for lease at 201 N Brand',
       description: 'A sample office listing in Glendale for the staging review.',
