@@ -36,6 +36,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         firstName: user.firstName,
         lastName: user.lastName,
         role: user.role,
+        adminRole: user.adminRole,
         verified: user.verified,
         dreValidated: user.dreValidated,
         subscriptionStatus: user.subscriptionStatus,

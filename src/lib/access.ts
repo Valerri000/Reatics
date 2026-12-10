@@ -1,4 +1,5 @@
 import type { AccountUser } from '@/lib/account'
+import { statisticsHref } from '@/lib/statisticsAccess'
 
 export function canList(user: AccountUser | null) {
   if (!user?.role) return false
@@ -32,6 +33,9 @@ export function accountLinks(user: AccountUser | null) {
     links.push({ href: '/account/billing', label: 'Billing' })
     links.push({ href: '/account/inquiries', label: 'Inquiries' })
   }
+
+  const statistics = statisticsHref(user)
+  if (statistics) links.push({ href: statistics, label: 'Statistics' })
 
   return links
 }
