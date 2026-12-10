@@ -1,12 +1,15 @@
 import { Inter } from 'next/font/google'
-import { headers as getHeaders } from 'next/headers'
+import { cookies, headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
 import React, { Suspense } from 'react'
 
 import { SiteShell } from '@/components/SiteShell'
+import { TurnstileGate } from '@/components/TurnstileGate'
 import config from '@/payload.config'
 import type { AccountUser } from '@/lib/account'
 import { loadSavedListingSlugs } from '@/lib/loadFavorites'
+import { turnstileSiteKey } from '@/lib/turnstile'
+import { turnstileCookie, turnstilePassValid } from '@/lib/turnstilePass'
 
 import './styles.css'
 
@@ -39,15 +42,19 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
       }
     : null
   const savedSlugs = user ? await loadSavedListingSlugs(user.id) : []
+  const jar = await cookies()
+  const passed = turnstilePassValid(jar.get(turnstileCookie)?.value, process.env.PAYLOAD_SECRET?.trim() || '')
 
   return (
     <html className={inter.variable} lang="en">
       <body className={`${inter.className} font-sans`}>
-        <Suspense>
-          <SiteShell user={account} savedSlugs={savedSlugs}>
-            {children}
-          </SiteShell>
-        </Suspense>
+        <TurnstileGate passed={passed} siteKey={turnstileSiteKey(process.env)}>
+          <Suspense>
+            <SiteShell user={account} savedSlugs={savedSlugs}>
+              {children}
+            </SiteShell>
+          </Suspense>
+        </TurnstileGate>
       </body>
     </html>
   )
