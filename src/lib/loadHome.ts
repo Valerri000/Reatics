@@ -2,7 +2,7 @@ import { getPayload } from 'payload'
 
 import { cityAreaLinks } from '@/lib/homeAreas'
 import { listingOnMap } from '@/lib/listingPage'
-import { suggestionCatalog } from '@/lib/placeSuggestions'
+import { catalogFromPlaces } from '@/lib/placeSuggestions'
 import { homeListingRecords } from '@/lib/homeListings'
 import { listingAccountFields } from '@/lib/listingAccount'
 import { homepageCopy, homepageSlug } from '@/lib/homePageCopy'
@@ -58,10 +58,7 @@ export async function loadHome() {
     copy: homepageCopy(page.docs[0] ?? null),
     cities: cityAreaLinks(cities.docs),
     posts: homePostCards(posts.docs),
-    places: suggestionCatalog({
-      cities: [...cities.docs.map((city) => city.title || ''), ...searchable.map((listing) => listing.city || '')],
-      addresses: searchable.map((listing) => listing.street || ''),
-    }),
+    places: catalogFromPlaces(cities.docs, searchable),
     listings: homeListingRecords(
       listings.docs.map((listing) => ({
         ...listing,

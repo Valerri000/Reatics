@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { enteredPlace, matchedParts, placeSuggestions } from '@/lib/placeSuggestions'
+import { catalogFromPlaces, enteredPlace, matchedParts, placeSuggestions, searchCatalog } from '@/lib/placeSuggestions'
 
 const catalog = {
   cities: ['Glendale', 'Pasadena', 'Goleta', 'Los Angeles'],
@@ -41,5 +41,26 @@ describe('place suggestions', () => {
       { text: 'Los', match: true },
       { text: ' Robles Ave', match: false },
     ])
+  })
+
+  it('builds the homepage list from city names and street addresses', () => {
+    expect(
+      catalogFromPlaces(
+        [{ title: 'Glendale' }, { title: '  ' }],
+        [{ city: 'Pasadena', street: '201 N Brand Blvd', state: 'CA', postalCode: '91203' }],
+      ),
+    ).toEqual({
+      cities: ['Glendale', 'Pasadena'],
+      addresses: ['201 N Brand Blvd'],
+    })
+  })
+
+  it('adds state and ZIP to the coworking search list', () => {
+    expect(
+      searchCatalog([{ city: 'Glendale', street: '201 N Brand Blvd', state: 'CA', postalCode: '91203' }]),
+    ).toEqual({
+      cities: ['Glendale'],
+      addresses: ['201 N Brand Blvd', '91203', 'CA'],
+    })
   })
 })

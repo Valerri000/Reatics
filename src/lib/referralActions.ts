@@ -2,6 +2,7 @@
 
 import { getPayload } from 'payload'
 
+import { deliverReferralMail } from '@/lib/referralMail'
 import { referralErrors, referralPayload, referralReady, type ReferralInput } from '@/lib/referralRecord'
 import config from '@/payload.config'
 
@@ -30,5 +31,10 @@ export async function storeReferral(input: ReferralInput) {
     },
     overrideAccess: false,
   })
+  const sent = await deliverReferralMail(
+    { name: data.name, email: data.email, message: data.message, listing: input.listing },
+    process.env,
+  )
+  if (!sent) return { ok: false as const, errors: { ...errors, message: 'The message could not be sent.' } }
   return { ok: true as const }
 }

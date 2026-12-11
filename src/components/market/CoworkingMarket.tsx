@@ -5,8 +5,9 @@ import { CoworkingSignup } from '@/components/market/CoworkingSignup'
 import { MarketQueryForm } from '@/components/market/MarketQueryForm'
 import { coworkHeroPhoto, marketCards } from '@/lib/pageImages'
 import type { PlaceListing } from '@/lib/placeList'
+import type { PlaceCatalog } from '@/lib/placeSuggestions'
 
-export function CoworkingMarket({ listings }: { listings: PlaceListing[] }) {
+export function CoworkingMarket({ listings, places }: { listings: PlaceListing[]; places: PlaceCatalog }) {
   return (
     <div className="mesh-bg text-slate-900">
       <section className="pb-20 pt-24">
@@ -24,7 +25,7 @@ export function CoworkingMarket({ listings }: { listings: PlaceListing[] }) {
             <p className="mb-12 max-w-xl text-xl font-medium leading-relaxed text-slate-500 md:text-2xl">
               Reatics Coworking connects you to the world&apos;s most dynamic shared offices. From solo desks to enterprise suites, find your next hub in seconds.
             </p>
-            <MarketQueryForm mode="coworking" />
+            <MarketQueryForm mode="coworking" places={places} />
           </div>
           <div className="relative w-full lg:w-2/5">
             <div className="absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-brand/10 blur-[80px]" />

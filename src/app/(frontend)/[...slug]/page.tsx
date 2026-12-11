@@ -23,6 +23,7 @@ import { metadataFor } from '@/lib/pageMeta'
 import { pageHeading } from '@/lib/pageResponse'
 import { publicPageSeeds } from '@/lib/publicPageSeed'
 import { listingsForCity, listingsForType, reservedMapPath } from '@/lib/placeList'
+import { searchCatalog } from '@/lib/placeSuggestions'
 import { isLegalPageSlug } from '@/lib/legalPages'
 import { isPublicPageSlug } from '@/lib/publicPages'
 import { storyMeta } from '@/lib/storyMeta'
@@ -171,7 +172,12 @@ export default async function MarketingPage({
       return <FeaturedMarket listings={marketListings(listings, query)} activeKind={query.kind} place={query.place} />
     }
     if (key === 'coworking') {
-      return <CoworkingMarket listings={marketListings(listings, { kind: 'coworking' })} />
+      return (
+        <CoworkingMarket
+          listings={marketListings(listings, { kind: 'coworking' })}
+          places={searchCatalog(listings)}
+        />
+      )
     }
     return <CommercialMarket listings={marketListings(listings, { kind: 'commercial' })} />
   }

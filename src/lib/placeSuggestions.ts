@@ -10,6 +10,25 @@ export function suggestionCatalog(input: PlaceCatalog): PlaceCatalog {
   }
 }
 
+export function searchCatalog(
+  listings: Array<{ city?: string | null; street?: string | null; state?: string | null; postalCode?: string | null }>,
+): PlaceCatalog {
+  return suggestionCatalog({
+    cities: listings.map((listing) => listing.city || ''),
+    addresses: listings.flatMap((listing) => [listing.street || '', listing.state || '', listing.postalCode || '']),
+  })
+}
+
+export function catalogFromPlaces(
+  cities: Array<{ title?: string | null }>,
+  listings: Array<{ city?: string | null; street?: string | null; state?: string | null; postalCode?: string | null }>,
+): PlaceCatalog {
+  return suggestionCatalog({
+    cities: [...cities.map((city) => city.title || ''), ...listings.map((listing) => listing.city || '')],
+    addresses: listings.map((listing) => listing.street || ''),
+  })
+}
+
 export function matchedParts(label: string, query: string) {
   const needle = query.trim().toLowerCase()
   if (!needle) return [{ text: label, match: false }]

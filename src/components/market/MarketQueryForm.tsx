@@ -4,17 +4,24 @@ import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
 import { searchUses } from '@/components/home/HeroSearch'
+import { PlaceMenu } from '@/components/home/PlaceMenu'
+import type { PlaceCatalog } from '@/lib/placeSuggestions'
+
+const emptyPlaces: PlaceCatalog = { cities: [], addresses: [] }
 
 const coworkingUses = searchUses.coworking.filter((item) => item !== 'all')
 const deskLabels = ['1-2 Desks', '3-4 Desks', '5-10 Desks', '11-20 Desks', '25+ Team']
 
 export function MarketQueryForm({
   mode,
+  places = emptyPlaces,
 }: {
   mode: 'coworking' | 'commercial'
+  places?: PlaceCatalog
 }) {
   const router = useRouter()
   const [place, setPlace] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
   const [choice, setChoice] = useState(mode === 'coworking' ? coworkingUses[0] : 'sale')
   const coworking = mode === 'coworking'
   const accent = coworking
@@ -39,9 +46,9 @@ export function MarketQueryForm({
   }
 
   return (
-    <form id={coworking ? 'cowork-search' : undefined} onSubmit={submit}>
+    <form id={coworking ? 'cowork-search' : undefined} onSubmit={submit} className="relative z-20">
       <div className={`flex flex-col gap-2 p-2 md:flex-row ${shell}`}>
-        <label className={`block flex-1 bg-white text-left ${coworking ? 'rounded-[2rem] p-5' : 'rounded-[1.5rem] p-4'}`}>
+        <label className={`relative z-30 block flex-1 bg-white text-left ${coworking ? 'rounded-[2rem] p-5' : 'rounded-[1.5rem] p-4'}`}>
           <span className="mb-2 ml-1 block text-[10px] font-black uppercase tracking-widest text-slate-400">
             Market Search
           </span>
@@ -57,10 +64,26 @@ export function MarketQueryForm({
               aria-label="City, state, county, or ZIP"
               value={place}
               placeholder="City, state, or ZIP..."
-              onChange={(event) => setPlace(event.target.value)}
+              autoComplete="off"
+              onFocus={() => setMenuOpen(true)}
+              onBlur={() => setMenuOpen(false)}
+              onChange={(event) => {
+                setPlace(event.target.value)
+                setMenuOpen(true)
+              }}
               className="w-full bg-transparent text-lg font-bold text-slate-800 outline-none placeholder:text-slate-300"
             />
           </span>
+          {menuOpen ? (
+            <PlaceMenu
+              query={place}
+              catalog={places}
+              onPick={(value) => {
+                setPlace(value)
+                setMenuOpen(false)
+              }}
+            />
+          ) : null}
         </label>
         <label className={`block bg-white text-left md:w-56 ${coworking ? 'rounded-[2rem] p-5' : 'rounded-[1.5rem] p-4'}`}>
           <span className="mb-2 ml-1 block text-[10px] font-black uppercase tracking-widest text-slate-400">

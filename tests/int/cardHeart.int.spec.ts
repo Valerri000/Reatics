@@ -12,5 +12,6 @@ describe('card heart', () => {
     expect(grid).toContain('SavedListingCard')
     expect(place).toContain('SavedListingCard')
     expect(hubs).toContain('saveHeart')
+    expect(hubs).not.toContain('Book Tour')
   })
 })
