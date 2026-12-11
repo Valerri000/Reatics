@@ -40,8 +40,12 @@ export default async function AccountPage({ params }: { params: Promise<{ sectio
   return (
     <div className="flex flex-1 flex-col">
       <PageBanner title={title} />
-      {section === 'dashboard' && brokerDash ? <BrokerDashboard links={links} signedIn={Boolean(account)} /> : null}
-      {section === 'dashboard' && !brokerDash ? <SeekerDashboard links={links} signedIn={Boolean(account)} /> : null}
+      {section === 'dashboard' && brokerDash ? (
+        <BrokerDashboard links={links} signedIn={Boolean(account)} role={account?.role} />
+      ) : null}
+      {section === 'dashboard' && !brokerDash ? (
+        <SeekerDashboard links={links} signedIn={Boolean(account)} role={account?.role} />
+      ) : null}
       {section === 'profile' ? <ProfileAccount profile={profile} /> : null}
       {section === 'listings' ? (
         <ListingsAccount

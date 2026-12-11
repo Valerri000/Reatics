@@ -86,17 +86,17 @@ export function AuthModal() {
             <h2 className="text-center text-3xl font-black tracking-tighter text-ink">
               You are now registered.
             </h2>
-            <p className="mt-4 text-base text-ink">Would you like to set up your profile now?</p>
+            <p className="mt-4 text-base text-ink">The dashboard lists the steps for this account.</p>
             <Button
               className="mt-6 w-full"
               type="button"
               onClick={() => {
                 auth.close()
-                router.push('/')
+                router.push('/account/dashboard')
                 router.refresh()
               }}
             >
-              Yes
+              Open my dashboard
             </Button>
             <Button
               className="mt-4 w-full"
