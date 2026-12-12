@@ -23,7 +23,10 @@ export async function saveNewsletterSignup(email: string) {
     data: { email: address },
     overrideAccess: false,
   })
-  const sent = await deliverNewsletterMail(address, process.env)
+  const sent = await deliverNewsletterMail(address, {
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    CONTACT_TO: process.env.CONTACT_TO,
+  })
   if (!sent) {
     await payload.delete({
       collection: 'newsletter-signups',

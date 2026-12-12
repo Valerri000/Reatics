@@ -31,7 +31,8 @@ export function canEditMarketing(user: RoleUser) {
   return canEditPages(user)
 }
 
-export function canModerate(user: RoleUser) {
+export function canModerate(user: RoleUser | undefined) {
+  if (!user) return false
   return isOwner(user) || isModerator(user)
 }
 

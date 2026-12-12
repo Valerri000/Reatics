@@ -77,7 +77,6 @@ function PropertyCard({
   category,
   action,
   href,
-  onSave,
 }: {
   imageUrl: string
   imageAlt: string

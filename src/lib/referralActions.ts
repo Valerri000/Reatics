@@ -33,7 +33,7 @@ export async function storeReferral(input: ReferralInput) {
   })
   const sent = await deliverReferralMail(
     { name: data.name, email: data.email, message: data.message, listing: input.listing },
-    process.env,
+    { RESEND_API_KEY: process.env.RESEND_API_KEY, CONTACT_TO: process.env.CONTACT_TO },
   )
   if (!sent) return { ok: false as const, errors: { ...errors, message: 'The message could not be sent.' } }
   return { ok: true as const }

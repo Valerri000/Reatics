@@ -30,12 +30,13 @@ export function removalCreatesLease() {
 
 export function removalUpdate(input: RemovalInput) {
   const leased = input.reason === 'leased'
+  const removalReason = removalReasons.find((item) => item.value === input.reason)?.value ?? 'withdrawn'
   return {
     slug: input.slug,
     availability: 'unavailable' as const,
     robots: 'noindex' as const,
     sitemap: false,
-    removalReason: input.reason,
+    removalReason,
     leasedTo: leased ? input.leasedTo?.trim() || '' : '',
     leaseAmount: leased ? Number(input.leaseAmount) : null,
     leaseTerm: leased ? input.leaseTerm?.trim() || '' : '',

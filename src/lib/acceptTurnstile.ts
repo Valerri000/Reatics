@@ -7,7 +7,7 @@ import { turnstileSecret, verifyTurnstileToken } from '@/lib/turnstile'
 
 export async function acceptTurnstile(token: string) {
   const signingSecret = process.env.PAYLOAD_SECRET?.trim() || ''
-  const ok = await verifyTurnstileToken(token, turnstileSecret(process.env))
+  const ok = await verifyTurnstileToken(token, turnstileSecret({ TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY }))
   if (!ok || !signingSecret) return false
   const jar = await cookies()
   jar.set(turnstileCookie, signTurnstilePass(signingSecret), {

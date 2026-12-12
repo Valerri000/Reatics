@@ -49,7 +49,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html className={inter.variable} lang="en">
       <body className={`${inter.className} font-sans`}>
-        <TurnstileGate passed={passed} siteKey={turnstileSiteKey(process.env)}>
+        <TurnstileGate passed={passed} siteKey={turnstileSiteKey({ TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY })}>
           <Suspense>
             <SiteShell user={account} savedSlugs={savedSlugs}>
               {children}

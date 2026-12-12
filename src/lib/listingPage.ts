@@ -44,6 +44,7 @@ export type ListingSource = {
   canonicalUrl?: string | null
   h1?: string | null
   sitemap?: boolean | null
+  approved?: boolean | null
   subscriptionStatus?: string | null
   verified?: boolean | null
   published?: boolean | null

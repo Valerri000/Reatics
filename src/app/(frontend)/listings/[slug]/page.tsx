@@ -18,7 +18,20 @@ export async function generateMetadata({
   const { slug } = await params
   const listing = await loadListing(slug)
   if (!listing) return {}
-  return listingMeta(listing)
+  return listingMeta({
+    title: listing.title,
+    slug: listing.slug,
+    kind: listing.kind,
+    price: listing.price,
+    pricePeriod: listing.pricePeriod,
+    availability: listing.availability,
+    approved: listing.approved,
+    robots: listing.robots,
+    canonicalUrl: listing.canonicalUrl,
+    pageTitle: listing.pageTitle,
+    metaDescription: listing.metaDescription,
+    h1: listing.h1,
+  })
 }
 
 export default async function ListingPage({ params }: { params: Promise<{ slug: string }> }) {
