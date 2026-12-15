@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import React, { useEffect } from 'react'
 
+import { AuthSpinner } from '@/components/auth/AuthBusy'
 import { CloseIcon } from '@/components/icons'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { Wordmark } from '@/components/Wordmark'
@@ -17,6 +18,7 @@ type PageMenuProps = {
   onClose: () => void
   onAddListing: () => void
   onSignOut: () => void
+  busy?: boolean
 }
 
 const rowClass =
@@ -30,6 +32,7 @@ export function PageMenu({
   onClose,
   onAddListing,
   onSignOut,
+  busy = false,
 }: PageMenuProps) {
   useEffect(() => {
     if (!open) return
@@ -73,8 +76,9 @@ export function PageMenu({
                   {item.label}
                 </Link>
               ))}
-              <button className={`${rowClass} text-slate`} onClick={onSignOut}>
-                Sign out
+              <button className={`${rowClass} gap-2 text-slate disabled:cursor-wait`} disabled={busy} aria-busy={busy} onClick={onSignOut}>
+                {busy ? <AuthSpinner /> : null}
+                {busy ? 'Signing out' : 'Sign out'}
               </button>
             </div>
           ) : null}

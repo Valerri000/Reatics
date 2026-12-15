@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 
+import { AuthSpinner } from '@/components/auth/AuthBusy'
 import { useAuth } from '@/components/auth/AuthProvider'
 import { AccountMenu } from '@/components/header/AccountMenu'
 import { MailPanel, PhoneBar } from '@/components/header/ContactPanels'
@@ -73,10 +74,17 @@ export function Header() {
             </a>
             <MailPanel />
             {user ? (
-              <AccountMenu user={user} onSignOut={() => void auth.signOutUser()} />
+              <AccountMenu user={user} busy={auth.busy} onSignOut={() => void auth.signOutUser()} />
             ) : (
-              <button className={loginClass} onClick={auth.openSignIn}>
-                Login
+              <button className={loginClass} disabled={auth.busy} aria-busy={auth.busy} onClick={auth.openSignIn}>
+                {auth.busy ? (
+                  <span className="inline-flex items-center gap-2">
+                    <AuthSpinner light />
+                    Signing in
+                  </span>
+                ) : (
+                  'Login'
+                )}
               </button>
             )}
           </div>
@@ -90,6 +98,7 @@ export function Header() {
         accountItems={links}
         onClose={() => setMenuOpen(false)}
         onAddListing={addListing}
+        busy={auth.busy}
         onSignOut={() => void signOutFromMenu()}
       />
     </>

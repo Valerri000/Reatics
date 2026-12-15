@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 
 import { Button } from '@/components/Button'
+import { AuthSpinner } from '@/components/auth/AuthBusy'
 import { useAuth } from '@/components/auth/AuthProvider'
 import { TextField } from '@/components/auth/TextField'
 import { signIn } from '@/lib/account'
@@ -66,12 +67,14 @@ export function SignInView({ onCreateAccount, onForgot, onSuccess }: SignInViewP
     if (nextEmailError || nextPasswordError) return
 
     setPending(true)
+    auth.markBusy()
     try {
       const result = await signIn(email.trim(), password)
       if (result.ok) {
         onSuccess()
         return
       }
+      auth.clearBusy()
       if (result.locked) {
         const until = Date.now() + LOCK_DURATION_MS
         sessionStorage.setItem(lockKey, String(until))
@@ -80,6 +83,9 @@ export function SignInView({ onCreateAccount, onForgot, onSuccess }: SignInViewP
         setFormError('This account is locked. Try again in 15 minutes.')
         return
       }
+      setFormError('Email or password is incorrect.')
+    } catch {
+      auth.clearBusy()
       setFormError('Email or password is incorrect.')
     } finally {
       setPending(false)
@@ -143,7 +149,14 @@ export function SignInView({ onCreateAccount, onForgot, onSuccess }: SignInViewP
             onChange={setPassword}
           />
           <Button className="w-full" type="submit" disabled={pending || locked} aria-busy={pending}>
-            {pending ? 'Signing in...' : 'Sign in'}
+            {pending ? (
+              <span className="inline-flex items-center gap-2">
+                <AuthSpinner light />
+                Signing in...
+              </span>
+            ) : (
+              'Sign in'
+            )}
           </Button>
           <p className="pt-2 text-center text-sm font-bold text-slate">
             Don&apos;t have an account?{' '}

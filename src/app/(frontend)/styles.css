@@ -235,3 +235,39 @@ img.map-fallback {
 .mapboxgl-map img {
   max-width: none;
 }
+
+@keyframes auth-busy-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+.auth-busy-bar {
+  animation: auth-busy-slide 1s ease-in-out infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-spin {
+  animation: auth-spin 0.7s linear infinite;
+}
+
+.auth-busy-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

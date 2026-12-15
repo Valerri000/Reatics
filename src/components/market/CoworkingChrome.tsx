@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { AuthSpinner } from '@/components/auth/AuthBusy'
 import { useAuth } from '@/components/auth/AuthProvider'
 import { PageMenu } from '@/components/header/PageMenu'
 import { MenuIcon } from '@/components/icons'
@@ -70,15 +71,25 @@ export function CoworkingHeader() {
               <span className="text-xs font-black uppercase tracking-widest text-brand">1-888-518-9168</span>
             </a>
             {user ? (
-              <Link href="/account/profile" className="rounded-full bg-brand px-8 py-2.5 text-sm font-black no-underline shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep">
-                <span className="text-white">{user.firstName || 'Account'}</span>
-              </Link>
+              auth.busy ? (
+                <span className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-2.5 text-sm font-black text-white" aria-busy="true">
+                  <AuthSpinner light />
+                  Signing out
+                </span>
+              ) : (
+                <Link href="/account/profile" className="rounded-full bg-brand px-8 py-2.5 text-sm font-black no-underline shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep">
+                  <span className="text-white">{user.firstName || 'Account'}</span>
+                </Link>
+              )
             ) : (
               <button
-                className="rounded-full bg-brand px-8 py-2.5 text-sm font-black text-white shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep"
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-2.5 text-sm font-black text-white shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep disabled:cursor-wait"
+                disabled={auth.busy}
+                aria-busy={auth.busy}
                 onClick={auth.openSignIn}
               >
-                Login
+                {auth.busy ? <AuthSpinner light /> : null}
+                {auth.busy ? 'Signing in' : 'Login'}
               </button>
             )}
           </div>
@@ -91,6 +102,7 @@ export function CoworkingHeader() {
         accountItems={accountLinks(user)}
         onClose={() => setMenuOpen(false)}
         onAddListing={addListing}
+        busy={auth.busy}
         onSignOut={() => {
           setMenuOpen(false)
           void auth.signOutUser()
