@@ -101,21 +101,3 @@ export async function createAccount(input: AccountInput) {
   }
   return { ok: true as const }
 }
-
-export async function saveNewPassword(token: string, password: string) {
-  const response = await fetch('/api/users/reset-password', {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token, password }),
-  })
-  const body = await readBody(response)
-  if (!response.ok) {
-    const message = errorMessage(body)
-    if (/token|code|match|invalid|expired/i.test(message)) {
-      return { ok: false as const, message: 'That code does not match.' }
-    }
-    return { ok: false as const, message: 'That code does not match.' }
-  }
-  return { ok: true as const }
-}

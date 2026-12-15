@@ -1,1 +1,6 @@
-export const resetStoredLine = 'No reset email is sent. The request is stored until mail is connected.'
+export const resetCodeSentLine = 'A 6-digit code was sent to your email.'
+export const resetCodeFailedLine = 'The code could not be sent. Try again.'
+export const resetCodeInvalidLine = 'That code does not match.'
+export const resetCodeMissingLine = 'Enter the 6-digit code.'
+export const resetPasswordHeading = 'Choose a new password.'
+export const resetExpiredLine = 'This reset code is not valid.'

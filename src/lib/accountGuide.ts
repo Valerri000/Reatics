@@ -56,7 +56,7 @@ const brokerOwnerGuide: AccountGuideCopy = {
 
 const coworkingGuide: AccountGuideCopy = {
   heading: 'Coworking provider',
-  intro: 'This account is unverified. An owner admin verifies this account in the admin. There is no confirmation email and no approval link.',
+  intro: 'This account is unverified. A verification link was sent to your email. Open that link, or an owner admin verifies this account in the admin.',
   steps: [
     { text: 'Add your photo, name, company, and a short description of the workspace.', href: '/account/profile', label: 'Open your profile' },
     { text: 'After verification, My listings appears in the account menu and you can add a space.', href: '/account/listings', label: 'Go to your listings' },

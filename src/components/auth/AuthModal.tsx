@@ -13,6 +13,7 @@ import { CloseIcon } from '@/components/icons'
 import { useAuth } from '@/components/auth/AuthProvider'
 import type { AccountRole } from '@/lib/account'
 import { lockPageScroll } from '@/lib/pageLock'
+import { verificationSentLine } from '@/lib/verificationMail'
 
 export function AuthModal() {
   const auth = useAuth()
@@ -79,14 +80,14 @@ export function AuthModal() {
           />
         ) : null}
         {auth.view === 'reset' ? (
-          <ResetView initialToken={auth.token} onSignIn={auth.openSignIn} />
+          <ResetView onSignIn={auth.openSignIn} />
         ) : null}
         {auth.view === 'success' ? (
           <div>
             <h2 className="text-center text-3xl font-black tracking-tighter text-ink">
               You are now registered.
             </h2>
-            <p className="mt-4 text-base text-ink">The dashboard lists the steps for this account.</p>
+            <p className="mt-4 text-base text-ink">{verificationSentLine}</p>
             <Button
               className="mt-6 w-full"
               type="button"

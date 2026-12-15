@@ -4,6 +4,7 @@ import { accountBillingStatuses } from '@/lib/accountBilling'
 import { recordDelete, recordRoleChange, recordSignIn } from '@/lib/audit'
 import { canModerate, isOwner, isStaff, ownRecord } from '@/lib/roles'
 import { signupGuard } from '@/lib/signupGuard'
+import { sendAccountVerification } from '@/lib/sendAccountVerification'
 import {
   LOCK_DURATION_MS,
   MAX_LOGIN_ATTEMPTS,
@@ -42,7 +43,7 @@ export const Users: CollectionConfig = {
   },
   hooks: {
     beforeChange: [signupGuard],
-    afterChange: [recordRoleChange],
+    afterChange: [recordRoleChange, sendAccountVerification],
     afterLogin: [recordSignIn],
     afterDelete: [recordDelete],
   },

@@ -8,6 +8,7 @@ export const signupGuard: CollectionBeforeChangeHook = ({ data, originalDoc, ope
   if (!data) return data
 
   if (!isOwner(req.user)) {
+    const linkApproval = req.context?.accountVerification === 'link'
     if (operation === 'create') {
       data.adminRole = null
       data.verified = false
@@ -15,7 +16,7 @@ export const signupGuard: CollectionBeforeChangeHook = ({ data, originalDoc, ope
       data.subscriptionStatus = null
     } else {
       delete data.adminRole
-      delete data.verified
+      if (!linkApproval) delete data.verified
       delete data.dreValidated
       delete data.subscriptionStatus
     }
