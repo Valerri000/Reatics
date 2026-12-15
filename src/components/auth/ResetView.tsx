@@ -4,8 +4,10 @@ import React, { useState } from 'react'
 
 import { Button } from '@/components/Button'
 import { TextField } from '@/components/auth/TextField'
-import { requestPasswordReset, saveNewPassword } from '@/lib/account'
+import { saveNewPassword } from '@/lib/account'
+import { resetStoredLine } from '@/lib/resetCopy'
 import { MIN_PASSWORD_LENGTH } from '@/lib/session'
+import { storePasswordReset } from '@/lib/storePasswordReset'
 
 type ResetViewProps = {
   initialToken: string
@@ -35,7 +37,7 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
     setEmailError('')
     setPending(true)
     try {
-      await requestPasswordReset(email.trim())
+      await storePasswordReset(email.trim())
       setStep('sent')
     } finally {
       setPending(false)
@@ -91,8 +93,7 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
           Reset password
         </h2>
         <p className="mt-4 text-base text-ink">
-          If you have an account with us, an email with a link to reset the password has been sent
-          to your email.
+          {resetStoredLine}
         </p>
         <button
           className="mt-4 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep disabled:cursor-wait"
@@ -100,7 +101,7 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
           disabled={pending}
           onClick={() => void sendLink()}
         >
-          {pending ? 'Sending...' : 'Resend link'}
+          {pending ? 'Saving...' : 'Try again'}
         </button>
         <button className="mt-2 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onSignIn}>
           Back to sign in
@@ -120,7 +121,7 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
             label="Verification code"
             name="token"
             value={token}
-            placeholder="Code from the email"
+            placeholder="Reset code"
             error={tokenError}
             onChange={setToken}
           />
@@ -169,7 +170,7 @@ export function ResetView({ initialToken, onSignIn }: ResetViewProps) {
         />
       </div>
       <Button className="mt-6 w-full" type="submit" disabled={pending} aria-busy={pending}>
-        {pending ? 'Sending...' : 'Send link'}
+        {pending ? 'Saving...' : 'Continue'}
       </Button>
       <button className="mt-4 block text-base text-brand transition-colors hover:text-brand-deep active:text-brand-deep" type="button" onClick={onSignIn}>
         Back to sign in

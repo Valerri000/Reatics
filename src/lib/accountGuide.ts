@@ -10,11 +10,11 @@ export type AccountGuideCopy = {
   steps: GuideStep[]
 }
 
-export function accountGuide(role?: string | null): AccountGuideCopy | null {
+export function accountGuide(role?: string | null, verified?: boolean | null): AccountGuideCopy | null {
   if (role === 'broker') return brokerGuide
   if (role === 'owner') return ownerGuide
   if (role === 'broker-owner') return brokerOwnerGuide
-  if (role === 'coworking') return coworkingGuide
+  if (role === 'coworking') return verified ? coworkingReadyGuide : coworkingGuide
   if (role === 'space-seeker') return seekerGuide
   return null
 }
@@ -56,10 +56,20 @@ const brokerOwnerGuide: AccountGuideCopy = {
 
 const coworkingGuide: AccountGuideCopy = {
   heading: 'Coworking provider',
-  intro: 'List a flexible workspace after an owner admin verifies this account. There is no monthly plan. Your phone and email stay off the public listing.',
+  intro: 'This account is unverified. An owner admin verifies this account in the admin. There is no confirmation email and no approval link.',
   steps: [
     { text: 'Add your photo, name, company, and a short description of the workspace.', href: '/account/profile', label: 'Open your profile' },
     { text: 'After verification, My listings appears in the account menu and you can add a space.', href: '/account/listings', label: 'Go to your listings' },
+    { text: 'Visitors call 1-888-518-9168. The referral form on the listing stores a lead for the office.', href: '/coworking', label: 'Open the coworking page' },
+  ],
+}
+
+const coworkingReadyGuide: AccountGuideCopy = {
+  heading: 'Coworking provider',
+  intro: 'This account is verified. You can add a space. There is no monthly plan. Your phone and email stay off the public listing.',
+  steps: [
+    { text: 'Add your photo, name, company, and a short description of the workspace.', href: '/account/profile', label: 'Open your profile' },
+    { text: 'My listings is open. Add the spaces you represent.', href: '/account/listings', label: 'Go to your listings' },
     { text: 'Visitors call 1-888-518-9168. The referral form on the listing stores a lead for the office.', href: '/coworking', label: 'Open the coworking page' },
   ],
 }

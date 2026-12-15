@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 
 import { searchUses } from '@/components/home/HeroSearch'
 import { PlaceMenu } from '@/components/home/PlaceMenu'
+import { placeKeyAction, placeOptions, shownPlace, stepPlaceIndex } from '@/lib/placeKeys'
 import type { PlaceCatalog } from '@/lib/placeSuggestions'
 
 const emptyPlaces: PlaceCatalog = { cities: [], addresses: [] }
@@ -22,7 +23,10 @@ export function MarketQueryForm({
   const router = useRouter()
   const [place, setPlace] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState(-1)
   const [choice, setChoice] = useState(mode === 'coworking' ? coworkingUses[0] : 'sale')
+  const options = placeOptions(place, places)
+  const shown = shownPlace(place, active, options)
   const coworking = mode === 'coworking'
   const accent = coworking
     ? 'rounded-[2rem] bg-brand px-10 py-5 shadow-xl shadow-brand/20 transition-colors hover:bg-brand-deep active:bg-brand-deep'
@@ -31,10 +35,9 @@ export function MarketQueryForm({
     ? 'glass-red max-w-3xl rounded-[2.5rem] shadow-2xl ring-1 ring-white'
     : 'max-w-3xl rounded-[2rem] bg-white/80 shadow-xl ring-1 ring-white'
 
-  function submit(event: React.FormEvent) {
-    event.preventDefault()
+  function runSearch(nextPlace: string) {
     const params = new URLSearchParams()
-    if (place.trim()) params.set('place', place.trim())
+    if (nextPlace.trim()) params.set('place', nextPlace.trim())
     if (mode === 'coworking') {
       params.set('kind', 'coworking')
       params.set('use', choice)
@@ -42,7 +45,29 @@ export function MarketQueryForm({
       params.set('kind', choice)
       params.set('use', 'all')
     }
+    setPlace(nextPlace)
+    setActive(-1)
+    setMenuOpen(false)
     router.push(`/featured?${params.toString()}`)
+  }
+
+  function onPlaceKey(event: React.KeyboardEvent<HTMLInputElement>) {
+    const action = placeKeyAction(event.key, active, options)
+    if (action.type === 'move') {
+      event.preventDefault()
+      setMenuOpen(true)
+      setActive((current) => stepPlaceIndex(current, options.length, event.key))
+      return
+    }
+    if (action.type === 'pick') {
+      event.preventDefault()
+      runSearch(action.value)
+    }
+  }
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault()
+    runSearch(shown)
   }
 
   return (
@@ -62,14 +87,19 @@ export function MarketQueryForm({
             <input
               name="place"
               aria-label="City, state, county, or ZIP"
-              value={place}
+              value={shown}
               placeholder="City, state, or ZIP..."
+              role="combobox"
+              aria-expanded={menuOpen}
+              aria-autocomplete="list"
               autoComplete="off"
               onFocus={() => setMenuOpen(true)}
               onBlur={() => setMenuOpen(false)}
+              onKeyDown={onPlaceKey}
               onChange={(event) => {
                 setPlace(event.target.value)
                 setMenuOpen(true)
+                setActive(-1)
               }}
               className="w-full bg-transparent text-lg font-bold text-slate-800 outline-none placeholder:text-slate-300"
             />
@@ -78,9 +108,11 @@ export function MarketQueryForm({
             <PlaceMenu
               query={place}
               catalog={places}
+              active={active}
               onPick={(value) => {
                 setPlace(value)
                 setMenuOpen(false)
+                setActive(-1)
               }}
             />
           ) : null}

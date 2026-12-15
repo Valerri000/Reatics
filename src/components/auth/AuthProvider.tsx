@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 import { signOut, type AccountUser } from '@/lib/account'
 
@@ -14,6 +14,7 @@ type AuthContextValue = {
   openSignIn: () => void
   openRegister: () => void
   openReset: () => void
+  adoptResetToken: (value: string) => void
   close: () => void
   setView: (view: AuthView) => void
   finishSignIn: () => void
@@ -34,7 +35,11 @@ export function AuthProvider({
 }) {
   const router = useRouter()
   const [view, setView] = useState<AuthView | null>(initialToken ? 'reset' : null)
-  const [token] = useState(initialToken)
+  const [token, setToken] = useState(initialToken)
+  const adoptResetToken = useCallback((value: string) => {
+    setToken(value)
+    setView('reset')
+  }, [])
   const [names, setNames] = useState<{ firstName?: string | null; lastName?: string | null } | null>(null)
   const account = user && names ? { ...user, firstName: names.firstName, lastName: names.lastName } : user
 
@@ -50,6 +55,7 @@ export function AuthProvider({
       openSignIn: () => setView('sign-in'),
       openRegister: () => setView('register'),
       openReset: () => setView('reset'),
+      adoptResetToken,
       close: () => setView(null),
       setView,
       finishSignIn: () => {
@@ -66,7 +72,7 @@ export function AuthProvider({
         router.refresh()
       },
     }),
-    [account, router, token, view],
+    [account, adoptResetToken, router, token, view],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

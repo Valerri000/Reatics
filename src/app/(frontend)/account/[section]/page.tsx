@@ -44,7 +44,7 @@ export default async function AccountPage({ params }: { params: Promise<{ sectio
         <BrokerDashboard links={links} signedIn={Boolean(account)} role={account?.role} />
       ) : null}
       {section === 'dashboard' && !brokerDash ? (
-        <SeekerDashboard links={links} signedIn={Boolean(account)} role={account?.role} />
+        <SeekerDashboard links={links} signedIn={Boolean(account)} role={account?.role} verified={account?.verified} />
       ) : null}
       {section === 'profile' ? <ProfileAccount profile={profile} /> : null}
       {section === 'listings' ? (

@@ -2,10 +2,10 @@
 
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import { usePathname, useSearchParams } from 'next/navigation'
-import React from 'react'
+import React, { Suspense, useEffect } from 'react'
 
 import { AuthModal } from '@/components/auth/AuthModal'
-import { AuthProvider } from '@/components/auth/AuthProvider'
+import { AuthProvider, useAuth } from '@/components/auth/AuthProvider'
 import { SessionGuard } from '@/components/auth/SessionGuard'
 import { Header } from '@/components/header/Header'
 import { SiteFooter } from '@/components/home/SiteFooter'
@@ -27,13 +27,14 @@ export function SiteShell({
   savedSlugs?: string[]
   children: React.ReactNode
 }) {
-  const params = useSearchParams()
   const path = usePathname()
-  const token = params.get('token') || ''
   const coworking = path === '/coworking'
 
   return (
-    <AuthProvider user={user} initialToken={token}>
+    <AuthProvider user={user}>
+      <Suspense fallback={null}>
+        <ResetTokenFromQuery />
+      </Suspense>
       <SavedHeartSync slugs={savedSlugs} />
       <SessionGuard user={user} />
       <div className="flex min-h-screen flex-col">
@@ -50,4 +51,14 @@ export function SiteShell({
       <AuthModal />
     </AuthProvider>
   )
+}
+
+function ResetTokenFromQuery() {
+  const params = useSearchParams()
+  const token = params.get('token') || ''
+  const { adoptResetToken } = useAuth()
+  useEffect(() => {
+    if (token) adoptResetToken(token)
+  }, [adoptResetToken, token])
+  return null
 }

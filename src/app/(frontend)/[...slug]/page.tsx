@@ -179,7 +179,12 @@ export default async function MarketingPage({
         />
       )
     }
-    return <CommercialMarket listings={marketListings(listings, { kind: 'commercial' })} />
+    return (
+      <CommercialMarket
+        listings={marketListings(listings, { kind: 'commercial' })}
+        places={searchCatalog(listings)}
+      />
+    )
   }
 
   return (

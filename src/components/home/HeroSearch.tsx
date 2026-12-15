@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 
 import { Button } from '@/components/Button'
 import { PlaceMenu } from '@/components/home/PlaceMenu'
+import { placeKeyAction, placeOptions, shownPlace, stepPlaceIndex } from '@/lib/placeKeys'
 import { homepageSearchTarget } from '@/lib/searchTarget'
 import type { PlaceCatalog } from '@/lib/placeSuggestions'
 
@@ -41,8 +42,11 @@ export function HeroSearch({ places = emptyPlaces }: { places?: PlaceCatalog }) 
   const router = useRouter()
   const [place, setPlace] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState(-1)
   const [kind, setKind] = useState<SearchKind>('sale')
   const [use, setUse] = useState('all')
+  const options = placeOptions(place, places)
+  const shown = shownPlace(place, active, options)
 
   function changeKind(next: SearchKind) {
     setKind(next)
@@ -50,9 +54,30 @@ export function HeroSearch({ places = emptyPlaces }: { places?: PlaceCatalog }) 
     if (!choices.includes(use)) setUse('all')
   }
 
+  function runSearch(nextPlace: string) {
+    setPlace(nextPlace)
+    setActive(-1)
+    setMenuOpen(false)
+    router.push(homepageSearchTarget({ place: nextPlace, kind, use }))
+  }
+
+  function onPlaceKey(event: React.KeyboardEvent<HTMLInputElement>) {
+    const action = placeKeyAction(event.key, active, options)
+    if (action.type === 'move') {
+      event.preventDefault()
+      setMenuOpen(true)
+      setActive((current) => stepPlaceIndex(current, options.length, event.key))
+      return
+    }
+    if (action.type === 'pick') {
+      event.preventDefault()
+      runSearch(action.value)
+    }
+  }
+
   function submit(event: React.FormEvent) {
     event.preventDefault()
-    router.push(homepageSearchTarget({ place, kind, use }))
+    runSearch(shown)
   }
 
   return (
@@ -68,13 +93,18 @@ export function HeroSearch({ places = emptyPlaces }: { places?: PlaceCatalog }) 
             name="place"
             aria-label="City, state, county, or ZIP"
             placeholder="City, state, or ZIP"
-            value={place}
+            value={shown}
+            role="combobox"
+            aria-expanded={menuOpen}
+            aria-autocomplete="list"
             autoComplete="off"
             onFocus={() => setMenuOpen(true)}
             onBlur={() => setMenuOpen(false)}
+            onKeyDown={onPlaceKey}
             onChange={(event) => {
               setPlace(event.target.value)
               setMenuOpen(true)
+              setActive(-1)
             }}
             className={control}
           />
@@ -82,9 +112,11 @@ export function HeroSearch({ places = emptyPlaces }: { places?: PlaceCatalog }) 
             <PlaceMenu
               query={place}
               catalog={places}
+              active={active}
               onPick={(value) => {
                 setPlace(value)
                 setMenuOpen(false)
+                setActive(-1)
               }}
             />
           ) : null}

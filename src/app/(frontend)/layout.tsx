@@ -1,7 +1,7 @@
 import { Inter } from 'next/font/google'
 import { cookies, headers as getHeaders } from 'next/headers'
 import { getPayload } from 'payload'
-import React, { Suspense } from 'react'
+import React from 'react'
 
 import { SiteShell } from '@/components/SiteShell'
 import { TurnstileGate } from '@/components/TurnstileGate'
@@ -50,11 +50,9 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
     <html className={inter.variable} lang="en">
       <body className={`${inter.className} font-sans`}>
         <TurnstileGate passed={passed} siteKey={turnstileSiteKey({ TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY })}>
-          <Suspense>
-            <SiteShell user={account} savedSlugs={savedSlugs}>
-              {children}
-            </SiteShell>
-          </Suspense>
+          <SiteShell user={account} savedSlugs={savedSlugs}>
+            {children}
+          </SiteShell>
         </TurnstileGate>
       </body>
     </html>

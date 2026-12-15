@@ -9,6 +9,7 @@ import { ListingHeart } from '@/components/listing/ListingHeart'
 import { MapStage, type MapHandle } from '@/components/market/MapStage'
 import { PlaceMenu } from '@/components/home/PlaceMenu'
 import { SaveSearchForm } from '@/components/market/SaveSearchForm'
+import { placeKeyAction, placeOptions, shownPlace, stepPlaceIndex } from '@/lib/placeKeys'
 import { enteredPlace, suggestionCatalog } from '@/lib/placeSuggestions'
 import { PhoneNumber } from '@/components/PhoneNumber'
 import { formatListingPrice, type ListingKind } from '@/lib/listingPrice'
@@ -61,10 +62,13 @@ export function MapSearch({
 }) {
   const [query, setQuery] = useState(initial?.place || place)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [cursor, setCursor] = useState(-1)
   const places = suggestionCatalog({
     cities: listings.flatMap((listing) => [listing.city || '', listing.cityLine.split(',')[0] || '']),
     addresses: listings.map((listing) => listing.street),
   })
+  const options = placeOptions(query, places)
+  const filled = shownPlace(query, cursor, options)
   const [filters, setFilters] = useState<MapFilters>(() => initial || startingFilters(place, kind))
   const [area, setArea] = useState<AreaPoint[]>(initialArea ?? [])
   const [drawing, setDrawing] = useState(false)
@@ -113,6 +117,7 @@ export function MapSearch({
 
   function clearAll() {
     setQuery('')
+    setCursor(-1)
     setFilters(emptyMapFilters())
     setArea([])
     setDrawing(false)
@@ -129,14 +134,33 @@ export function MapSearch({
   function goToPlace(value: string) {
     const place = enteredPlace(value, places)
     setQuery(place)
+    setCursor(-1)
     setMenuOpen(false)
     setFilters((current) => ({ ...current, place }))
     showPlace(place)
   }
 
+  function onPlaceKey(event: React.KeyboardEvent<HTMLInputElement>) {
+    const action = placeKeyAction(event.key, cursor, options)
+    if (action.type === 'move') {
+      event.preventDefault()
+      setMenuOpen(true)
+      setCursor((current) => stepPlaceIndex(current, options.length, event.key))
+      return
+    }
+    if (action.type === 'pick') {
+      event.preventDefault()
+      goToPlace(action.value)
+      return
+    }
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    goToPlace(filled)
+  }
+
   function applyPlace(event: React.FormEvent) {
     event.preventDefault()
-    goToPlace(query)
+    goToPlace(filled)
   }
 
   const fieldClass =
@@ -207,21 +231,22 @@ export function MapSearch({
                   ⌕
                 </span>
                 <input
-                  value={query}
+                  name="place"
+                  value={filled}
+                  role="combobox"
+                  aria-expanded={menuOpen}
+                  aria-autocomplete="list"
                   aria-label="City, state, county, or ZIP"
                   placeholder="City, state, county, or ZIP"
                   autoComplete="off"
                   onFocus={() => setMenuOpen(true)}
                   onBlur={() => setMenuOpen(false)}
-                  onKeyDown={(event) => {
-                    if (event.key !== 'Enter') return
-                    event.preventDefault()
-                    goToPlace(event.currentTarget.value)
-                  }}
+                  onKeyDown={onPlaceKey}
                   onChange={(event) => {
                     const value = event.target.value
                     setQuery(value)
                     setMenuOpen(true)
+                    setCursor(-1)
                     setFilters((current) => ({ ...current, place: value.trim() }))
                   }}
                   className="w-full bg-transparent text-sm font-semibold text-ink outline-none"
@@ -231,7 +256,9 @@ export function MapSearch({
                 <PlaceMenu
                   query={query}
                   catalog={places}
+                  active={cursor}
                   onPick={(value) => {
+                    setCursor(-1)
                     setQuery(value)
                     setMenuOpen(false)
                     setFilters((current) => ({ ...current, place: value }))

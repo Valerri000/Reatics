@@ -3,8 +3,8 @@ import React from 'react'
 
 import { accountGuide } from '@/lib/accountGuide'
 
-export function AccountGuide({ role }: { role?: string | null }) {
-  const guide = accountGuide(role)
+export function AccountGuide({ role, verified }: { role?: string | null; verified?: boolean | null }) {
+  const guide = accountGuide(role, verified)
   if (!guide) return null
   return (
     <div className="mb-8 rounded-[2rem] border border-line bg-white p-8">

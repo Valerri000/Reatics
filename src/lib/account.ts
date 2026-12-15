@@ -102,15 +102,6 @@ export async function createAccount(input: AccountInput) {
   return { ok: true as const }
 }
 
-export async function requestPasswordReset(email: string) {
-  await fetch('/api/users/forgot-password', {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email }),
-  })
-}
-
 export async function saveNewPassword(token: string, password: string) {
   const response = await fetch('/api/users/reset-password', {
     method: 'POST',

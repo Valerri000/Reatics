@@ -6,8 +6,15 @@ import { MarketLink, ResultGrid } from '@/components/market/ResultGrid'
 import { listingMainPhoto } from '@/lib/pageImages'
 import { commercialMarkets } from '@/lib/pageImages'
 import type { PlaceListing } from '@/lib/placeList'
+import type { PlaceCatalog } from '@/lib/placeSuggestions'
 
-export function CommercialMarket({ listings }: { listings: PlaceListing[] }) {
+export function CommercialMarket({
+  listings,
+  places = { cities: [], addresses: [] },
+}: {
+  listings: PlaceListing[]
+  places?: PlaceCatalog
+}) {
   return (
     <div className="bg-white">
       <section className="px-inset-phone py-16 md:px-inset-tablet xl:px-inset-desktop 2xl:px-inset-wide">
@@ -23,7 +30,7 @@ export function CommercialMarket({ listings }: { listings: PlaceListing[] }) {
               Search office, retail, and industrial space for sale or lease. Coworking stays on its own page.
             </p>
             <div className="mt-8">
-              <MarketQueryForm mode="commercial" />
+              <MarketQueryForm mode="commercial" places={places} />
             </div>
           </div>
           <img src={listingMainPhoto} alt="" className="h-[420px] w-full rounded-[2rem] object-cover" />

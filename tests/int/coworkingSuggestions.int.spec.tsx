@@ -4,8 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { MarketQueryForm } from '@/components/market/MarketQueryForm'
 
+const router = vi.hoisted(() => ({ push: vi.fn() }))
+
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => router,
 }))
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -36,6 +38,47 @@ describe('coworking search suggestions', () => {
       option.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
     })
     expect(input.value).toBe('Glendale')
+    expect(container.querySelector('[role="listbox"]')).toBeNull()
+    await act(async () => root.unmount())
+    container.remove()
+  })
+
+  it('moves through the suggestions with the arrow keys', async () => {
+    const container = document.createElement('div')
+    document.body.appendChild(container)
+    const root: Root = createRoot(container)
+    const catalog = {
+      cities: ['Los Angeles'],
+      addresses: ['260 S Los Robles Ave', '700 S Flower St'],
+    }
+    await act(async () => {
+      root.render(createElement(MarketQueryForm, { mode: 'commercial', places: catalog }))
+    })
+    const input = container.querySelector('input[name="place"]') as HTMLInputElement
+    await act(async () => {
+      setValue(input, 'lo')
+    })
+    await act(async () => {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    })
+    expect(input.value).toBe('Los Angeles')
+    expect(container.querySelector('[aria-selected="true"]')?.textContent).toContain('Los Angeles')
+    expect(container.textContent).toContain('700 S Flower St')
+    await act(async () => {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    })
+    expect(input.value).toBe('260 S Los Robles Ave')
+    await act(async () => {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }))
+    })
+    expect(input.value).toBe('Los Angeles')
+    router.push.mockClear()
+    await act(async () => {
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    })
+    const entered = router.push.mock.calls.at(-1)?.[0]
+    expect(entered).toBe('/featured?place=Los+Angeles&kind=sale&use=all')
+    expect(input.value).toBe('Los Angeles')
     expect(container.querySelector('[role="listbox"]')).toBeNull()
     await act(async () => root.unmount())
     container.remove()
