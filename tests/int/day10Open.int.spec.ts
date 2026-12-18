@@ -1,18 +1,27 @@
 import { describe, expect, it } from 'vitest'
 
-import { phaseBOpenItems } from '@/lib/phaseBClose'
+import { day10Open } from '@/lib/day10Open'
 
-describe('phase B open items', () => {
-  it('keeps Terms, Privacy, the manager name, GitHub, and contact email open', () => {
-    expect(phaseBOpenItems.map((item) => item.id)).toEqual([
+describe('day 10 open list', () => {
+  it('keeps the launch gaps open and drops contact email when the mailbox is connected', () => {
+    expect(day10Open({ RESEND_API_KEY: 'connected' })).toEqual([
+      'drupal-export',
+      'search-console',
+      'dns',
       'terms',
       'privacy',
-      'content-manager',
+      'mapbox',
+      'stripe',
+      'dre',
+      'coworking',
+      'sample-listings',
       'github',
-      'contact-email',
+      'object-storage',
+      'content-manager',
     ])
-    expect(phaseBOpenItems.find((item) => item.id === 'terms')?.label).toContain('unpublished and noindex')
-    expect(phaseBOpenItems.find((item) => item.id === 'privacy')?.label).toContain('unpublished and noindex')
-    expect(phaseBOpenItems.find((item) => item.id === 'contact-email')?.label).toContain('not connected')
+  })
+
+  it('keeps contact email open when the mailbox is not connected', () => {
+    expect(day10Open({})).toContain('contact-email')
   })
 })
