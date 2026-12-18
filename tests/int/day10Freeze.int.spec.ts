@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import { phaseCFrozen, phaseCPushed, stagingOrigin } from '@/lib/phaseCFreeze'
+import { day10Freeze } from '@/lib/day10Freeze'
 
-describe('phase C freeze', () => {
-  it('keeps the revision local', () => {
-    expect(phaseCFrozen).toBe(true)
-    expect(phaseCPushed).toBe(false)
-    expect(stagingOrigin).toBe('https://18.118.84.127')
+describe('day 10 freeze', () => {
+  it('freezes the Phase E revision and leaves DNS unchanged', () => {
+    expect(day10Freeze()).toEqual({
+      frozen: true,
+      host: 'https://77.113.55.110',
+      pushed: false,
+      dnsChanged: false,
+      switched: false,
+    })
   })
 })
