@@ -1,22 +1,15 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const note = readFileSync('docs/phase-b-click-list.md', 'utf8')
+import { day10ClickList } from '@/lib/day10Clicks'
 
-describe('Friday click list', () => {
-  it('walks the public pages and the two sample records', () => {
-    expect(note).toContain('https://18.118.84.127')
-    expect(note).toContain('/featured')
-    expect(note).toContain('/about')
-    expect(note).toContain('/services')
-    expect(note).toContain('/contact')
-    expect(note).toContain('/blog/office-tour-notes?preview=1')
-    expect(note).toContain('Draft preview')
-    expect(note).toContain('/glossary/cap-rate')
-    expect(note).toContain('/glendale')
-    expect(note).toContain('/office')
-    expect(note).toContain('/steps')
-    expect(note).toContain('/scholarship')
-    expect(note).toContain('301')
+describe('day 10 clicks', () => {
+  it('lists the pages for the review', () => {
+    expect(day10ClickList()).toEqual([
+      'https://77.113.55.110/',
+      'https://77.113.55.110/map',
+      'https://77.113.55.110/listings/201-n-brand',
+      'https://77.113.55.110/statistics',
+      'https://77.113.55.110/listings/brand-glendale',
+    ])
   })
 })
