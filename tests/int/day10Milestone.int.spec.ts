@@ -1,16 +1,22 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const note = readFileSync('docs/phase-b-milestone.md', 'utf8')
+import { day10Milestone } from '@/lib/day10Milestone'
 
-describe('phase B milestone', () => {
-  it('records the Friday milestone list', () => {
-    expect(note).toContain('https://18.118.84.127')
-    expect(note).toContain('Homepage, About, Services, Contact, Scholarship, and Steps to Renting')
-    expect(note).toContain('drafts, a publish date, an author, and preview')
-    expect(note).toContain('Glendale')
-    expect(note).toContain('Office')
-    expect(note).toContain('301')
-    expect(note).toContain('unpublished and noindex')
+describe('day 10 milestone', () => {
+  it('records the close list against the review host', () => {
+    const milestone = day10Milestone()
+    expect(milestone.exportPresent).toBe(false)
+    expect(milestone.migratedDraft).toBe(true)
+    expect(milestone.oldUrls).toBe(0)
+    expect(milestone.redirects).toBe(0)
+    expect(milestone.statisticsOwner).toBe(true)
+    expect(milestone.statisticsManager).toBe(false)
+    expect(milestone.accounting).toBe('stripe')
+    expect(milestone.dnsChanged).toBe(false)
+    expect(milestone.drupalUp).toBe(true)
+    expect(milestone.checklistWritten).toBe(true)
+    expect(readFileSync('docs/security.md', 'utf8')).toContain('Who can see it')
+    expect(readFileSync('docs/phase-e-day-9.md', 'utf8')).toContain('launch checklist')
   })
 })
