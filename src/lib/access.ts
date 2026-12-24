@@ -20,6 +20,10 @@ export function accountLinks(user: AccountUser | null) {
     links.push({ href: '/account/saved-brokers', label: 'Saved brokers' })
   }
 
+  if (user?.role === 'space-seeker' || user?.role === 'broker' || user?.role === 'owner' || user?.role === 'broker-owner') {
+    links.push({ href: '/account/applications', label: 'Applications' })
+  }
+
   if (
     user?.role === 'broker' ||
     user?.role === 'owner' ||

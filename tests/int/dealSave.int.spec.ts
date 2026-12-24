@@ -4,6 +4,7 @@ import { Companies } from '@/collections/Companies'
 import { CompanyMembers } from '@/collections/CompanyMembers'
 import { DealParticipants } from '@/collections/DealParticipants'
 import { Deals } from '@/collections/Deals'
+import { LeaseApplications } from '@/collections/LeaseApplications'
 import { LeaseDrafts } from '@/collections/LeaseDrafts'
 import { ScreeningRequests } from '@/collections/ScreeningRequests'
 import { SignedDocuments } from '@/collections/SignedDocuments'
@@ -17,6 +18,7 @@ const tables = [
   Deals,
   DealParticipants,
   ScreeningRequests,
+  LeaseApplications,
   LeaseDrafts,
   SignedDocuments,
 ]

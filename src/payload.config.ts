@@ -19,6 +19,7 @@ import { SearchMessages } from './collections/SearchMessages'
 import { DealParticipants } from './collections/DealParticipants'
 import { Deals } from './collections/Deals'
 import { Glossary } from './collections/Glossary'
+import { LeaseApplications } from './collections/LeaseApplications'
 import { LeaseDrafts } from './collections/LeaseDrafts'
 import { ListingReports } from './collections/ListingReports'
 import { Mailbox } from './collections/Mailbox'
@@ -85,6 +86,7 @@ export default buildConfig({
     Deals,
     DealParticipants,
     ScreeningRequests,
+    LeaseApplications,
     LeaseDrafts,
     SignedDocuments,
     AuditLog,

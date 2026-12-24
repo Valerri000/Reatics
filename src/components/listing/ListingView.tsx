@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react'
 
 import { ReferralForm } from '@/components/listing/ReferralForm'
@@ -10,9 +11,11 @@ import { unavailableListing, type PublicBroker, type PublicListing } from '@/lib
 export function ListingView({
   listing,
   report,
+  applyHref,
 }: {
   listing: PublicListing
   report?: React.ReactNode
+  applyHref?: string | null
 }) {
   if (listing.unavailable) {
     return (
@@ -98,6 +101,16 @@ export function ListingView({
           ) : (
             <BrokerCard broker={listing.broker} />
           )}
+          {applyHref ? (
+            <div className="rounded-[2rem] border border-line bg-white p-8">
+              <Link
+                href={applyHref}
+                className="inline-flex h-12 items-center justify-center rounded-lg bg-brand px-6 text-base font-bold no-underline"
+              >
+                <span className="text-white">Apply for this lease</span>
+              </Link>
+            </div>
+          ) : null}
           {report ? <div className="rounded-[2rem] border border-line bg-white p-8">{report}</div> : null}
         </aside>
       </div>

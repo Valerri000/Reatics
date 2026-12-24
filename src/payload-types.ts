@@ -93,6 +93,7 @@ export interface Config {
     deals: Deal;
     'deal-participants': DealParticipant;
     'screening-requests': ScreeningRequest;
+    'lease-applications': LeaseApplication;
     'lease-drafts': LeaseDraft;
     'signed-documents': SignedDocument;
     'audit-log': AuditLog;
@@ -129,6 +130,7 @@ export interface Config {
     deals: DealsSelect<false> | DealsSelect<true>;
     'deal-participants': DealParticipantsSelect<false> | DealParticipantsSelect<true>;
     'screening-requests': ScreeningRequestsSelect<false> | ScreeningRequestsSelect<true>;
+    'lease-applications': LeaseApplicationsSelect<false> | LeaseApplicationsSelect<true>;
     'lease-drafts': LeaseDraftsSelect<false> | LeaseDraftsSelect<true>;
     'signed-documents': SignedDocumentsSelect<false> | SignedDocumentsSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
@@ -690,6 +692,11 @@ export interface Deal {
   title: string;
   company?: (number | null) | Company;
   listing?: (number | null) | Listing;
+  status?: string | null;
+  decision?: ('approved' | 'declined') | null;
+  decidedBy?: (number | null) | User;
+  leaseFinal?: boolean | null;
+  envelopeId?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -712,6 +719,22 @@ export interface ScreeningRequest {
   id: number;
   deal?: (number | null) | Deal;
   note?: string | null;
+  status?: string | null;
+  orderedBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lease-applications".
+ */
+export interface LeaseApplication {
+  id: number;
+  deal?: (number | null) | Deal;
+  listing?: (number | null) | Listing;
+  seeker?: (number | null) | User;
+  packet?: string | null;
+  authorized?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -723,6 +746,8 @@ export interface LeaseDraft {
   id: number;
   title?: string | null;
   deal?: (number | null) | Deal;
+  file?: (number | null) | Media;
+  markedFinal?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -877,6 +902,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'screening-requests';
         value: number | ScreeningRequest;
+      } | null)
+    | ({
+        relationTo: 'lease-applications';
+        value: number | LeaseApplication;
       } | null)
     | ({
         relationTo: 'lease-drafts';
@@ -1347,6 +1376,11 @@ export interface DealsSelect<T extends boolean = true> {
   title?: T;
   company?: T;
   listing?: T;
+  status?: T;
+  decision?: T;
+  decidedBy?: T;
+  leaseFinal?: T;
+  envelopeId?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1367,6 +1401,21 @@ export interface DealParticipantsSelect<T extends boolean = true> {
 export interface ScreeningRequestsSelect<T extends boolean = true> {
   deal?: T;
   note?: T;
+  status?: T;
+  orderedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "lease-applications_select".
+ */
+export interface LeaseApplicationsSelect<T extends boolean = true> {
+  deal?: T;
+  listing?: T;
+  seeker?: T;
+  packet?: T;
+  authorized?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1377,6 +1426,8 @@ export interface ScreeningRequestsSelect<T extends boolean = true> {
 export interface LeaseDraftsSelect<T extends boolean = true> {
   title?: T;
   deal?: T;
+  file?: T;
+  markedFinal?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -25,6 +25,7 @@ import * as migration_20261209_083000_newsletter_signups from './20261209_083000
 import * as migration_20261209_211500_listing_gallery from './20261209_211500_listing_gallery'
 import * as migration_20261210_144500_newsletter_lock from './20261210_144500_newsletter_lock'
 import * as migration_20261210_161800_price_period from './20261210_161800_price_period'
+import * as migration_20261223_081500_lease_tools from './20261223_081500_lease_tools'
 
 export const migrations = [
   {
@@ -161,5 +162,10 @@ export const migrations = [
     up: migration_20261210_161800_price_period.up,
     down: migration_20261210_161800_price_period.down,
     name: '20261210_161800_price_period',
+  },
+  {
+    up: migration_20261223_081500_lease_tools.up,
+    down: migration_20261223_081500_lease_tools.down,
+    name: '20261223_081500_lease_tools',
   },
 ]

@@ -27,5 +27,14 @@ export const ScreeningRequests: CollectionConfig = {
       name: 'note',
       type: 'textarea',
     },
+    {
+      name: 'status',
+      type: 'text',
+    },
+    {
+      name: 'orderedBy',
+      type: 'relationship',
+      relationTo: 'users',
+    },
   ],
 }

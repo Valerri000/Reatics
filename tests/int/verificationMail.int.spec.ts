@@ -38,7 +38,7 @@ describe('account verification mail', () => {
     process.env.RESEND_API_KEY = 'test-key'
     process.env.PAYLOAD_SECRET = secret
     process.env.NEXT_PUBLIC_SERVER_URL = 'http://localhost:3000'
-    const fetchMock = vi.fn(async () => ({ ok: true }))
+    const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => ({ ok: true }))
     vi.stubGlobal('fetch', fetchMock)
     try {
       await sendAccountVerification({

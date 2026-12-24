@@ -34,5 +34,31 @@ export const Deals: CollectionConfig = {
       type: 'relationship',
       relationTo: 'listings',
     },
+    {
+      name: 'status',
+      type: 'text',
+    },
+    {
+      name: 'decision',
+      type: 'select',
+      options: [
+        { label: 'Approved', value: 'approved' },
+        { label: 'Declined', value: 'declined' },
+      ],
+    },
+    {
+      name: 'decidedBy',
+      type: 'relationship',
+      relationTo: 'users',
+    },
+    {
+      name: 'leaseFinal',
+      type: 'checkbox',
+      defaultValue: false,
+    },
+    {
+      name: 'envelopeId',
+      type: 'text',
+    },
   ],
 }

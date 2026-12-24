@@ -6,6 +6,7 @@ import { ListingView } from '@/components/listing/ListingView'
 import { ReportForm } from '@/components/listing/ReportForm'
 import { listingAccountFields } from '@/lib/listingAccount'
 import { listingMeta, publicListing } from '@/lib/listingPage'
+import { leaseToolsOpen } from '@/lib/leaseScope'
 import { loadListing } from '@/lib/loadPlaces'
 
 export const dynamic = 'force-dynamic'
@@ -51,6 +52,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
   return (
     <ListingView
       listing={listing}
+      applyHref={leaseToolsOpen(record) ? `/listings/${record.slug}/apply` : null}
       report={listing.unavailable || record.id == null ? null : <ReportForm listingId={record.id} />}
     />
   )

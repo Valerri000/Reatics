@@ -28,5 +28,15 @@ export const LeaseDrafts: CollectionConfig = {
       type: 'relationship',
       relationTo: 'deals',
     },
+    {
+      name: 'file',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      name: 'markedFinal',
+      type: 'checkbox',
+      defaultValue: false,
+    },
   ],
 }
